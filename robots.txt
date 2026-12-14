@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yeongseongleemath.github.io/math-quest/sitemap.xml
