@@ -8,7 +8,8 @@
 /* ════════════ Firebase 설정 ════════════
    Firebase 콘솔 → 프로젝트 설정 → 내 앱(웹)에서 받은 값을 아래에 붙여 넣으세요.
    비워 두면 자동으로 이 브라우저의 localStorage 모드로 동작합니다 (에러 없음).
-   예) const firebaseConfig = {
+   예) const firebaseConfig = { apiKey:"...", authDomain:"...", projectId:"...", storageBucket:"...", messagingSenderId:"...", appId:"..." }; */
+const firebaseConfig = {
   apiKey: "AIzaSyD8w_XpTM5c48h7IHDF-t7N5DgXR0dUfOw",
   authDomain: "obun-math.firebaseapp.com",
   projectId: "obun-math",
@@ -16,13 +17,12 @@
   messagingSenderId: "7772201697",
   appId: "1:7772201697:web:f450493e868cc493008da0",
   measurementId: "G-0005WJKSHH"
-}; */
-const firebaseConfig = { /* 여기에 설정 입력 */ };
+};
 </script>
 <!-- Google Analytics 4 (gtag.js): 측정 ID는 firebaseConfig.measurementId가 있으면 그것을, 없으면 아래 자리표시를 씁니다 -->
 <script>
 (function(){
-  var GA_PLACEHOLDER = 'G-0005WJKSHH';
+  var GA_PLACEHOLDER = 'G-MEASUREMENT_ID';
   var id = (typeof firebaseConfig === 'object' && firebaseConfig && firebaseConfig.measurementId) || GA_PLACEHOLDER;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){ dataLayer.push(arguments); };
