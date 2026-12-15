@@ -298,6 +298,23 @@ body[data-t=classic] .pilead{font-size:18px}
 .codepos{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
 @keyframes codepulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.02);opacity:.94}}
 @media (prefers-reduced-motion:reduce){.picore,.codewrap{animation:none}}
+/* π 줌인 무대 */
+.pistage{--pig:#C9962B;position:relative;height:clamp(210px,58vw,260px);margin:18px -12px 0;overflow:hidden;contain:layout paint}
+body[data-t=classic] .pistage{--pig:var(--gold)}
+.piworld{position:absolute;left:0;top:0;width:24ch;transform-origin:0 0;font:500 14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:var(--muted);word-break:break-all;white-space:normal;font-variant-numeric:tabular-nums;will-change:transform;opacity:0}
+.piworld .pd{transition:opacity 1.4s ease,filter 1.4s ease}
+.pitgt{display:inline-block;white-space:nowrap;font-family:var(--head);font-weight:900;letter-spacing:.1em;padding-left:.1em;color:var(--ink);transition:color 1.2s ease,text-shadow 1.2s ease}
+.pistage.focus .piworld .pd{opacity:.14;filter:blur(.6px)}
+.pistage.focus .pitgt{color:var(--pig);text-shadow:0 0 .35em color-mix(in srgb,var(--pig) 55%,transparent)}
+.pifinal{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .45s ease}
+.pistage.final .pifinal{opacity:1}
+.pistage.final .piworld{opacity:0!important;transition:opacity .45s ease}
+.pistage .picore{animation:none;color:var(--ink)}
+.pistage.done .picore{animation:pibreathe 5.4s ease-in-out infinite,piglow 5.4s ease-in-out infinite}
+@keyframes piglow{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 .4em color-mix(in srgb,var(--pig) 35%,transparent)}}
+.picopy{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
+.picopy.on{opacity:1;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.pistage .pifinal{opacity:1}.pistage .piworld{display:none}.picopy{opacity:1;transform:none;pointer-events:auto}.pistage.done .picore{animation:none}}
 .fban{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .fban .dotn{flex:none;min-width:24px;height:24px;border-radius:12px;background:var(--bad);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
 .fban span:nth-child(2){flex:1}
@@ -1040,15 +1057,52 @@ function vFamCode(){
   return top(false)+'<main class="wrap"><section class="intro">'+
     '<p class="eyebrow">'+esc(f.name||'우리 가족')+' · 가족 코드</p>'+
     '<h1 class="h1">'+(isPi?'π에서 떼어 온 우리 가족 숫자':'우리 가족의 숫자')+'</h1>'+
-    '<div class="piwrap'+(isPi?'':' plain')+'"'+(isPi?' role="img" aria-label="원주율 π의 소수점 '+pos+'번째 자리에서 가져온 우리 가족 코드 '+esc(code)+'"':'')+'>'+
-      (isPi?'<span class="pictx l" aria-hidden="true">'+ctx.pre+'</span>':'')+
-      '<span class="picore">'+esc(code)+'</span>'+
-      (isPi?'<span class="pictx r" aria-hidden="true">'+ctx.post+'</span>':'')+
-    '</div>'+
+    (isPi?
+      // π 소수점 이하 200자리 전체를 숫자 벽으로 깔고, 우리 코드 6자리만 span으로 감싼다
+      '<div class="pistage" id="pistage" role="img" aria-label="원주율 π의 소수점 '+pos+'번째 자리에서 가져온 우리 가족 코드 '+esc(code)+'">'+
+        '<div class="piworld" id="piworld" aria-hidden="true"><span class="pd">3.'+PI_DIGITS.slice(0,pos-1)+'</span><span class="pitgt" id="pitgt">'+esc(code)+'</span><span class="pd">'+PI_DIGITS.slice(pos+5)+'…</span></div>'+
+        '<div class="piwrap pifinal" aria-hidden="true"><span class="pictx l">'+ctx.pre+'</span><span class="picore" id="picore">'+esc(code)+'</span><span class="pictx r">'+ctx.post+'</span></div>'+
+      '</div>'
+    :'<div class="piwrap plain"><span class="picore">'+esc(code)+'</span></div>')+
+    '<div class="picopy'+(isPi?'':' on')+'" id="picopy">'+
     '<p class="pilead">'+(isPi?'끝없는 원주율 π의 소수점 <b>'+pos+'번째 자리</b>에서 떼어 온 우리 가족만의 6자리 조각이에요.':'끝없는 원주율 π에서 떼어 온 우리 가족만의 숫자 조각이에요.')+'</p>'+
     '<p class="fine" style="margin-top:10px">다른 기기에서 앱을 열고 ‘가족 코드가 있어요’에 이 6자리를 넣으면 같은 가족판을 봅니다.</p>'+
     '<div class="dock stack" style="margin-top:22px"><button class="btn" data-act="famCodeCopy">가족 코드 복사</button><button class="btn sub" data-act="famCodeGo">공부 시작하기</button></div>'+
-    '</section></main>';
+    (isPi?'<p style="text-align:center;margin:4px 0 0"><button class="textbtn" data-act="piReplay">연출 다시 보기</button></p>':'')+
+    '</div></section></main>';
+}
+/* π 줌인 시퀀스. 숫자 벽은 transform-origin 0 0 기준 translate(tx,ty) scale(s):
+   벽 안의 점 p는 무대의 tx+s·p에 놓인다. 그래서 끝 장면은 타깃 6자리의 중심이 최종 띠 6자리의 중심에,
+   폭이 최종 띠 6자리의 폭에 정확히 겹치도록 tx·ty·s를 계산한다(360~430px 화면에서도 정중앙). */
+let PIANIM=null;
+function piPlay(){
+  const st=document.getElementById('pistage'), w=document.getElementById('piworld'), tg=document.getElementById('pitgt'), core=document.getElementById('picore'), cp=document.getElementById('picopy');
+  if(!st||!w||!tg||!core) return;
+  try{ PIANIM&&PIANIM.forEach(a=>a.cancel()); }catch(e){} PIANIM=[]; clearTimeout(piPlay.t1); clearTimeout(piPlay.t2);
+  st.classList.remove('focus','final','done'); cp&&cp.classList.remove('on');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ st.classList.add('final','done'); cp&&cp.classList.add('on'); return; }
+  const SW=st.clientWidth, SH=st.clientHeight, WW=w.offsetWidth, WH=w.offsetHeight;
+  // 1단계: 숫자 숲 전체가 무대 안에 들어오는 배율
+  const s0=Math.min(SW*.94/WW,SH*.9/WH), tx0=(SW-s0*WW)/2, ty0=(SH-s0*WH)/2;
+  // 3단계 도착점: 타깃(벽 안 좌표) → 최종 띠의 6자리(무대 좌표)
+  const sr=st.getBoundingClientRect(), cr=core.getBoundingClientRect();
+  const tcx=tg.offsetLeft+tg.offsetWidth/2, tcy=tg.offsetTop+tg.offsetHeight/2;
+  const s1=cr.width/Math.max(1,tg.offsetWidth), Cx=cr.left-sr.left+cr.width/2, Cy=cr.top-sr.top+cr.height/2;
+  const tx1=Cx-s1*tcx, ty1=Cy-s1*tcy;
+  // 줌인 초반 중간점: 타깃 쪽으로 반쯤 다가간 배율(카메라가 먼저 방향을 잡고 다가가는 느낌)
+  const sm=Math.sqrt(s0*s1), txm=Cx-sm*tcx, tym=Cy-sm*tcy;
+  const T=(x,y,k)=>'translate('+x.toFixed(2)+'px,'+y.toFixed(2)+'px) scale('+k.toFixed(4)+')';
+  const a=w.animate([
+    {transform:T(tx0,ty0,s0*.96),offset:0,opacity:0},
+    {transform:T(tx0,ty0,s0),offset:.12,opacity:1},
+    {transform:T(tx0+(SW/2-tx0-s0*tcx)*.06,ty0+(SH/2-ty0-s0*tcy)*.06,s0*1.03),offset:.385,opacity:1}, // 1.0s: 숨 고르듯 살짝 다가감
+    {transform:T(txm,tym,sm),offset:.7,opacity:1,easing:'cubic-bezier(.3,0,.2,1)'},
+    {transform:T(tx1,ty1,s1),offset:1,opacity:1}
+  ],{duration:2600,easing:'cubic-bezier(.55,0,.35,1)',fill:'forwards'});
+  PIANIM.push(a);
+  piPlay.t1=setTimeout(()=>st.classList.add('focus'),1000);          // 2단계: 6자리가 빛나고 주변이 흐려진다
+  piPlay.t2=setTimeout(()=>{ st.classList.add('final');               // 3단계: 선명한 최종 띠로 넘긴다
+    setTimeout(()=>{ st.classList.add('done'); cp&&cp.classList.add('on'); },380); },2600);
 }
 /* ── 가족 탭 */
 function vFamily(){
@@ -1681,6 +1735,7 @@ function render(){
   else if(view==='result') h=vResult();
   else h=tab==='review'?vReview():tab==='record'?vRecord():tab==='family'?vFamily():vHome();
   app.innerHTML=h;
+  if(view==='famcode') requestAnimationFrame(()=>piPlay());
   if(view==='home'&&tab==='family'&&S.family){ const r=S.family.read=S.family.read||{}; let ch=0; myInbox().forEach(e=>{ if(!r[e.id]){ r[e.id]=1; ch=1; } }); if(ch){ save(); const b=document.querySelector('.tb'); if(b) b.remove(); } }
 }
 function copy(text){
@@ -1719,6 +1774,7 @@ document.addEventListener('click',e=>{
       view=(!joined&&S.family&&S.family.code)?'famcode':'who'; render(); scrollTo(0,0); track('onboarding_complete',{mode:'family',members:S.family.members.length}); if(view==='famcode') track('family_code_shown',{pos:S.family.codePos||0}); break; }
     case 'famCodeCopy': copy('오분수학 가족 코드: '+(S.family.code||'')+(S.family.codePos?' (π의 소수점 '+S.family.codePos+'번째 자리)':'')); break;
     case 'famCodeGo': ob={}; view='who'; save(); render(); scrollTo(0,0); break;
+    case 'piReplay': scrollTo({top:0,behavior:'smooth'}); piPlay(); break;
     case 'goSolo': ob={pick:'solo',maud:ob.maud||'adult'}; render(); scrollTo(0,0); break;
     case 'goFamily': ob={pick:'family'}; render(); scrollTo(0,0); break;
     case 'startBack': ob={}; render(); break;
