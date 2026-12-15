@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="google-site-verification" content="5dfwuIIe24Zopc2tspnnQDswWNdvcpT_wDWy3_wGXtg" />
+<meta name="google-site-verification" content="5dfwuIIe24Zopc2tspnnQDswWNdvcpT_wDWy3_wGXtg">
+<script>
+/* ════════════ Firebase 설정 ════════════
+   Firebase 콘솔 → 프로젝트 설정 → 내 앱(웹)에서 받은 값을 아래에 붙여 넣으세요.
+   비워 두면 자동으로 이 브라우저의 localStorage 모드로 동작합니다 (에러 없음).
+   예) const firebaseConfig = { apiKey:"...", authDomain:"...", projectId:"...", storageBucket:"...", messagingSenderId:"...", appId:"..." }; */
+const firebaseConfig = {
+  apiKey: "AIzaSyD8w_XpTM5c48h7IHDF-t7N5DgXR0dUfOw",
+  authDomain: "obun-math.firebaseapp.com",
+  projectId: "obun-math",
+  storageBucket: "obun-math.firebasestorage.app",
+  messagingSenderId: "7772201697",
+  appId: "1:7772201697:web:f450493e868cc493008da0"
+};
+</script>
 <title>오분수학 — 하루 5분 수학 습관</title>
 <meta name="claude:search" content="작은 물방울이 모여 무게가 되듯 매일 5분씩 수학 개념을 쌓는 학습 앱 프로토타입. 초등학생은 통통 튀는 물방울 게임형, 중고등·직장인은 1px 선과 물결 파문의 미니멀, 어르신은 한지 위 먹물 방울과 큰 글씨 테마로 문제를 풀고, 맞힐수록 방울이 뭉쳐 커진다. 연속 출석, 다음 편 무료 해금, 일요 복습, 수준 테스트가 있는 습관형 수학 앱.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -222,6 +236,37 @@ body[data-t=classic] .rip i{border-color:var(--ink);border-width:1px}
 .introfx .icopy .il.h1{font-size:clamp(21px,5.6vw,28px);line-height:1.4;margin:0 0 6px}
 .icopy .btn{margin-top:22px}
 @media (prefers-reduced-motion:reduce){.icopy{opacity:1;transform:none}}
+.av{display:inline-grid;place-items:center;flex:none;border-radius:50%;font-weight:900;color:#fff;background:var(--accent)}
+.av.parent{background:#13293D}.av.child{background:var(--water)}
+body[data-t=classic] .av{border-radius:4px;font-family:var(--head)}
+.who em.not{color:var(--muted)}
+.who .wrow{display:flex;align-items:center;gap:16px;min-height:84px;padding:16px 0;border-bottom:1px solid var(--line)}
+.mform{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.mform label{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.mform input{width:100%;min-height:52px;padding:0 14px;font-size:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink)}
+.seg.four{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg.four button:nth-child(odd){border-left:0}.seg.four button:nth-child(n+3){border-top:1px solid var(--line)}
+.mlist{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.mlist b,.mlist small{display:block}.mlist small{color:var(--muted);font-size:13px}
+.mlist .mrow{display:flex;align-items:center;gap:14px;min-height:68px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mlist .mrow .textbtn{margin-left:auto}
+.tabs .t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tabs .tb{position:absolute;top:6px;left:calc(50% + 4px);display:inline-block;width:auto;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--bad);color:#fff;font-style:normal;font-size:11px;font-weight:700;line-height:18px}
+.tabs button{position:relative}
+.fam .frow{display:flex;gap:14px;align-items:flex-start;padding:16px 0}
+.fmain{flex:1;min-width:0}.fmain b{display:block;font-size:17px}.fmain small{display:block;font-size:13px;color:var(--muted)}
+.fst{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:14px;font-weight:700;color:var(--muted)}
+.fst .ico{width:16px;height:16px}.fst.on{color:var(--good)}
+.stp{margin-top:4px;color:var(--good)!important}
+.fact{flex:none;align-self:center}
+.mini{min-height:44px;padding:0 14px;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:700}
+.mini.go{background:var(--accent);color:var(--accent-ink);box-shadow:none}
+.fact .ok{font-size:13px;font-weight:700;color:var(--good)}.mutedt{font-size:13px;color:var(--muted)}
+.list li.new{font-weight:700}
+.code{font-family:var(--head);font-size:34px;font-weight:900;letter-spacing:.24em}
+.fban{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fban .dotn{flex:none;min-width:24px;height:24px;border-radius:12px;background:var(--bad);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.fban span:nth-child(2){flex:1}
 .clist .now{margin-left:auto;font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap}
 .page{padding-bottom:96px}
 </style>
@@ -614,17 +659,19 @@ Object.keys(S.profiles).forEach(a=>{ const p=S.profiles[a]; if(p.courses) return
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 const today=()=>{const d=new Date();d.setDate(d.getDate()+(S.dayOffset||0));return ymd(d);};
 const EMPTY=newCourse();
-const P=()=>{ const raw=S.profiles[S.aud];
+const PK=()=>S.me&&S.profiles[S.me]?S.me:S.aud;
+const P=()=>{ const raw=S.profiles[PK()];
   return new Proxy(raw,{
     get:(t,k)=>CF.includes(k)?(t.cur&&t.courses[t.cur]?t.courses[t.cur]:EMPTY)[k]:t[k],
     set:(t,k,v)=>{ if(CF.includes(k)){ if(!t.cur||!t.courses[t.cur]){ t.courses.main=t.courses.main||newCourse(); t.cur='main'; } t.courses[t.cur][k]=v; } else t[k]=v; return true; } }); };
-const RAW=()=>S.profiles[S.aud];
+const RAW=()=>S.profiles[PK()];
 const isStudent=()=>S.aud==='kids'||S.aud==='teen';
 const isGrown=()=>S.aud==='adult'||S.aud==='senior';
 const LV={low:'입문',mid:'기본',high:'실전'};
 const LVD={adult:{low:'퍼센트·비율부터 차근차근. 힌트를 처음부터 펼쳐 둡니다.',mid:'보고서 숫자는 읽지만 가끔 헷갈립니다.',high:'증가율·%p·기댓값까지 자신 있습니다.'},
   senior:{low:'처음부터 차근차근. 도움말을 미리 펼쳐 둡니다.',mid:'장보기 계산은 익숙합니다.',high:'할인·이자 계산도 자신 있습니다.'}};
-const nm=()=>{ const n=RAW().nick; return n?(S.aud==='senior'?n+' 님':n+'님'):''; };
+const KIN=['엄마','아빠','할머니','할아버지','이모','삼촌','고모','외할머니','외할아버지'];
+const nm=()=>{ const n=RAW().nick; return n?(KIN.includes(n)?n:S.aud==='senior'?n+' 님':n+'님'):''; };
 // 같은 학년·유형을 다시 고르면 같은 과정으로 돌아온다
 function courseKey(a,st){
   if(a==='kids') return 'g'+st.grade+'-'+st.dir;
@@ -718,7 +765,7 @@ const I={
  check:ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), lock:ic('<rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
  bulb:ic('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'),
  sun:ic('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'),
- redo:ic('<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>'), cal:ic('<rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+ redo:ic('<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>'), fam:ic('<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M2.5 20c.6-3.8 2.9-6 5.5-6s4.9 2.2 5.5 6M13.5 19.5c.4-2.6 1.6-4.2 3-4.2s2.8 1.4 3.5 4.2"/>'), cal:ic('<rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
  dot:ic('<circle cx="12" cy="12" r="3"/>'), copy:ic('<rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>'),
  flame:'<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="#FF9600" d="M12 2c1.2 4 6 6 6 12a6 6 0 0 1-12 0c0-2.8 1.2-4.6 2.7-6 .3 1.8 1 3 2.3 3.6C10.8 8.6 11.2 5 12 2z"/><path fill="#FFC800" d="M12 12.5c.5 1.6 2.4 2.4 2.4 4.4a2.4 2.4 0 0 1-4.8 0c0-1.5 1-2.6 2.4-4.4z"/></svg>'
 };
@@ -809,14 +856,122 @@ function fig(f,post){
 /* ════════════ 화면 상태 ════════════ */
 const app=document.getElementById('app'), sheet=document.getElementById('sheet');
 let view='who', ob={}, L=null, R=null, tab='home';
-function applyTheme(){ const t=theme(); document.documentElement.dataset.theme=t; document.body.dataset.t=t; }
+function applyTheme(){ const t=(view==='who'||view==='famsetup'||!S.family)?'minimal':theme(); document.documentElement.dataset.theme=t; document.body.dataset.t=t; }
 let tt; function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2600); }
 function openSheet(h){ sheet.innerHTML='<div class="scrim" data-act="scrim"><div class="sheet" role="dialog" aria-modal="true">'+h+'</div></div>'; const b=sheet.querySelector('button,textarea'); if(b) b.focus(); }
 function closeSheet(){ sheet.innerHTML=''; }
-const top=(right=true)=>'<header class="top"><span class="mark">'+markSvg+'오분수학</span>'+(right?'<button class="textbtn" data-act="who">대상 변경</button>':'')+'</header>';
+const top=(right=true)=>'<header class="top"><span class="mark">'+markSvg+'오분수학</span>'+(right?'<button class="textbtn" data-act="who">'+(meM()?esc(meM().name)+' · 바꾸기':'다른 사람')+'</button>':'')+'</header>';
 
-/* ── 대상 선택 */
+/* ════════════ 가족: 부모와 자녀가 서로의 하루 5분을 확인한다 ════════════ */
+// S.family = {name, code, members:[{id,name,role,aud}], events:[{id,to,from,kind,date,at}], read:{id:1}, remind:'20:00'}
+const ROLE={parent:'부모',child:'자녀'};
+const audOfKey=k=>AUD[k]?k:((S.family&&S.family.members.find(m=>m.id===k))||{}).aud;
+const meM=()=>S.family&&S.family.members.find(m=>m.id===S.me);
+const famCode=()=>{ const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c=''; for(let i=0;i<6;i++) c+=A[Math.floor(Math.random()*A.length)]; return c; };
+const uid=p=>p+Math.random().toString(36).slice(2,10);
+let REM={m:{},ev:[]}, famSubs=null;
+function recentDays(pr){ return Object.keys(pr.log||{}).filter(k=>pr.log[k].ep).sort().slice(-21); }
+function memberInfo(m){ // 이 기기 사람은 기록에서, 다른 기기 사람은 공유 집계에서
+  const pr=S.profiles[m.id];
+  if(pr) return {local:true,streak:pr.streak,lastDone:pr.lastDone,recent:recentDays(pr)};
+  const r=REM.m[m.id]||{}; return {local:false,streak:r.streak||0,lastDone:r.lastDone||null,recent:r.recent||[]};
+}
+function allMembers(){
+  const L=(S.family&&S.family.members)||[], ids=new Set(L.map(m=>m.id));
+  return L.concat(Object.values(REM.m).filter(r=>!ids.has(r.id)).map(r=>({id:r.id,name:r.name,role:r.role,aud:r.aud,remote:true})));
+}
+const doneToday=m=>memberInfo(m).recent.includes(today());
+function allEvents(){ const seen=new Set(), out=[]; ((S.family&&S.family.events)||[]).concat(REM.ev).forEach(e=>{ if(e&&e.id&&!seen.has(e.id)){ seen.add(e.id); out.push(e); } }); return out.sort((a,b)=>(b.at||'').localeCompare(a.at||'')); }
+const nameOf=id=>{ const m=allMembers().find(x=>x.id===id); return m?m.name:'가족'; };
+function sendEvent(to,kind){
+  const e={id:uid('e'),to,from:S.me,fromName:(meM()||{}).name||'',kind,date:today(),at:new Date().toISOString()};
+  S.family.events.push(e); if(S.family.events.length>300) S.family.events=S.family.events.slice(-300); save();
+  if(DB&&S.family.code) DB.doc('fam/'+S.family.code+'/ev/'+e.id).set(e).catch(()=>{});
+}
+const sentToday=(to,kind)=>allEvents().some(e=>e.from===S.me&&e.to===to&&e.kind===kind&&e.date===today());
+const stampsOn=(to)=>allEvents().filter(e=>e.to===to&&e.kind==='stamp'&&e.date===today()).map(e=>e.from);
+const myInbox=()=>allEvents().filter(e=>e.to===S.me&&(e.date||'')>=addDays(today(),-6));
+const unread=()=>myInbox().filter(e=>!(S.family.read||{})[e.id]);
+const evText=e=>{ const n=esc(e.fromName||nameOf(e.from)); return e.kind==='done'?n+' · 오늘 5분을 마쳤어요. 확인 도장을 찍어 주세요.':e.kind==='stamp'?n+' · 내 오늘 공부에 확인 도장을 찍었어요.':n+' · 콕! 오늘 5분 같이 해요.'; };
+function togetherDays(){ // 가족 모두가 한 날이 며칠째 이어지는지
+  const ms=allMembers(); if(ms.length<2) return 0; const info=ms.map(memberInfo);
+  let d=today(); if(!info.every(i=>i.recent.includes(d))) d=addDays(d,-1);
+  let n=0; while(n<21&&info.every(i=>i.recent.includes(d))){ n++; d=addDays(d,-1); } return n;
+}
+function publishFamily(){
+  if(!DB||!S.family||!S.family.code) return; const c=S.family.code;
+  DB.doc('fam/'+c).set({name:S.family.name,at:new Date().toISOString()}).catch(()=>{});
+  S.family.members.forEach(m=>{ const pr=S.profiles[m.id]; if(!pr) return;
+    DB.doc('fam/'+c+'/m/'+m.id).set({id:m.id,name:m.name,role:m.role,aud:m.aud,streak:pr.streak,lastDone:pr.lastDone,recent:recentDays(pr),dev:DEV,at:new Date().toISOString()}).catch(()=>{}); });
+}
+function subscribeFamily(){
+  if(!DB||!S.family||!S.family.code||famSubs) return; const c=S.family.code;
+  famSubs=[DB.collection('fam/'+c+'/m').onSnapshot(sn=>{ const m={}; sn.docs.forEach(d=>{ const b=d.data()||{}; if(b.id&&b.dev!==DEV) m[b.id]=Object.assign({},b); }); REM.m=m; if(view!=='lesson') render(); },()=>{}),
+           DB.collection('fam/'+c+'/ev').orderBy('at','desc').limit(200).onSnapshot(sn=>{ REM.ev=sn.docs.map(d=>Object.assign({},d.data()||{})); if(view!=='lesson') render(); },()=>{})];
+}
+function addMember(name,role,aud){
+  const id=uid('m'), pr=newProfile(); pr.nick=name;
+  // 이 기기에 예전 대상 기록이 있으면 첫 구성원에게 넘겨준다
+  const legacy=S.profiles[aud]; if(legacy&&legacy.onboarded&&!S.family.members.some(m=>m.aud===aud)){ S.profiles[id]=Object.assign(legacy,{nick:name}); S.profiles[aud]=newProfile(); }
+  else S.profiles[id]=pr;
+  S.family.members.push({id,name,role,aud}); save(); publishFamily(); return id;
+}
+const avatar=(m,sz=44)=>'<span class="av '+(m.role||'child')+'" style="width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz*.42)+'px" aria-hidden="true">'+esc((m.name||'?').slice(0,1))+'</span>';
+const memberForm=(pre='')=>'<div class="mform"><label for="mname">이름 또는 호칭</label><input id="mname" maxlength="10" placeholder="예: 엄마, 아빠, 지우" autocomplete="off">'+
+  '<p class="label">역할</p><div class="seg" role="radiogroup" aria-label="역할">'+['parent','child'].map(r=>'<button role="radio" aria-checked="'+(ob.role===r)+'" data-act="mRole" data-v="'+r+'">'+ROLE[r]+'</button>').join('')+'</div>'+
+  '<p class="label">어떤 문제를 풀까요</p><div class="seg four" role="radiogroup" aria-label="대상">'+Object.keys(AUD).map(k=>'<button role="radio" aria-checked="'+(ob.maud===k)+'" data-act="mAud" data-v="'+k+'">'+AUD[k].name+'</button>').join('')+'</div>'+
+  '<button class="btn sub" data-act="mAdd" style="margin-top:16px">'+pre+'구성원 추가</button></div>';
+
+function vFamSetup(){
+  const f=S.family;
+  if(!f||ob.fstep==='name'){
+    if(ob.join) return top(false)+'<main class="wrap"><section class="intro"><button class="textbtn" data-act="fBack" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;margin-left:-6px">'+I.back+'뒤로</button><h1 class="h1" style="margin-top:8px">가족 코드로 참여하기</h1><p class="lead">다른 가족 기기의 ‘가족’ 탭에 있는 6자리 코드를 넣어 주세요.</p>'+
+      '<div class="field"><label for="fcode">가족 코드</label><input id="fcode" maxlength="6" autocomplete="off" style="text-transform:uppercase;letter-spacing:.2em" placeholder="예: K7MQ2P"></div><div class="dock"><button class="btn" data-act="fJoin">참여하기</button></div></section></main>';
+    return top(false)+'<main class="wrap"><section class="intro"><p class="eyebrow">부모님과 함께하는 수학</p><h1 class="h1">우리 가족 이름을 정해 주세요</h1><p class="lead">부모님도 자녀도 매일 5분씩. 서로 했는지 확인하고 콕 찔러 줄 수 있어요.</p>'+
+      '<div class="field"><label for="fname">가족 이름</label><input id="fname" maxlength="12" autocomplete="off" placeholder="예: 지우네, 행복한 우리집" value="'+esc(f?f.name:'')+'"></div>'+
+      '<div class="dock stack"><button class="btn" data-act="fName">다음</button>'+(DB?'<button class="btn sub" data-act="fJoinGo">가족 코드가 있어요</button>':'')+'</div></section></main>';
+  }
+  return top(false)+'<main class="wrap"><section class="intro"><p class="eyebrow">'+esc(f.name)+'</p><h1 class="h1">누가 함께하나요?</h1><p class="lead">이 기기에서 공부할 사람을 모두 추가해 주세요. 다른 기기를 쓰는 가족은 나중에 가족 코드로 들어오면 됩니다.</p>'+
+    (f.members.length?'<ul class="mlist">'+f.members.map(m=>'<li><div class="mrow">'+avatar(m)+'<span><b>'+esc(m.name)+'</b><small>'+ROLE[m.role]+' · '+AUD[m.aud].name+'</small></span><button class="textbtn" data-act="mDel" data-id="'+m.id+'">빼기</button></div></li>').join('')+'</ul>':'')+
+    memberForm()+'<div class="dock"><button class="btn" data-act="fDone" '+(f.members.length?'':'disabled')+'>'+(f.members.length?f.members.length+'명으로 시작하기':'한 명 이상 추가해 주세요')+'</button></div></section></main>';
+}
+/* ── 누가 공부하나요? */
 function vWho(){
+  const f=S.family, ms=allMembers();
+  return (S.me&&P().onboarded?top(false).replace('</header>','<button class="textbtn" data-act="home">돌아가기</button></header>'):top(false))+'<main class="wrap"><section class="intro"><p class="eyebrow">'+esc(f.name)+' · 하루 5분, 함께 모이는 방울</p><h1 class="h1">누가 공부하나요?</h1>'+
+  '<ul class="who">'+ms.map(m=>{ const i=memberInfo(m), dn=doneToday(m);
+    return '<li>'+(m.remote?'<div class="wrow">':'<button data-act="pickMe" data-id="'+m.id+'">')+avatar(m,52)+'<span><b>'+esc(m.name)+'</b><small>'+ROLE[m.role]+' · '+AUD[m.aud].name+(m.remote?' · 다른 기기':'')+'</small><em class="'+(dn?'':'not')+'">'+(dn?'오늘 완료 · ':'오늘 아직 · ')+'연속 '+i.streak+'일</em></span>'+(m.remote?'</div>':'<span class="chev">'+I.chev+'</span></button>')+'</li>'; }).join('')+
+  '</ul><div class="stack" style="margin-top:20px"><button class="btn sub" data-act="addSheet">가족 구성원 추가</button></div><p style="margin-top:16px;text-align:center"><button class="textbtn" data-act="intro">소개 다시 보기</button></p></section></main>';
+}
+/* ── 가족 탭 */
+function vFamily(){
+  const f=S.family, ms=allMembers(), me=S.me, tg=togetherDays(), inbox=myInbox();
+  const rows=ms.map(m=>{ const i=memberInfo(m), dn=doneToday(m), st=stampsOn(m.id), self=m.id===me;
+    let act='';
+    if(!self){ if(dn) act=sentToday(m.id,'stamp')?'<span class="ok">도장 찍음</span>':'<button class="mini go" data-act="stamp" data-id="'+m.id+'">확인 도장</button>';
+      else act=sentToday(m.id,'nudge')?'<span class="mutedt">콕 찔렀어요</span>':'<button class="mini" data-act="nudge" data-id="'+m.id+'">콕 찌르기</button>'; }
+    else act='<span class="mutedt">나</span>';
+    return '<li class="frow">'+avatar(m)+'<div class="fmain"><b>'+esc(m.name)+'</b><small>'+ROLE[m.role]+' · '+AUD[m.aud].name+' · 연속 '+i.streak+'일</small>'+
+      '<span class="fst '+(dn?'on':'')+'">'+(dn?I.check+'오늘 5분 완료':'오늘 아직')+'</span>'+(st.length?'<small class="stp">'+st.map(nameOf).map(esc).join('·')+' 확인함</small>':'')+'</div><div class="fact">'+act+'</div></li>'; }).join('');
+  return top()+'<main class="wrap page"><section class="sec"><p class="eyebrow">'+esc(f.name)+'</p><h1 class="h1">오늘 우리 가족</h1>'+
+    '<p class="lead">'+(ms.length<2?'가족을 한 명 더 추가하면 서로의 하루를 확인할 수 있어요.':tg?'가족 모두가 '+tg+'일째 함께 방울을 모으고 있어요.':'오늘 모두 5분을 마치면 ‘다 함께’ 기록이 시작됩니다.')+'</p></section>'+
+    '<section class="sec"><ul class="list fam">'+rows+'</ul></section>'+
+    '<section class="sec"><p class="eyebrow">나에게 온 알림</p>'+(inbox.length?'<ul class="list">'+inbox.slice(0,12).map(e=>'<li class="'+((f.read||{})[e.id]?'':'new')+'">'+evText(e)+'<small>'+(e.date===today()?'오늘':e.date.slice(5).replace('-','/'))+' '+new Date(e.at).toTimeString().slice(0,5)+'</small></li>').join('')+'</ul>':'<p class="fine">아직 알림이 없어요. 가족이 5분을 마치거나 콕 찌르면 여기에 와요.</p>')+'</section>'+
+    '<section class="sec"><p class="eyebrow">가족 수학 시간</p><div class="kv" style="border:0;padding-top:0"><span>매일 이 시간에 서로 알려 주기</span><b><input type="time" id="remind" value="'+esc(f.remind||'20:00')+'" aria-label="가족 수학 시간"></b></div>'+
+    '<p class="fine">지금은 앱을 열었을 때 알려 드려요. 휴대폰 알림은 앱으로 설치하는 단계에서 연결됩니다.</p></section>'+
+    '<section class="sec"><p class="eyebrow">다른 기기의 가족 연결</p>'+(DB&&f.code?'<div class="code">'+esc(f.code)+'</div><p class="fine" style="margin:8px 0 12px">'+(DB.local?'지금은 이 브라우저 안에서만 저장되는 모드예요. 이 브라우저의 다른 탭에서는 ‘가족 코드가 있어요’에 이 코드를 넣으면 같은 가족판을 봅니다. 여러 기기 연결은 Firebase 설정을 넣으면 켜집니다.':'다른 기기에서 앱을 열고 ‘가족 코드가 있어요’에 이 코드를 넣으면 같은 가족판을 봅니다.')+'</p><button class="btn sub" data-act="copyCode">가족 코드 복사</button>'
+      :'<p class="fine">가족 저장소를 준비하는 중이에요. 그동안은 이 기기 안의 가족끼리 확인할 수 있어요.</p>')+
+    '<div class="stack" style="margin-top:16px"><button class="btn sub" data-act="addSheet">가족 구성원 추가</button><button class="btn sub" data-act="who">다른 사람으로 바꾸기</button></div></section></main>'+tabs();
+}
+function famBanner(){
+  if(!S.family) return ''; const u=unread(), toStamp=allMembers().filter(m=>m.id!==S.me&&doneToday(m)&&!sentToday(m.id,'stamp'));
+  if(!u.length&&!toStamp.length) return '';
+  const line=u.length?evText(u[0]):esc(toStamp.map(m=>m.name).join('·'))+' · 오늘 5분을 마쳤어요. 확인해 주세요.';
+  return '<button class="fban" data-act="tab" data-v="family"><span class="dotn">'+(u.length+toStamp.length)+'</span><span>'+line+'</span>'+I.chev+'</button>';
+}
+
+/* ── 예전 대상 선택 화면 (가족 설정으로 대체, 지금은 쓰지 않음) */
+function vWhoOld(){
   return (S.aud&&P().onboarded?top(false).replace('</header>','<button class="textbtn" data-act="home">돌아가기</button></header>'):top(false))+'<main class="wrap"><section class="intro"><p class="eyebrow">하루 5분 · 작은 방울이 모여 무게가 됩니다</p><h1 class="h1">누가 함께할까요?</h1><p class="lead">고르는 순간 화면과 글씨, 문제가 그분께 맞게 바뀝니다.</p>'+
   '<ul class="who">'+Object.keys(AUD).map(k=>{ const a=AUD[k], p=S.profiles[k];
     return '<li><button data-act="pickAud" data-a="'+k+'"><span class="sw '+a.theme+'" aria-hidden="true">'+a.sw+'</span><span><b>'+a.name+'</b><small>'+a.desc+'</small>'+(p.onboarded?'<em>'+(p.nick?esc(p.nick)+' · ':'')+'진행 중 · 연속 '+p.streak+'일'+((k==='kids'||k==='teen')&&Object.keys(p.courses).length>1?' · 과정 '+Object.keys(p.courses).length+'개':'')+'</em>':'')+'</span><span class="chev">'+I.chev+'</span></button></li>'; }).join('')+
@@ -871,10 +1026,64 @@ function poolIds(p){ const ids=new Set(); episodes(p).forEach(e=>e.qs.forEach(q=
 // 공유 집계: 기기마다 이번 주 문서 하나에 자기 집계만 덮어쓴다 (이름·닉네임 없이 문항 번호와 횟수만)
 let DB=null, SH={}, lastPush={};
 const DEV=(()=>{ try{ let d=localStorage.getItem('obsuhak.dev'); if(!d){ d=Math.random().toString(36).slice(2,12); localStorage.setItem('obsuhak.dev',d); } return d; }catch(e){ return 'anon'+Math.random().toString(36).slice(2,8); } })();
-try{ if(window.claude&&claude.use) claude.use('db').then(db=>{ DB=db; if(DB&&S.aud){ pushMine(S.aud); if(view!=='lesson') render(); } }).catch(()=>{}); }catch(e){}
+/* ── DB 어댑터: Firebase Firestore(설정이 있을 때) → Claude 앱 DB(앱 안에서 열었을 때) → 브라우저 localStorage 순서로 고른다.
+   세 가지 모두 같은 모양: DB.doc(path).set(obj)/get(), DB.collection(path).where(f,'==',v).orderBy(f,dir).limit(n).get()/onSnapshot(cb,err) */
+const FB_VER='10.12.2', FB_URL='https://www.gstatic.com/firebasejs/'+FB_VER+'/';
+const fbReady=()=>{ try{ const c=(typeof firebaseConfig!=='undefined')&&firebaseConfig; return !!(c&&typeof c==='object'&&c.apiKey&&c.projectId); }catch(e){ return false; } };
+const wrapSnap=docs=>({size:docs.length,empty:!docs.length,docs});
+function queryOps(run,listen){ // 조건을 쌓아 두었다가 get/onSnapshot에서 한 번에 적용
+  const mk=st=>({
+    where:(f,op,v)=>mk(Object.assign({},st,{w:st.w.concat([[f,op,v]])})),
+    orderBy:(f,dir)=>mk(Object.assign({},st,{o:[f,dir||'asc']})),
+    limit:n=>mk(Object.assign({},st,{l:n})),
+    get:()=>run(st),
+    onSnapshot:(cb,err)=>listen(st,cb,err)});
+  return mk({w:[],o:null,l:0});
+}
+async function firebaseDB(){
+  const [appM,fsM]=await Promise.all([import(FB_URL+'firebase-app.js'),import(FB_URL+'firebase-firestore.js')]);
+  const app=appM.getApps().length?appM.getApp():appM.initializeApp(firebaseConfig);
+  try{ // 보안 규칙이 로그인을 요구할 때를 대비해 익명 로그인을 시도한다 (꺼져 있어도 계속 진행)
+    const auM=await import(FB_URL+'firebase-auth.js'); const au=auM.getAuth(app);
+    if(!au.currentUser) await Promise.race([auM.signInAnonymously(au),new Promise(r=>setTimeout(r,4000))]);
+  }catch(e){}
+  const fs=fsM.getFirestore(app);
+  const conv=d=>({id:d.id,exists:d.exists(),data:()=>d.data()});
+  const q=(path,st)=>{ const cs=st.w.map(x=>fsM.where(x[0],x[1],x[2])); if(st.o) cs.push(fsM.orderBy(st.o[0],st.o[1])); if(st.l) cs.push(fsM.limit(st.l)); return fsM.query(fsM.collection(fs,path),...cs); };
+  return {kind:'firebase',
+    doc:path=>({set:(o)=>fsM.setDoc(fsM.doc(fs,path),JSON.parse(JSON.stringify(o))),get:()=>fsM.getDoc(fsM.doc(fs,path)).then(conv)}),
+    collection:path=>queryOps(st=>fsM.getDocs(q(path,st)).then(sn=>wrapSnap(sn.docs.map(conv))),
+      (st,cb,err)=>fsM.onSnapshot(q(path,st),sn=>cb(wrapSnap(sn.docs.map(conv))),e=>err&&err(e)))};
+}
+function localDB(){ // 같은 브라우저 안(여러 탭 포함)에서 가족판·알림·집계를 그대로 쓰게 한다
+  const LK='obsuhak.localdb', subs=new Set();
+  const load=()=>{ try{ return JSON.parse(localStorage.getItem(LK)||'{}')||{}; }catch(e){ return {}; } };
+  let mem=load();
+  const store=()=>{ try{ localStorage.setItem(LK,JSON.stringify(mem)); }catch(e){} };
+  const norm=p=>String(p).replace(/^\/+|\/+$/g,'');
+  const run=(path,st)=>{ const base=norm(path)+'/', depth=base.split('/').length;
+    let docs=Object.keys(mem).filter(k=>k.startsWith(base)&&k.split('/').length===depth).map(k=>({id:k.slice(base.length),data:mem[k]}));
+    st.w.forEach(([f,op,v])=>{ docs=docs.filter(d=>{ const x=(d.data||{})[f]; return op==='=='?x===v:op==='!='?x!==v:op==='>'?x>v:op==='>='?x>=v:op==='<'?x<v:op==='<='?x<=v:true; }); });
+    if(st.o){ const [f,dir]=st.o, s=dir==='desc'?-1:1; docs.sort((a,b)=>{ const x=(a.data||{})[f], y=(b.data||{})[f]; return x===y?0:(x>y?s:-s); }); }
+    if(st.l) docs=docs.slice(0,st.l);
+    return wrapSnap(docs.map(d=>({id:d.id,exists:true,data:()=>JSON.parse(JSON.stringify(d.data))}))); };
+  const fire=()=>subs.forEach(s=>{ try{ s.cb(run(s.path,s.st)); }catch(e){ s.err&&s.err(e); } });
+  window.addEventListener('storage',e=>{ if(e.key===LK){ mem=load(); fire(); } });
+  return {kind:'local',local:true,
+    doc:path=>({set:o=>{ mem[norm(path)]=JSON.parse(JSON.stringify(o)); store(); setTimeout(fire,0); return Promise.resolve(); },
+      get:()=>{ const k=norm(path), has=Object.prototype.hasOwnProperty.call(mem,k); return Promise.resolve({id:k.split('/').pop(),exists:has,data:()=>has?JSON.parse(JSON.stringify(mem[k])):undefined}); }}),
+    collection:path=>queryOps(st=>Promise.resolve(run(path,st)),
+      (st,cb,err)=>{ const s={path,st,cb,err}; subs.add(s); setTimeout(()=>{ if(subs.has(s)) cb(run(path,st)); },0); return ()=>subs.delete(s); })};
+}
+async function pickDB(){
+  if(fbReady()){ try{ return await firebaseDB(); }catch(e){ try{ console.warn('[오분수학] Firebase 연결 실패 → localStorage 모드로 동작합니다.',e); }catch(_){} } }
+  try{ if(window.claude&&claude.use){ const db=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),5000))]); if(db) return db; } }catch(e){}
+  return localDB();
+}
+pickDB().catch(()=>localDB()).then(db=>{ DB=db||localDB(); if(DB){ if(S.aud) pushMine(S.aud); publishFamily(); subscribeFamily(); if(view!=='lesson') render(); } }).catch(()=>{});
 function pushMine(aud){
   if(!DB) return; const w=weekOf(today()), q={};
-  Object.values(S.profiles[aud].courses).forEach(c=>Object.entries((c.weeks||{})[w]||{}).forEach(([id,n])=>q[id]=(q[id]||0)+n));
+  Object.keys(S.profiles).filter(k=>audOfKey(k)===aud).forEach(k=>Object.values(S.profiles[k].courses||{}).forEach(c=>Object.entries((c.weeks||{})[w]||{}).forEach(([id,n])=>q[id]=(q[id]||0)+n)));
   const body=JSON.stringify(q), k=aud+w; if(lastPush[k]===body||!Object.keys(q).length) return; lastPush[k]=body;
   DB.doc('misses/'+w+'_'+aud+'_'+DEV).set({w,a:aud,q,at:new Date().toISOString()}).catch(()=>{ lastPush[k]=null; });
 }
@@ -961,7 +1170,7 @@ function vHome(){
   const rec=recoverable(p);
   const stLabel={done:'완료',open:'오늘 열림',tomorrow:'내일 무료 해금',locked:'앞 편을 마치면 열림',soon:'준비 중'};
   return top()+'<main class="wrap page">'+
-   '<section class="sec greet">'+(tone==='kids'?'<div class="row">'+mascot()+'<h1 class="h1" style="font-size:24px">'+greet+'</h1></div>':'<h1 class="h1">'+greet+'</h1>')+
+   famBanner()+'<section class="sec greet">'+(tone==='kids'?'<div class="row">'+mascot()+'<h1 class="h1" style="font-size:24px">'+greet+'</h1></div>':'<h1 class="h1">'+greet+'</h1>')+
    (isGrown()&&p.level?'<button class="cswitch" data-act="levelSheet"><span><small>내 수준</small><b>'+LV[p.level]+'</b></span><span class="go">수준 바꾸기'+I.chev+'</span></button>':'')+
    (isStudent()?'<button class="cswitch" data-act="courses"><span><small>지금 과정</small><b>'+esc(courseLabel(S.aud,p.setup))+'</b></span><span class="go">'+(Object.keys(RAW().courses).length>1?'다른 과정 · '+Object.keys(RAW().courses).length+'개':'다른 학년')+I.chev+'</span></button>':'')+'</section>'+
    '<section class="sec" style="padding-top:12px"><div class="streak"><div class="wd">'+waterScene(attDays(p))+'<div><p class="eyebrow">연속 출석</p><div class="n num">'+p.streak+'<small>일</small></div><small class="wn">'+stageLine(p)+'</small></div></div>'+
@@ -975,7 +1184,8 @@ function vHome(){
    '</main>'+tabs();
 }
 function tabs(){ const t=(k,l,i)=>'<button data-act="tab" data-v="'+k+'" '+(tab===k?'aria-current="page"':'')+'>'+i+l+'</button>';
-  return '<nav class="tabs"><div>'+t('home','오늘',I.sun)+t('review','복습',I.redo)+t('record','기록',I.cal)+'</div></nav>'; }
+  const n=S.family?unread().length:0;
+  return '<nav class="tabs"><div class="t4">'+t('home','오늘',I.sun)+t('review','복습',I.redo)+t('family','가족'+(n?'<i class="tb">'+n+'</i>':''),I.fam)+t('record','기록',I.cal)+'</div></nav>'; }
 
 /* ── 복습 */
 function weekSection(p){
@@ -1124,7 +1334,9 @@ function finish(){
   if(mode==='recover'){ const y=addDays(t,-1); p.recovered.push(y); p.lastDone=y; }
   if(mode==='taste') p.tasteDone=true;
   if(mode==='check'){ R.prevLevel=p.checkDone?p.level:null; p.checkDone=true; p.level=ok>=4?'high':ok>=2?'mid':'low'; }
-  R.after=p.streak; save(); L=null; view='result'; render(); scrollTo(0,0);
+  R.after=p.streak; save();
+  if(S.family&&(mode==='ep'||mode==='weekly')&&R.fresh){ const others=allMembers().filter(m=>m.id!==S.me); others.forEach(m=>sendEvent(m.id,'done')); R.told=others.map(m=>m.name); publishFamily(); }
+  L=null; view='result'; render(); scrollTo(0,0);
 }
 
 /* ── 결과 */
@@ -1165,6 +1377,7 @@ function vResult(){
   return top()+'<main class="wrap page"><section class="res">'+hero+'<p class="eyebrow">'+esc([r.code,r.title].filter(Boolean).join(' '))+'</p><h1 class="h1">'+title+'</h1>'+
     (r.mode==='recover'?'':'<div class="score num">'+r.ok+'<small> / '+r.n+'</small></div>')+'<p class="unlock">'+unlock+'</p></section>'+
     '<section class="sec"><div class="stack"><button class="btn" data-act="'+ctaAct+'">'+cta+'</button><button class="btn sub" data-act="copyShare">'+I.copy+shareLabel+'</button><button class="btn sub" data-act="copyFb">'+I.copy+'테스트 피드백 복사</button></div></section>'+
+    (r.told&&r.told.length?'<section class="sec"><p class="fine" style="color:var(--ink)">'+esc(r.told.join('·'))+'에게 오늘 5분을 마쳤다고 알렸어요. 확인 도장이 오면 가족 탭에서 볼 수 있어요.</p></section>':'')+
     (r.wrongTags.length?'<section class="sec"><p class="eyebrow">이번에 잡힌 약점 태그</p><ul class="list">'+r.wrongTags.map(t=>'<li class="wt"><b>'+esc(t)+'</b><span>복습에 추가</span></li>').join('')+'</ul></section>':'')+
     (tips.length?'<section class="sec"><p class="eyebrow">'+(S.aud==='adult'?'오늘의 스몰톡':'오늘의 생활 팁')+'</p><ul class="list">'+tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></section>':'')+
     '</main>';
@@ -1277,13 +1490,15 @@ function closeIntro(){ const el=document.getElementById('intro'); if(el._stop) e
 function render(){
   applyTheme();
   let h;
-  if(!S.aud||view==='who') h=vWho();
+  if(!S.family||view==='famsetup') h=vFamSetup();
+  else if(!S.me||view==='who') h=vWho();
   else if(view==='setup') h=vSetup();
   else if(view==='courses') h=vCourses();
   else if(view==='lesson') h=vLesson();
   else if(view==='result') h=vResult();
-  else h=tab==='review'?vReview():tab==='record'?vRecord():vHome();
+  else h=tab==='review'?vReview():tab==='record'?vRecord():tab==='family'?vFamily():vHome();
   app.innerHTML=h;
+  if(view==='home'&&tab==='family'&&S.family){ const r=S.family.read=S.family.read||{}; let ch=0; myInbox().forEach(e=>{ if(!r[e.id]){ r[e.id]=1; ch=1; } }); if(ch){ save(); const b=document.querySelector('.tb'); if(b) b.remove(); } }
 }
 function copy(text){
   const fallback=()=>openSheet('<h3>아래 글을 길게 눌러 복사해 주세요</h3><p>이 화면에서는 자동 복사가 막혀 있습니다.</p><textarea readonly>'+esc(text)+'</textarea><button class="btn" data-act="close">닫기</button>');
@@ -1301,7 +1516,27 @@ document.addEventListener('click',e=>{
     case 'scrim': if(e.target===el) closeSheet(); break;
     case 'close': closeSheet(); break;
     case 'who': view='who'; closeSheet(); render(); scrollTo(0,0); break;
-    case 'pickAud': S.aud=d.a; save(); pushMine(S.aud); ob={units:[],diff:'mid',goal:'naesin'}; tab='home';
+    case 'fName': { const v=(document.getElementById('fname').value||'').trim().slice(0,12); if(!v){ toast('가족 이름을 입력해 주세요'); break; }
+      if(!S.family) S.family={name:v,code:famCode(),members:[],events:[],read:{},remind:'20:00'}; else S.family.name=v;
+      ob={fstep:'members',role:'parent',maud:'adult'}; view='famsetup'; save(); publishFamily(); render(); scrollTo(0,0); break; }
+    case 'fJoinGo': ob={join:true}; render(); break;
+    case 'fBack': ob={}; render(); break;
+    case 'fJoin': { const c=(document.getElementById('fcode').value||'').trim().toUpperCase(); if(c.length!==6||!DB){ toast('6자리 코드를 확인해 주세요'); break; }
+      DB.doc('fam/'+c).get().then(sn=>{ if(!sn.exists){ toast(DB.local?'이 브라우저에서 그 코드를 찾지 못했어요 · 다른 기기 연결은 Firebase 설정 후 가능해요':'그 코드의 가족을 찾지 못했어요'); return; }
+        S.family={name:(sn.data()||{}).name||'우리 가족',code:c,members:[],events:[],read:{},remind:'20:00'}; ob={fstep:'members',role:'parent',maud:'adult'}; view='famsetup'; save(); subscribeFamily(); render(); toast((S.family.name)+'에 참여했어요'); }).catch(()=>toast('지금은 가족을 찾을 수 없어요')); break; }
+    case 'mRole': ob.role=d.v; ob.maud=d.v==='parent'?'adult':'kids'; { const nm0=(document.getElementById('mname')||{}).value; render(); if(nm0) document.getElementById('mname').value=nm0; } break;
+    case 'mAud': ob.maud=d.v; { const nm0=(document.getElementById('mname')||{}).value; const inSheet=!!sheet.innerHTML; if(inSheet){ openSheet(addSheetHtml()); } else render(); if(nm0) document.getElementById('mname').value=nm0; } break;
+    case 'mAdd': { const v=(document.getElementById('mname').value||'').trim().slice(0,10); if(!v){ toast('이름이나 호칭을 입력해 주세요'); break; }
+      addMember(v,ob.role||'child',ob.maud||'kids'); toast(v+' 추가 완료'); if(sheet.innerHTML){ closeSheet(); render(); } else { render(); } break; }
+    case 'mDel': S.family.members=S.family.members.filter(m=>m.id!==d.id); delete S.profiles[d.id]; save(); render(); break;
+    case 'fDone': ob={}; view='who'; save(); subscribeFamily(); render(); scrollTo(0,0); break;
+    case 'addSheet': ob=Object.assign(ob||{},{role:ob&&ob.role||'child',maud:ob&&ob.maud||'kids'}); openSheet(addSheetHtml()); break;
+    case 'pickMe': { const m=S.family.members.find(x=>x.id===d.id); if(!m) break; S.me=m.id; S.aud=m.aud; save(); pushMine(S.aud); ob={units:[],diff:'mid',goal:'naesin'}; tab='home';
+      view=isStudent()&&Object.keys(RAW().courses).length?'courses':P().onboarded?'home':'setup'; render(); scrollTo(0,0); remindCheck(); break; }
+    case 'stamp': sendEvent(d.id,'stamp'); toast(nameOf(d.id)+'에게 확인 도장을 찍었어요'); if(theme()==='kids') burst(); plink(5,.8); render(); break;
+    case 'nudge': sendEvent(d.id,'nudge'); toast(nameOf(d.id)+'에게 콕! 알림을 보냈어요'); render(); break;
+    case 'copyCode': copy('오분수학 가족 코드: '+S.family.code+' ('+S.family.name+')'); break;
+    case 'pickAud': S.me=null; S.aud=d.a; save(); pushMine(S.aud); ob={units:[],diff:'mid',goal:'naesin'}; tab='home';
       view=isStudent()&&Object.keys(RAW().courses).length?'courses':isGrown()&&!RAW().nick?'setup':P().onboarded?'home':'setup'; render(); scrollTo(0,0); break;
     case 'courses': view='courses'; closeSheet(); render(); scrollTo(0,0); break;
     case 'pickCourse': RAW().cur=d.k; save(); goHome(); toast(courseLabel(S.aud,P().setup)+' 이어서 시작'); break;
@@ -1354,7 +1589,7 @@ document.addEventListener('click',e=>{
     case 'copyFb': copy(feedbackText()); break;
     case 'skip': if(d.n==='sun'){ const dow=parse(today()).getDay(); S.dayOffset=(S.dayOffset||0)+(dow===0?7:7-dow); } else S.dayOffset=+d.n?(S.dayOffset||0)+(+d.n):0; save(); render(); toast('기준일: '+today()); break;
     case 'resetAsk': openSheet('<h3>'+AUD[S.aud].name+' 기록을 지울까요?</h3><p>연속 출석, 오답 노트, 해금된 편이 이 기기에서 지워지고 되돌릴 수 없습니다.</p><div class="stack"><button class="btn sub" data-act="close">취소</button><button class="btn bad" data-act="reset">초기화</button></div>'); break;
-    case 'reset': S.profiles[S.aud]=newProfile(); save(); closeSheet(); ob={units:[],diff:'mid',goal:'naesin'}; view='setup'; render(); scrollTo(0,0); break;
+    case 'reset': S.profiles[PK()]=Object.assign(newProfile(),{nick:RAW().nick}); save(); closeSheet(); ob={units:[],diff:'mid',goal:'naesin'}; view='setup'; render(); scrollTo(0,0); break;
   }
 });
 document.addEventListener('input',e=>{
@@ -1371,9 +1606,17 @@ function saveNick(){
   const raw=RAW(), had=!!raw.nick; raw.nick=v; save(); const wasEdit=ob.editNick; ob={};
   if(wasEdit||had&&P().checkDone){ toast(nm()+', 반갑습니다'); goHome(); } else { render(); scrollTo(0,0); }
 }
+document.addEventListener('change',e=>{ if(e.target.id==='remind'&&S.family){ S.family.remind=e.target.value; save(); toast('가족 수학 시간을 '+e.target.value+'로 정했어요'); } });
+function addSheetHtml(){ return '<h3>가족 구성원 추가</h3><p>이 기기에서 함께 공부할 사람을 추가해요.</p>'+memberForm(); }
+function remindCheck(){ // 가족 수학 시간이 지났는데 아직이면 알려 준다
+  if(!S.family||!S.me) return; const t=new Date(), hm=pad(t.getHours())+':'+pad(t.getMinutes());
+  if(hm>=(S.family.remind||'20:00')&&!doneToday(meM())) setTimeout(()=>toast('가족 수학 시간이에요. 오늘 5분을 마치면 가족에게 알려 드려요.'),700);
+}
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.getElementById('intro').innerHTML){ closeIntro(); return; } if(e.target.id==='nick'&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){ e.preventDefault(); saveNick(); return; } if(e.key==='Escape'&&sheet.innerHTML) closeSheet(); });
 
-if(S.aud&&isStudent()&&Object.keys(RAW().courses).length>1) view='courses'; else if(S.aud&&isGrown()&&!RAW().nick) view='setup'; else if(S.aud&&P().onboarded) view='home';
+if(!S.family) view='famsetup';
+else if(!S.me||!S.profiles[S.me]){ S.me=null; view='who'; }
+else { S.aud=meM().aud; view='who'; } // 열 때마다 누가 공부하는지 먼저 고른다
 render();
 if(!S.introSeen) showIntro();
 }
