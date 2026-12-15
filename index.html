@@ -281,6 +281,23 @@ body[data-t=classic] .av{border-radius:4px;font-family:var(--head)}
 .fact .ok{font-size:13px;font-weight:700;color:var(--good)}.mutedt{font-size:13px;color:var(--muted)}
 .list li.new{font-weight:700}
 .code{font-family:var(--head);font-size:34px;font-weight:900;letter-spacing:.24em}
+/* 가족 코드 · π 조각 */
+.piwrap{position:relative;display:flex;align-items:center;justify-content:center;margin:22px -12px 2px;overflow:hidden}
+.piwrap.plain{justify-content:flex-start}
+.pictx{flex:1 1 0;min-width:0;font:500 13.5px/1.25 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;color:var(--muted);white-space:nowrap;overflow:hidden;opacity:.5}
+.pictx.l{text-align:right;-webkit-mask-image:linear-gradient(90deg,transparent,#000 90%);mask-image:linear-gradient(90deg,transparent,#000 90%)}
+.pictx.r{-webkit-mask-image:linear-gradient(270deg,transparent,#000 90%);mask-image:linear-gradient(270deg,transparent,#000 90%)}
+.picore{flex:none;margin:0 .16em;font-family:var(--head);font-size:clamp(40px,13vw,56px);font-weight:900;line-height:1.08;letter-spacing:.1em;padding-left:.1em;font-variant-numeric:tabular-nums;transform-origin:50% 55%;animation:pizoom 1.8s cubic-bezier(.2,.9,.25,1) both,pibreathe 5.4s ease-in-out 1.8s infinite}
+@keyframes pizoom{0%{opacity:0;transform:scale(.5);filter:blur(5px)}60%{opacity:1;transform:scale(1.16);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+@keyframes pibreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.piwrap.plain .picore{letter-spacing:.16em}
+.pilead{margin:16px 0 0;font-size:16px;line-height:1.65;color:var(--ink)}
+.pilead b{font-weight:700}
+body[data-t=classic] .pilead{font-size:18px}
+.codewrap{display:inline-block;transform-origin:left center;animation:codepulse 6s ease-in-out infinite}
+.codepos{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+@keyframes codepulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.02);opacity:.94}}
+@media (prefers-reduced-motion:reduce){.picore,.codewrap{animation:none}}
 .fban{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .fban .dotn{flex:none;min-width:24px;height:24px;border-radius:12px;background:var(--bad);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
 .fban span:nth-child(2){flex:1}
@@ -918,7 +935,13 @@ const top=(right=true)=>'<header class="top"><button class="mark" data-act="mark
 const ROLE={parent:'부모',child:'자녀',self:'혼자 공부'};
 const audOfKey=k=>AUD[k]?k:((S.family&&S.family.members.find(m=>m.id===k))||{}).aud;
 const meM=()=>S.family&&S.family.members.find(m=>m.id===S.me);
-const famCode=()=>{ const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c=''; for(let i=0;i<6;i++) c+=A[Math.floor(Math.random()*A.length)]; return c; };
+/* ── 가족 코드 = 원주율 π의 6자리 조각 ──
+   π의 소수점 이하 200자리(검증값)에서 연속된 6자리를 떼어 낸다. pos = 소수점 이하 몇 번째 자리에서 시작하는지(1부터, 예: pos=1 → 141592) */
+const PI_DIGITS='14159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706798214808651328230664709384460955058223172535940812848111745028410270193852110555964462294895493038196';
+function newFamCode(){ const idx=Math.floor(Math.random()*(PI_DIGITS.length-5)); return {code:PI_DIGITS.slice(idx,idx+6),pos:idx+1}; }
+const famCode=()=>newFamCode().code; // 옛 호출부 호환(6글자 문자열)
+function ensureFamCode(f){ if(f&&!f.code){ const n=newFamCode(); f.code=n.code; f.codePos=n.pos; } return f; }
+const piAround=pos=>pos?{pre:PI_DIGITS.slice(Math.max(0,pos-17),pos-1),post:PI_DIGITS.slice(pos+5,pos+21)}:{pre:'',post:''};
 const uid=p=>p+Math.random().toString(36).slice(2,10);
 let REM={m:{},ev:[]}, famSubs=null;
 function recentDays(pr){ return Object.keys(pr.log||{}).filter(k=>pr.log[k].ep).sort().slice(-21); }
@@ -951,7 +974,7 @@ function togetherDays(){ // 가족 모두가 한 날이 며칠째 이어지는�
 }
 function publishFamily(){
   if(!DB||!S.family||!S.family.code) return; const c=S.family.code;
-  DB.doc('fam/'+c).set({name:S.family.name,at:new Date().toISOString()}).catch(()=>{});
+  DB.doc('fam/'+c).set({name:S.family.name,codePos:S.family.codePos||null,at:new Date().toISOString()}).catch(()=>{});
   S.family.members.forEach(m=>{ const pr=S.profiles[m.id]; if(!pr) return;
     DB.doc('fam/'+c+'/m/'+m.id).set({id:m.id,name:m.name,role:m.role,aud:m.aud,streak:pr.streak,lastDone:pr.lastDone,recent:recentDays(pr),dev:DEV,at:new Date().toISOString()}).catch(()=>{}); });
 }
@@ -993,8 +1016,8 @@ function vFamSetup(){
   if(!f&&!ob.pick) return vStart();
   if(!f&&ob.pick==='solo') return vSolo();
   if(!f||ob.fstep==='name'||(f.solo&&ob.pick==='family')){
-    if(ob.join) return top(false)+'<main class="wrap"><section class="intro"><button class="textbtn" data-act="fBack" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;margin-left:-6px">'+I.back+'뒤로</button><h1 class="h1" style="margin-top:8px">가족 코드로 참여하기</h1><p class="lead">다른 가족 기기의 ‘가족’ 탭에 있는 6자리 코드를 넣어 주세요.</p>'+
-      '<div class="field"><label for="fcode">가족 코드</label><input id="fcode" maxlength="6" autocomplete="off" style="text-transform:uppercase;letter-spacing:.2em" placeholder="예: K7MQ2P"></div><div class="dock"><button class="btn" data-act="fJoin">참여하기</button></div></section></main>';
+    if(ob.join) return top(false)+'<main class="wrap"><section class="intro"><button class="textbtn" data-act="fBack" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;margin-left:-6px">'+I.back+'뒤로</button><h1 class="h1" style="margin-top:8px">가족 코드로 참여하기</h1><p class="lead">다른 가족 기기의 ‘가족’ 탭에 있는 6자리 숫자 코드(π 조각)를 넣어 주세요.</p>'+
+      '<div class="field"><label for="fcode">가족 코드</label><input id="fcode" maxlength="6" inputmode="numeric" autocomplete="off" style="text-transform:uppercase;letter-spacing:.2em" placeholder="예: 926535"></div><div class="dock"><button class="btn" data-act="fJoin">참여하기</button></div></section></main>';
     return top(false)+'<main class="wrap"><section class="intro"><p class="eyebrow">부모님과 함께하는 수학</p><h1 class="h1">우리 가족 이름을 정해 주세요</h1><p class="lead">부모님도 자녀도 매일 5분씩. 서로 했는지 확인하고 콕 찔러 줄 수 있어요.</p>'+
       '<div class="field"><label for="fname">가족 이름</label><input id="fname" maxlength="12" autocomplete="off" placeholder="예: 지우네, 행복한 우리집" value="'+esc(f?f.name:'')+'"></div>'+
       '<div class="dock stack"><button class="btn" data-act="fName">다음</button>'+(!f?'<button class="btn sub" data-act="startBack">뒤로</button>':'')+''+(DB?'<button class="btn sub" data-act="fJoinGo">가족 코드가 있어요</button>':'')+'</div></section></main>';
@@ -1010,6 +1033,22 @@ function vWho(){
   '<ul class="who">'+ms.map(m=>{ const i=memberInfo(m), dn=doneToday(m);
     return '<li>'+(m.remote?'<div class="wrow">':'<button data-act="pickMe" data-id="'+m.id+'">')+avatar(m,52)+'<span><b>'+esc(m.name)+'</b><small>'+ROLE[m.role]+' · '+AUD[m.aud].name+(m.remote?' · 다른 기기':'')+'</small><em class="'+(dn?'':'not')+'">'+(dn?'오늘 완료 · ':'오늘 아직 · ')+'연속 '+i.streak+'일</em></span>'+(m.remote?'</div>':'<span class="chev">'+I.chev+'</span></button>')+'</li>'; }).join('')+
   '</ul><div class="stack" style="margin-top:20px"><button class="btn sub" data-act="addSheet">가족 구성원 추가</button></div><p style="margin-top:16px;text-align:center"><button class="textbtn" data-act="intro">소개 다시 보기</button></p></section></main>';
+}
+/* ── 가족 코드 공개: 끝없는 π에서 떼어 온 6자리 ── */
+function vFamCode(){
+  const f=S.family||{}, code=f.code||'', pos=f.codePos||0, isPi=/^\d{6}$/.test(code)&&pos>0, ctx=piAround(pos);
+  return top(false)+'<main class="wrap"><section class="intro">'+
+    '<p class="eyebrow">'+esc(f.name||'우리 가족')+' · 가족 코드</p>'+
+    '<h1 class="h1">'+(isPi?'π에서 떼어 온 우리 가족 숫자':'우리 가족의 숫자')+'</h1>'+
+    '<div class="piwrap'+(isPi?'':' plain')+'"'+(isPi?' role="img" aria-label="원주율 π의 소수점 '+pos+'번째 자리에서 가져온 우리 가족 코드 '+esc(code)+'"':'')+'>'+
+      (isPi?'<span class="pictx l" aria-hidden="true">'+ctx.pre+'</span>':'')+
+      '<span class="picore">'+esc(code)+'</span>'+
+      (isPi?'<span class="pictx r" aria-hidden="true">'+ctx.post+'</span>':'')+
+    '</div>'+
+    '<p class="pilead">'+(isPi?'끝없는 원주율 π의 소수점 <b>'+pos+'번째 자리</b>에서 떼어 온 우리 가족만의 6자리 조각이에요.':'끝없는 원주율 π에서 떼어 온 우리 가족만의 숫자 조각이에요.')+'</p>'+
+    '<p class="fine" style="margin-top:10px">다른 기기에서 앱을 열고 ‘가족 코드가 있어요’에 이 6자리를 넣으면 같은 가족판을 봅니다.</p>'+
+    '<div class="dock stack" style="margin-top:22px"><button class="btn" data-act="famCodeCopy">가족 코드 복사</button><button class="btn sub" data-act="famCodeGo">공부 시작하기</button></div>'+
+    '</section></main>';
 }
 /* ── 가족 탭 */
 function vFamily(){
@@ -1027,7 +1066,7 @@ function vFamily(){
     '<section class="sec"><p class="eyebrow">나에게 온 알림</p>'+(inbox.length?'<ul class="list">'+inbox.slice(0,12).map(e=>'<li class="'+((f.read||{})[e.id]?'':'new')+'">'+evText(e)+'<small>'+(e.date===today()?'오늘':e.date.slice(5).replace('-','/'))+' '+new Date(e.at).toTimeString().slice(0,5)+'</small></li>').join('')+'</ul>':'<p class="fine">아직 알림이 없어요. 가족이 5분을 마치거나 콕 찌르면 여기에 와요.</p>')+'</section>'+
     '<section class="sec"><p class="eyebrow">가족 수학 시간</p><div class="kv" style="border:0;padding-top:0"><span>매일 이 시간에 서로 알려 주기</span><b><input type="time" id="remind" value="'+esc(f.remind||'20:00')+'" aria-label="가족 수학 시간"></b></div>'+
     '<p class="fine">지금은 앱을 열었을 때 알려 드려요. 휴대폰 알림은 앱으로 설치하는 단계에서 연결됩니다.</p></section>'+
-    '<section class="sec"><p class="eyebrow">다른 기기의 가족 연결</p>'+(DB&&f.code?'<div class="code">'+esc(f.code)+'</div><p class="fine" style="margin:8px 0 12px">'+(DB.local?'지금은 이 브라우저 안에서만 저장되는 모드예요. 이 브라우저의 다른 탭에서는 ‘가족 코드가 있어요’에 이 코드를 넣으면 같은 가족판을 봅니다. 여러 기기 연결은 Firebase 설정을 넣으면 켜집니다.':'다른 기기에서 앱을 열고 ‘가족 코드가 있어요’에 이 코드를 넣으면 같은 가족판을 봅니다.')+'</p><button class="btn sub" data-act="copyCode">가족 코드 복사</button>'
+    '<section class="sec"><p class="eyebrow">다른 기기의 가족 연결</p>'+(DB&&f.code?'<div class="codewrap"><div class="code">'+esc(f.code)+'</div>'+(f.codePos&&/^\d{6}$/.test(f.code)?'<p class="codepos">π의 소수점 '+f.codePos+'번째 자리 조각</p>':'')+'</div><p class="fine" style="margin:8px 0 12px">'+(DB.local?'지금은 이 브라우저 안에서만 저장되는 모드예요. 이 브라우저의 다른 탭에서는 ‘가족 코드가 있어요’에 이 코드를 넣으면 같은 가족판을 봅니다. 여러 기기 연결은 Firebase 설정을 넣으면 켜집니다.':'다른 기기에서 앱을 열고 ‘가족 코드가 있어요’에 이 코드를 넣으면 같은 가족판을 봅니다.')+'</p><button class="btn sub" data-act="copyCode">가족 코드 복사</button>'
       :'<p class="fine">가족 저장소를 준비하는 중이에요. 그동안은 이 기기 안의 가족끼리 확인할 수 있어요.</p>')+
     '<div class="stack" style="margin-top:16px"><button class="btn sub" data-act="addSheet">가족 구성원 추가</button><button class="btn sub" data-act="who">다른 사람으로 바꾸기</button></div></section></main>'+tabs();
 }
@@ -1634,6 +1673,7 @@ function render(){
   applyTheme();
   let h;
   if(!S.family||view==='famsetup') h=vFamSetup();
+  else if(view==='famcode') h=vFamCode();
   else if(!S.me||view==='who') h=vWho();
   else if(view==='setup') h=vSetup();
   else if(view==='courses') h=vCourses();
@@ -1660,21 +1700,25 @@ document.addEventListener('click',e=>{
     case 'close': closeSheet(); break;
     case 'who': view='who'; closeSheet(); render(); scrollTo(0,0); break;
     case 'fName': { const v=(document.getElementById('fname').value||'').trim().slice(0,12); if(!v){ toast('가족 이름을 입력해 주세요'); break; }
-      if(!S.family) S.family={name:v,code:famCode(),members:[],events:[],read:{},remind:'20:00'};
-      else { S.family.name=v; if(S.family.solo){ delete S.family.solo; S.family.code=S.family.code||famCode(); S.family.members.forEach(m=>{ if(m.role==='self') m.role='parent'; }); } }
+      if(!S.family){ const n=newFamCode(); S.family={name:v,code:n.code,codePos:n.pos,members:[],events:[],read:{},remind:'20:00'}; }
+      else { S.family.name=v; if(S.family.solo){ delete S.family.solo; ensureFamCode(S.family); S.family.members.forEach(m=>{ if(m.role==='self') m.role='parent'; }); } }
       ob={fstep:'members',role:'parent',maud:'adult'}; view='famsetup'; save(); publishFamily(); render(); scrollTo(0,0); break; }
     case 'fJoinGo': ob={join:true}; render(); break;
     case 'fBack': if(S.family&&S.family.solo){ ob={}; view='home'; tab='record'; } else ob={pick:'family'}; render(); break;
     case 'fJoin': { const c=(document.getElementById('fcode').value||'').trim().toUpperCase(); if(c.length!==6||!DB){ toast('6자리 코드를 확인해 주세요'); break; }
       DB.doc('fam/'+c).get().then(sn=>{ if(!sn.exists){ toast(DB.local?'이 브라우저에서 그 코드를 찾지 못했어요 · 다른 기기 연결은 Firebase 설정 후 가능해요':'그 코드의 가족을 찾지 못했어요'); return; }
+        const fm=sn.data()||{};
         const keep=S.family&&S.family.solo?S.family:null; // 혼자 하던 사람은 기록을 그대로 들고 가족에 들어간다
-        S.family={name:(sn.data()||{}).name||'우리 가족',code:c,members:keep?keep.members.map(m=>Object.assign(m,{role:m.role==='self'?'parent':m.role})):[],events:keep?keep.events:[],read:keep?keep.read:{},remind:keep?keep.remind:'20:00'}; ob={fstep:'members',role:'parent',maud:'adult'}; view='famsetup'; save(); subscribeFamily(); render(); toast((S.family.name)+'에 참여했어요'); }).catch(()=>toast('지금은 가족을 찾을 수 없어요')); break; }
+        S.family={name:fm.name||'우리 가족',code:c,codePos:fm.codePos||0,members:keep?keep.members.map(m=>Object.assign(m,{role:m.role==='self'?'parent':m.role})):[],events:keep?keep.events:[],read:keep?keep.read:{},remind:keep?keep.remind:'20:00'}; ob={fstep:'members',role:'parent',maud:'adult',joined:true}; view='famsetup'; save(); subscribeFamily(); render(); toast((S.family.name)+'에 참여했어요'); }).catch(()=>toast('지금은 가족을 찾을 수 없어요')); break; }
     case 'mRole': ob.role=d.v; ob.maud=d.v==='parent'?'adult':'kids'; { const nm0=(document.getElementById('mname')||{}).value; render(); if(nm0) document.getElementById('mname').value=nm0; } break;
     case 'mAud': ob.maud=d.v; { const nm0=(document.getElementById('mname')||{}).value; const inSheet=!!sheet.innerHTML; if(inSheet){ openSheet(addSheetHtml()); } else render(); if(nm0) document.getElementById('mname').value=nm0; } break;
     case 'mAdd': { const v=(document.getElementById('mname').value||'').trim().slice(0,10); if(!v){ toast('이름이나 호칭을 입력해 주세요'); break; }
       addMember(v,ob.role||'child',ob.maud||'kids'); toast(v+' 추가 완료'); if(sheet.innerHTML){ closeSheet(); render(); } else { render(); } break; }
     case 'mDel': S.family.members=S.family.members.filter(m=>m.id!==d.id); delete S.profiles[d.id]; save(); render(); break;
-    case 'fDone': ob={}; view='who'; save(); subscribeFamily(); render(); scrollTo(0,0); track('onboarding_complete',{mode:'family',members:S.family.members.length}); break;
+    case 'fDone': { const joined=!!ob.joined; ob={}; save(); subscribeFamily();
+      view=(!joined&&S.family&&S.family.code)?'famcode':'who'; render(); scrollTo(0,0); track('onboarding_complete',{mode:'family',members:S.family.members.length}); if(view==='famcode') track('family_code_shown',{pos:S.family.codePos||0}); break; }
+    case 'famCodeCopy': copy('오분수학 가족 코드: '+(S.family.code||'')+(S.family.codePos?' (π의 소수점 '+S.family.codePos+'번째 자리)':'')); break;
+    case 'famCodeGo': ob={}; view='who'; save(); render(); scrollTo(0,0); break;
     case 'goSolo': ob={pick:'solo',maud:ob.maud||'adult'}; render(); scrollTo(0,0); break;
     case 'goFamily': ob={pick:'family'}; render(); scrollTo(0,0); break;
     case 'startBack': ob={}; render(); break;
@@ -1693,7 +1737,7 @@ document.addEventListener('click',e=>{
       view=isStudent()&&Object.keys(RAW().courses).length?'courses':P().onboarded?'home':'setup'; render(); scrollTo(0,0); remindCheck(); break; }
     case 'stamp': sendEvent(d.id,'stamp'); toast(nameOf(d.id)+'에게 확인 도장을 찍었어요'); if(theme()==='kids') burst(); plink(5,.8); render(); break;
     case 'nudge': sendEvent(d.id,'nudge'); toast(nameOf(d.id)+'에게 콕! 알림을 보냈어요'); render(); break;
-    case 'copyCode': copy('오분수학 가족 코드: '+S.family.code+' ('+S.family.name+')'); break;
+    case 'copyCode': copy('오분수학 가족 코드: '+S.family.code+(S.family.codePos?' (π의 소수점 '+S.family.codePos+'번째 자리)':'')); break;
     case 'pickAud': S.me=null; S.aud=d.a; save(); pushMine(S.aud); ob={units:[],diff:'mid',goal:'naesin'}; tab='home';
       view=isStudent()&&Object.keys(RAW().courses).length?'courses':isGrown()&&!RAW().nick?'setup':P().onboarded?'home':'setup'; render(); scrollTo(0,0); break;
     case 'courses': view='courses'; closeSheet(); render(); scrollTo(0,0); break;
