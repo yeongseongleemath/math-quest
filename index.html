@@ -1334,7 +1334,7 @@ function vFamSetup(){
   if(!f||ob.fstep==='name'||(f.solo&&ob.pick==='family')){
     if(ob.join&&ob.jfam) return vJoinReq();
     if(ob.join) return top(false)+'<main class="wrap"><section class="intro"><button class="textbtn" data-act="fBack" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;margin-left:-6px">'+I.back+'뒤로</button><h1 class="h1" style="margin-top:8px">초대 코드로 합류하기</h1><p class="lead">받은 6자리 초대 코드(알파벳 2자리 + π 숫자 4자리)를 넣어 주세요. 그룹을 처음 만든 사람이 승낙하면 들어가요.</p>'+
-      '<div class="field"><label for="fcode">초대 코드</label><input id="fcode" maxlength="6" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:.2em" placeholder="예: KM0324"></div><div class="dock"><button class="btn" data-act="fJoin">가족 찾기</button></div></section></main>';
+      '<div class="field"><label for="fcode">초대 코드</label><input id="fcode" maxlength="6" autocomplete="off" value="'+esc(ob.jcode||'')+'" autocapitalize="characters" autocorrect="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:.2em" placeholder="예: KM0324"></div><div class="dock"><button class="btn" data-act="fJoin">가족 찾기</button></div></section></main>';
     return top(false)+'<main class="wrap"><section class="intro"><p class="eyebrow">가족·친구와 함께하는 수학</p><h1 class="h1">그룹 이름을 정해 주세요</h1><p class="lead">가족도 친구도 매일 5분씩. 서로 했는지 확인하고 콕 찔러 줄 수 있어요.</p>'+
       '<div class="field"><label for="fname">그룹 이름</label><input id="fname" maxlength="12" autocomplete="off" placeholder="예: 지우네, 수학 친구들" value="'+esc(f?f.name:'')+'"></div>'+
       (famDayEditable(f)?'<div class="field"><label for="fday">특별한 날 4자리 <span class="mutedt">(선택)</span></label><input id="fday" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" style="letter-spacing:.2em" placeholder="예: 생일 0324 · 비워두면 랜덤" value="'+esc(f&&f.codeDay||'')+'"><p class="fine" style="margin-top:6px">원주율 π 속에서 이 숫자를 찾아 우리 가족 코드에 넣어요.</p></div>':'')+
@@ -1348,7 +1348,7 @@ function vJoinReq(){
   const J=ob.jfam, self=S.family&&S.family.solo?S.family.members[0]:null;
   if(!ob.jrole) ob.jrole=self?'parent':'child'; if(!ob.jaud) ob.jaud=self?self.aud:(ob.jrole==='parent'?'adult':'kids');
   return top(false)+'<main class="wrap"><section class="intro"><button class="textbtn" data-act="jBack" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;margin-left:-6px">'+I.back+'뒤로</button>'+
-    '<p class="eyebrow" style="margin-top:8px">'+esc(J.code)+'</p><h1 class="h1">‘'+esc(J.name)+'’에 참여 신청</h1><p class="lead">가족 안에서 나를 어떻게 부를지 알려 주세요. 가장이 승낙하면 바로 내 화면으로 들어가요.</p>'+
+    '<p class="eyebrow" style="margin-top:8px">'+esc(J.code)+'</p><h1 class="h1">‘'+esc(J.name)+'’에 참여 신청</h1>'+(J.owner?'<p class="fine" style="margin-top:6px">만든 사람 <b style="color:var(--ink)">'+esc(J.owner)+'</b></p>':'')+'<p class="lead">가족 안에서 나를 어떻게 부를지 알려 주세요. 가장이 승낙하면 바로 내 화면으로 들어가요.</p>'+
     '<div class="mform"><label for="jname">이름 또는 호칭</label><input id="jname" maxlength="10" placeholder="예: 엄마, 아빠, 지우" autocomplete="off" value="'+esc(ob.jname||(self&&self.name!=='나'?self.name:''))+'">'+
     '<p class="label">역할</p><div class="seg" role="radiogroup" aria-label="역할">'+['parent','child'].map(r=>'<button role="radio" aria-checked="'+(ob.jrole===r)+'" data-act="jRole" data-v="'+r+'">'+ROLE[r]+'</button>').join('')+'</div>'+
     '<p class="label">어떤 문제를 풀까요</p><div class="seg four" role="radiogroup" aria-label="대상">'+Object.keys(AUD).map(k=>'<button role="radio" aria-checked="'+(ob.jaud===k)+'" data-act="jAud" data-v="'+k+'">'+AUD[k].name+'</button>').join('')+'</div></div>'+
@@ -1710,7 +1710,7 @@ async function pickDB(){
   return localDB();
 }
 try{ const rn=sessionStorage.getItem('obsuhak.restored'); if(rn){ sessionStorage.removeItem('obsuhak.restored'); setTimeout(()=>toast('Google 계정에 저장된 기록을 불러왔어요'),600); } }catch(e){}
-pickDB().catch(()=>localDB()).then(db=>{ DB=db||localDB(); if(DB){ if(S.aud) pushMine(S.aud); publishFamily(); subscribeFamily(); watchJoinReq(); if(view!=='lesson') render(); } }).catch(()=>{});
+pickDB().catch(()=>localDB()).then(db=>{ DB=db||localDB(); if(DB){ if(S.aud) pushMine(S.aud); publishFamily(); subscribeFamily(); watchJoinReq(); if(view!=='lesson') render(); inviteFill(); } }).catch(()=>{});
 /* ════════════ 오늘 모두의 물통: dailyStats/{한국 날짜} ════════════
    1문제 = 10mL. totalDrops · totalProblems · participants(기기당 하루 1번) · byAge(연령대별 문제 수) */
 const POUR_ML=10, POOL_GOAL=10000;
@@ -2239,7 +2239,7 @@ function copy(text,msg){
 const APP_URL='https://yeongseongleemath.github.io/math-quest/';
 // 모든 초대 코드 복사 버튼(홈 배지·π 코드 화면·그룹 탭 카드)이 같은 문구를 쓴다: 코드 + 접속 링크
 function inviteText(){ const f=S.family||{};
-  return '「오분수학」 같이 풀어요!\n초대 코드: '+(f.code||'')+'\n접속하기: '+APP_URL; }
+  return '「오분수학」 같이 풀어요!\n초대 코드: '+(f.code||'')+'\n접속하기: '+APP_URL+(f.code?'?invite='+encodeURIComponent(f.code):''); }
 const inviteCopy=()=>copy(inviteText(),'초대 코드와 접속 링크를 복사했어요');
 function goHome(){ view='home'; tab='home'; render(); scrollTo(0,0); }
 function goToday(){
@@ -2266,10 +2266,13 @@ document.addEventListener('click',e=>{
     case 'fJoin': { const c=(document.getElementById('fcode').value||'').replace(/\s/g,'').toUpperCase(); if(!/^[A-Z0-9]{6}$/.test(c)||!DB){ toast('6자리 코드를 확인해 주세요 (예: KM0324)'); break; }
       if(S.family&&!S.family.solo&&S.family.code===c){ toast('이미 이 가족이에요'); break; }
       DB.doc('fam/'+c).get().then(sn=>{ if(!sn.exists){ toast(DB.local?'이 브라우저에서 그 코드를 찾지 못했어요 · 다른 기기 연결은 Firebase 설정 후 가능해요':'그 코드의 가족을 찾지 못했어요'); return; }
-        const fm=sn.data()||{}; ob=Object.assign({},ob,{jfam:{code:c,name:fm.name||'우리 가족',codePos:fm.codePos||0,codeDay:fm.codeDay||'',codeNear:!!fm.codeNear,by:fm.by||''}}); render(); scrollTo(0,0); }).catch(()=>toast('지금은 가족을 찾을 수 없어요')); break; }
+        const fm=sn.data()||{}; ob=Object.assign({},ob,{jfam:{code:c,name:fm.name||'우리 가족',codePos:fm.codePos||0,codeDay:fm.codeDay||'',codeNear:!!fm.codeNear,by:fm.by||''}}); render(); scrollTo(0,0);
+        if(fm.by) DB.collection('fam/'+c+'/m').get().then(ms=>{ const own=ms.docs.map(x=>x.data()||{}).filter(x=>x.dev===fm.by).sort((a,b)=>(a.role==='parent'?0:1)-(b.role==='parent'?0:1)).map(x=>x.name).filter(Boolean);
+          if(own.length&&ob.jfam&&ob.jfam.code===c){ const jn=document.getElementById('jname'); if(jn) ob.jname=jn.value; ob.jfam.owner=own.slice(0,2).join(' · '); render(); } }).catch(()=>{});
+      }).catch(()=>toast('지금은 가족을 찾을 수 없어요')); break; }
     case 'jRole': { const v0=(document.getElementById('jname')||{}).value; ob.jname=v0; ob.jrole=d.v; ob.jaud=d.v==='parent'?'adult':'kids'; render(); break; }
     case 'jAud': { const v0=(document.getElementById('jname')||{}).value; ob.jname=v0; ob.jaud=d.v; render(); break; }
-    case 'jBack': delete ob.jfam; render(); break;
+    case 'jBack': ob.jcode=ob.jfam&&ob.jfam.code||''; delete ob.jfam; render(); break;
     case 'jSend': { const v=((document.getElementById('jname')||{}).value||'').trim().slice(0,10); if(!v){ toast('이름이나 호칭을 입력해 주세요'); break; }
       const J=ob.jfam, self=S.family&&S.family.solo?S.family.members[0]:null, id=self?self.id:uid('m');
       const req={id,name:v,role:ob.jrole||'child',aud:ob.jaud||'kids',dev:DEV,status:'wait',at:new Date().toISOString()};
@@ -2414,12 +2417,30 @@ function remindCheck(){ // 가족 수학 시간이 지났는데 아직이면 알
 }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.getElementById('intro').innerHTML){ closeIntro(); return; } if(e.target.id==='nick'&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){ e.preventDefault(); saveNick(); return; } if(e.key==='Escape'&&sheet.innerHTML) closeSheet(); });
 
+/* 초대 링크(?invite=코드): 한 번만 읽고 주소창에서 지운다 (새로고침 때 다시 동작하지 않게) */
+var INVITE=null, INVITE_OPEN=false;
+try{ const qs=new URLSearchParams(location.search), raw=(qs.get('invite')||'').replace(/\s/g,'').toUpperCase();
+  if(qs.has('invite')){ qs.delete('invite'); const rest=qs.toString(); history.replaceState(history.state,'',location.pathname+(rest?'?'+rest:'')+location.hash); }
+  if(/^[A-Z0-9]{6}$/.test(raw)) INVITE=raw; }catch(e){}
+function inviteFill(){ // 합류 화면의 코드 칸을 채우고, 저장소가 준비됐으면 바로 그룹을 조회한다
+  if(!INVITE||view!=='famsetup'||!ob.join||ob.jfam) return;
+  const el=document.getElementById('fcode'); if(!el) return; el.value=INVITE;
+  if(!DB) return; const btn=document.querySelector('[data-act=fJoin]'); INVITE=null; if(btn) btn.click();
+}
 if(!S.family) view=S.joinReq?'famwait':'famsetup';
 else if(!S.me||!S.profiles[S.me]){ S.me=null; view='who'; }
 else { S.aud=meM().aud; view=(S.family.solo||isFamMember()||S.family.members.length<2)?(isStudent()&&Object.keys(RAW().courses).length>1?'courses':P().onboarded?'home':'setup'):'who'; } // 열 때마다 누가 공부하는지 먼저 고른다
+let inviteNote='';
+if(INVITE){
+  if(S.family&&!S.family.solo){ inviteNote=S.family.code===INVITE?'이미 이 그룹에 들어와 있어요':'이미 다른 그룹에 속해 있어서 초대 링크는 열지 않았어요'; INVITE=null; }
+  else if(S.joinReq){ inviteNote='보낸 참여 신청을 기다리는 중이에요'; INVITE=null; view='famwait'; }
+  else { INVITE_OPEN=true; view='famsetup'; ob=S.family?{pick:'family',join:true,fstep:'name'}:{pick:'family',join:true,fromStart:true}; track('invite_link_open',{solo:!!S.family}); }
+}
 render();
-// 처음 여는 사람(가족이 아직 없음)에게는 예전에 소개를 본 적이 있어도 물방울 소개부터 보여 준다
-if(!S.introSeen||!S.family) showIntro();
+if(INVITE) inviteFill();
+if(inviteNote) setTimeout(()=>toast(inviteNote),600);
+// 처음 여는 사람(가족이 아직 없음)에게는 예전에 소개를 본 적이 있어도 물방울 소개부터 보여 준다 (초대 링크로 온 사람은 바로 합류 화면)
+if(!INVITE_OPEN&&(!S.introSeen||!S.family)) showIntro();
 }
 </script>
 </body>
