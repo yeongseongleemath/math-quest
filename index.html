@@ -302,6 +302,21 @@ body[data-t=classic] .pilead{font-size:18px}
 .waitline span{position:absolute;left:0;top:0;height:1px;width:30%;background:var(--accent);animation:waitrun 2.4s ease-in-out infinite}
 @keyframes waitrun{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
 @media (prefers-reduced-motion:reduce){.waitline span{animation:none;width:100%;opacity:.4}}
+/* Google 계정 줄 */
+.acct{display:flex;align-items:center;gap:10px;padding:10px 0 12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.poolsec+.acct,.intro .acct{margin-top:18px;border-top:1px solid var(--line);border-bottom:0;padding-top:14px}
+.res~.sec .acct{border-bottom:0;padding:0}
+.acav{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--ink)}
+.acm{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.acm b{font-size:14.5px;line-height:1.3;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acm small{font-size:12.5px;color:var(--muted);line-height:1.4;overflow:hidden;text-overflow:ellipsis}
+.acct .textbtn{flex:none;white-space:nowrap}
+.acct.off{flex-wrap:wrap;row-gap:6px}
+.acct.off .acm{flex:1 1 140px}
+.gbtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap}
+.gbtn .ico{width:18px;height:18px;color:var(--accent)}
+body[data-t=classic] .gbtn,body[data-t=classic] .acm b{font-size:16px}
+body[data-t=classic] .gbtn{min-height:48px}
 /* 초대 코드: 홈 맨 위 띠 · 그룹 탭 카드 */
 .invbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 14px;margin-bottom:4px;border-bottom:1px solid var(--line)}
 .invl{display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:1 1 auto;text-align:left;padding:4px 0}
@@ -946,7 +961,7 @@ Object.keys(S.profiles).forEach(a=>{ const p=S.profiles[a]; if(p.courses) return
   const c=newCourse(p.setup||{}); CF.forEach(k=>{ if(p[k]!==undefined) c[k]=p[k]; delete p[k]; });
   p.courses={}; p.cur=null; if(p.onboarded){ const k=courseKey(a,c.setup); p.courses[k]=c; p.cur=k; } });
 ['adult','senior'].forEach(a=>{ const p=S.profiles[a]; Object.values(p.courses).forEach(c=>{ c.level={'하':'low','중':'mid','상':'high'}[c.level]||c.level; if(a==='senior'&&p.onboarded&&!c.checkDone){ c.checkDone=true; c.level=c.level||'mid'; } }); });
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const save=()=>{ S.savedAt=new Date().toISOString(); try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} cloudQueue(); };
 const today=()=>{const d=new Date();d.setDate(d.getDate()+(S.dayOffset||0));return ymd(d);};
 const EMPTY=newCourse();
 const PK=()=>S.me&&S.profiles[S.me]?S.me:S.aud;
@@ -1052,7 +1067,7 @@ const I={
  check:ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), lock:ic('<rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
  bulb:ic('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'),
  sun:ic('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'),
- redo:ic('<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>'), ticket:ic('<path d="M4 8a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M10 10h4M10 14h4"/>'), user1:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>'), fam:ic('<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M2.5 20c.6-3.8 2.9-6 5.5-6s4.9 2.2 5.5 6M13.5 19.5c.4-2.6 1.6-4.2 3-4.2s2.8 1.4 3.5 4.2"/>'), cal:ic('<rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+ redo:ic('<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>'), cloud:ic('<path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/><path d="M12 11v5M9.5 13.5 12 11l2.5 2.5"/>'), ticket:ic('<path d="M4 8a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M10 10h4M10 14h4"/>'), user1:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>'), fam:ic('<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M2.5 20c.6-3.8 2.9-6 5.5-6s4.9 2.2 5.5 6M13.5 19.5c.4-2.6 1.6-4.2 3-4.2s2.8 1.4 3.5 4.2"/>'), cal:ic('<rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
  dot:ic('<circle cx="12" cy="12" r="3"/>'), copy:ic('<rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>'),
  flame:'<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="#FF9600" d="M12 2c1.2 4 6 6 6 12a6 6 0 0 1-12 0c0-2.8 1.2-4.6 2.7-6 .3 1.8 1 3 2.3 3.6C10.8 8.6 11.2 5 12 2z"/><path fill="#FFC800" d="M12 12.5c.5 1.6 2.4 2.4 2.4 4.4a2.4 2.4 0 0 1-4.8 0c0-1.5 1-2.6 2.4-4.4z"/></svg>'
 };
@@ -1301,7 +1316,7 @@ function vStart(){
     '<ul class="rows" style="margin-top:24px"><li><button data-act="goSolo"><span class="sw minimal" aria-hidden="true">'+I.user1+'</span><span><b>혼자 공부할게요</b><small>닉네임과 연령대만 정하고 바로 시작해요. 그룹은 언제든 만들거나 합류할 수 있어요.</small></span><span class="chev">'+I.chev+'</span></button></li>'+
     '<li><button data-act="goFamily"><span class="sw minimal" aria-hidden="true">'+I.fam+'</span><span><b>가족·친구 그룹을 만들게요</b><small>그룹 이름과 특별한 날 4자리로 π 초대 코드를 만들어요.</small></span><span class="chev">'+I.chev+'</span></button></li>'+
     '<li><button data-act="goJoin"><span class="sw minimal" aria-hidden="true">'+I.ticket+'</span><span><b>초대 코드가 있어요</b><small>받은 6자리 코드(예: KM0324)로 그룹에 합류해요.</small></span><span class="chev">'+I.chev+'</span></button></li></ul>'+
-    '<div class="sec poolsec" style="margin-top:20px">'+poolBadge()+'</div></section></main>';
+    '<div class="sec poolsec" style="margin-top:20px">'+poolBadge()+'</div>'+acctLine('start')+'</section></main>';
 }
 const THEME_NAME={kids:'물방울 키즈 테마',minimal:'미니멀 테마',classic:'큰 글씨 클래식 테마'};
 function vSolo(){
@@ -1568,7 +1583,9 @@ async function firebaseDB(){
   const app=appM.getApps().length?appM.getApp():appM.initializeApp(firebaseConfig);
   try{ // 보안 규칙이 로그인을 요구할 때를 대비해 익명 로그인을 시도한다 (꺼져 있어도 계속 진행)
     const auM=await import(FB_URL+'firebase-auth.js'); const au=auM.getAuth(app);
+    if(au.authStateReady) await Promise.race([au.authStateReady(),new Promise(r=>setTimeout(r,3000))]); // 지난번 Google 로그인 복원 대기
     if(!au.currentUser) await Promise.race([auM.signInAnonymously(au),new Promise(r=>setTimeout(r,4000))]);
+    AU={m:auM,a:au}; auM.onAuthStateChanged(au,onAuthUser);
   }catch(e){}
   const fs=fsM.getFirestore(app);
   const conv=d=>({id:d.id,exists:d.exists(),data:()=>d.data()});
@@ -1606,11 +1623,93 @@ function localDB(){ // 같은 브라우저 안(여러 탭 포함)에서 가족�
     collection:path=>queryOps(st=>Promise.resolve(run(path,st)),
       (st,cb,err)=>{ const s={path,st,cb,err}; subs.add(s); setTimeout(()=>{ if(subs.has(s)) cb(run(path,st)); },0); return ()=>subs.delete(s); })};
 }
+/* ════════════ Google 원클릭 로그인 · users/{uid} 클라우드 저장 ════════════
+   처음엔 익명으로 바로 시작. 버튼을 누르면 ① 익명 계정을 Google에 연결(linkWithPopup: uid 그대로라 기록·가족 코드 유지)
+   ② 이미 가입된 Google 계정이면(auth/credential-already-in-use) 그 계정으로 로그인 전환(signInWithCredential → 안 되면 signInWithPopup)
+   로그인 상태에서는 save()마다 users/{uid}에 name·aud·progress·family·email·updatedAt을 올리고,
+   다른 기기에서 같은 계정으로 들어오면 users/{uid}에서 기록·가족 정보를 내려받아 복원한다. */
+var AU=null, GUSER=null, CLOUD_T=0, CLOUD_BUSY=false, AUTH_BUSY=false;
+function onAuthUser(u){
+  const was=GUSER&&GUSER.uid;
+  GUSER=u&&!u.isAnonymous?{uid:u.uid,name:u.displayName||(u.email||'').split('@')[0]||'Google 사용자',email:u.email||'',photo:u.photoURL||''}:null;
+  if(GUSER&&GUSER.uid!==was) cloudPull(GUSER.uid);
+  if((GUSER&&GUSER.uid)!==was&&view!=='lesson') render();
+}
+function cloudState(){ const c=JSON.parse(JSON.stringify(S)); delete c.cloud; return c; }
+function cloudSolved(st){ let n=0; try{ Object.values(st.profiles||{}).forEach(p=>Object.values(p.log||{}).forEach(l=>n+=l.solved||0)); }catch(e){} return n; }
+function cloudQueue(){ if(!GUSER||!DB||DB.kind!=='firebase') return; clearTimeout(CLOUD_T); CLOUD_T=setTimeout(cloudPush,1200); }
+function cloudPush(){
+  if(!GUSER||!DB||DB.kind!=='firebase') return Promise.resolve();
+  const uid=GUSER.uid, at=new Date().toISOString(), st=cloudState(), me=meM(), pr=S.aud&&S.profiles[S.aud];
+  const best=Object.values(S.profiles||{}).reduce((m,p)=>Math.max(m,p.streak||0),0);
+  const doc={name:(me&&me.name)||(pr&&pr.nick)||GUSER.name,aud:S.aud||null,email:GUSER.email,
+    progress:{v:1,solved:cloudSolved(S),streak:best,state:JSON.stringify(st)}, // 전체 기록은 문자열로 (Firestore 중첩 배열·undefined 제한 회피)
+    family:S.family?JSON.parse(JSON.stringify(S.family)):null,updatedAt:at,device:DEV};
+  return DB.doc('users/'+uid).set(doc).then(()=>{ S.cloud={uid,at}; try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }).catch(e=>{ try{ console.warn('[오분수학] users 저장 실패',e); }catch(_){} });
+}
+function cloudPull(uid){
+  if(!DB||DB.kind!=='firebase'||CLOUD_BUSY) return; CLOUD_BUSY=true;
+  DB.doc('users/'+uid).get().then(sn=>{
+    const d=sn.exists?sn.data():null;
+    if(!d||!d.progress||!d.progress.state){ return cloudPush(); }            // 처음 연결한 계정: 지금 기록을 올린다
+    const mine=S.cloud&&S.cloud.uid===uid, cloudNewer=!mine||(d.updatedAt||'')>(S.cloud.at||''), localEdited=mine&&(S.savedAt||'')>(S.cloud.at||'');
+    if(!cloudNewer||(localEdited&&(S.savedAt||'')>(d.updatedAt||''))) return cloudPush(); // 이 기기가 더 최신
+    let st; try{ st=JSON.parse(d.progress.state); }catch(e){ return; }
+    if(!st||!st.profiles) return;
+    if(!mine&&cloudSolved(S)>0){ try{ localStorage.setItem(KEY+'.backup.'+Date.now(),JSON.stringify(S)); }catch(e){} } // 다른 계정 기록으로 바꾸기 전 이 기기 기록 보관
+    st.cloud={uid,at:d.updatedAt}; st.introSeen=true;
+    try{ localStorage.setItem(KEY,JSON.stringify(st)); sessionStorage.setItem('obsuhak.restored',d.name||'1'); }catch(e){}
+    location.reload(); // 화면·가족 동기화를 복원된 기록으로 처음부터 다시 연다
+  }).catch(()=>{}).then(()=>{ CLOUD_BUSY=false; });
+}
+function authMsg(e){ const c=e&&e.code||'';
+  if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request') return '';
+  if(c==='auth/popup-blocked') return '팝업이 막혔어요. 브라우저에서 팝업을 허용한 뒤 다시 눌러 주세요';
+  if(c==='auth/operation-not-allowed') return 'Firebase 콘솔 Authentication에서 Google 로그인을 켜 주세요';
+  if(c==='auth/unauthorized-domain') return '이 주소가 Firebase 승인된 도메인에 없어요 (Authentication → 설정)';
+  if(c==='auth/network-request-failed') return '인터넷 연결을 확인해 주세요';
+  return '로그인하지 못했어요. 잠시 뒤 다시 시도해 주세요'; }
+async function googleLogin(from){
+  if(!AU){ toast('Google 로그인은 Firebase가 연결된 배포 주소에서 쓸 수 있어요'); return; }
+  if(AUTH_BUSY) return; AUTH_BUSY=true;
+  const {m,a}=AU, prov=new m.GoogleAuthProvider(); try{ prov.setCustomParameters({prompt:'select_account'}); }catch(e){}
+  let res=null, linked=false;
+  try{
+    if(a.currentUser&&a.currentUser.isAnonymous){ res=await m.linkWithPopup(a.currentUser,prov); linked=true; } // 지금 기록을 그대로 Google 계정으로
+    else res=await m.signInWithPopup(a,prov);
+  }catch(e){
+    if(e&&(e.code==='auth/credential-already-in-use'||e.code==='auth/email-already-in-use')){ // 이미 가입된 Google 계정 → 그 계정으로 로그인
+      try{ const cred=m.GoogleAuthProvider.credentialFromError&&m.GoogleAuthProvider.credentialFromError(e);
+        res=cred?await m.signInWithCredential(a,cred):await m.signInWithPopup(a,prov); }
+      catch(e2){ AUTH_BUSY=false; const t=authMsg(e2); if(t) toast(t); return; }
+    } else { AUTH_BUSY=false; const t=authMsg(e); if(t) toast(t); return; }
+  }
+  AUTH_BUSY=false;
+  let isNew=linked; try{ const info=m.getAdditionalUserInfo&&m.getAdditionalUserInfo(res); if(info&&info.isNewUser) isNew=true; }catch(e){}
+  if(isNew) track('sign_up',{method:'google',from});
+  track('login',{method:'google',from});
+  onAuthUser(res&&res.user||a.currentUser);
+  toast(linked?'Google 계정에 연결했어요. 이제 기록이 자동으로 저장돼요':(GUSER?GUSER.name+' 님으로 로그인했어요':'로그인했어요'));
+}
+async function googleLogout(){
+  if(!AU) return; const {m,a}=AU;
+  try{ await cloudPush(); await m.signOut(a); GUSER=null; await Promise.race([m.signInAnonymously(a),new Promise(r=>setTimeout(r,4000))]); }catch(e){}
+  GUSER=null; render(); toast('로그아웃했어요. 이 기기의 기록은 그대로 남아 있어요');
+}
+/* 계정 영역: 시작 화면 · 홈 위쪽 · 결과 화면 (Firebase 모드에서만 보임) */
+function acctLine(where){
+  if(!AU) return '';
+  if(GUSER) return '<div class="acct"><span class="acav" aria-hidden="true">'+esc((GUSER.name||'G').slice(0,1))+'</span><span class="acm"><b>'+esc(GUSER.name)+'</b><small>'+(where==='result'?'이번 기록도 Google 계정에 저장했어요':'Google 계정에 자동 저장 중')+(GUSER.email?' · '+esc(GUSER.email):'')+'</small></span>'+(where==='result'?'':'<button class="textbtn" data-act="gLogout">로그아웃</button>')+'</div>';
+  const label={start:'Google로 불러오기',home:'Google로 3초 만에 기록 저장하기',result:'Google로 기록 저장하기'}[where];
+  const lead={start:'이미 기록이 있다면',home:'다른 기기에서도 이어서 풀 수 있어요',result:'다음에도 이어서 풀려면'}[where];
+  return '<div class="acct off"><span class="acm"><small>'+lead+'</small></span><button class="gbtn" data-act="gLogin" data-from="'+where+'">'+I.cloud+label+'</button></div>';
+}
 async function pickDB(){
   if(fbReady()){ try{ return await firebaseDB(); }catch(e){ try{ console.warn('[오분수학] Firebase 연결 실패 → localStorage 모드로 동작합니다.',e); }catch(_){} } }
   try{ if(window.claude&&claude.use){ const db=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),5000))]); if(db) return db; } }catch(e){}
   return localDB();
 }
+try{ const rn=sessionStorage.getItem('obsuhak.restored'); if(rn){ sessionStorage.removeItem('obsuhak.restored'); setTimeout(()=>toast('Google 계정에 저장된 기록을 불러왔어요'),600); } }catch(e){}
 pickDB().catch(()=>localDB()).then(db=>{ DB=db||localDB(); if(DB){ if(S.aud) pushMine(S.aud); publishFamily(); subscribeFamily(); watchJoinReq(); if(view!=='lesson') render(); } }).catch(()=>{});
 /* ════════════ 오늘 모두의 물통: dailyStats/{한국 날짜} ════════════
    1문제 = 10mL. totalDrops · totalProblems · participants(기기당 하루 1번) · byAge(연령대별 문제 수) */
@@ -1748,7 +1847,7 @@ function vHome(){
   const rec=recoverable(p);
   const stLabel={done:'완료',open:'오늘 열림',tomorrow:'내일 무료 해금',locked:'앞 편을 마치면 열림',soon:'준비 중'};
   return top()+'<main class="wrap page">'+
-   inviteBar()+famBanner()+'<section class="sec greet">'+(tone==='kids'?'<div class="row">'+mascot()+'<h1 class="h1" style="font-size:24px">'+greet+'</h1></div>':'<h1 class="h1">'+greet+'</h1>')+
+   acctLine('home')+inviteBar()+famBanner()+'<section class="sec greet">'+(tone==='kids'?'<div class="row">'+mascot()+'<h1 class="h1" style="font-size:24px">'+greet+'</h1></div>':'<h1 class="h1">'+greet+'</h1>')+
    (isGrown()&&p.level?'<button class="cswitch" data-act="levelSheet"><span><small>내 수준</small><b>'+LV[p.level]+'</b></span><span class="go">수준 바꾸기'+I.chev+'</span></button>':'')+
    (isStudent()?'<button class="cswitch" data-act="courses"><span><small>지금 과정</small><b>'+esc(courseLabel(S.aud,p.setup))+'</b></span><span class="go">'+(Object.keys(RAW().courses).length>1?'다른 과정 · '+Object.keys(RAW().courses).length+'개':'다른 학년')+I.chev+'</span></button>':'')+'</section>'+soloInvite()+
    '<section class="sec poolsec">'+poolBadge()+'</section>'+'<section class="sec" style="padding-top:12px"><div class="streak"><div class="wd">'+waterScene(attDays(p))+'<div><p class="eyebrow">연속 출석</p><div class="n num">'+p.streak+'<small>일</small></div><small class="wn">'+stageLine(p)+'</small></div></div>'+
@@ -1992,6 +2091,7 @@ function vResult(){
   return top()+'<main class="wrap page"><section class="res">'+hero+'<p class="eyebrow">'+esc([r.code,r.title].filter(Boolean).join(' '))+'</p><h1 class="h1">'+title+'</h1>'+
     (r.mode==='recover'?'':'<div class="score num">'+r.ok+'<small> / '+r.n+'</small></div>')+'<p class="unlock">'+unlock+'</p></section>'+
     (r.poured?'<section class="sec poolsec">'+poolBadge()+'<p class="fine" style="margin-top:8px">이번에 '+fmt(r.poured)+'mL를 보탰어요.</p></section>':'')+
+    (AU?'<section class="sec">'+acctLine('result')+'</section>':'')+
     '<section class="sec"><div class="stack"><button class="btn" data-act="'+ctaAct+'">'+cta+'</button><button class="btn sub" data-act="copyShare">'+I.copy+shareLabel+'</button><button class="btn sub" data-act="copyFb">'+I.copy+'테스트 피드백 복사</button></div></section>'+
     (r.told&&r.told.length?'<section class="sec"><p class="fine" style="color:var(--ink)">'+esc(r.told.join('·'))+'에게 오늘 5분을 마쳤다고 알렸어요. 확인 도장이 오면 가족 탭에서 볼 수 있어요.</p></section>':'')+
     (r.wrongTags.length?'<section class="sec"><p class="eyebrow">이번에 잡힌 약점 태그</p><ul class="list">'+r.wrongTags.map(t=>'<li class="wt"><b>'+esc(t)+'</b><span>복습에 추가</span></li>').join('')+'</ul></section>':'')+
@@ -2187,6 +2287,8 @@ document.addEventListener('click',e=>{
     case 'mDel': S.family.members=S.family.members.filter(m=>m.id!==d.id); delete S.profiles[d.id]; save(); render(); break;
     case 'fDone': { const joined=!!ob.joined; ob={}; save(); subscribeFamily();
       view=(!joined&&S.family&&S.family.code)?'famcode':'who'; render(); scrollTo(0,0); track('onboarding_complete',{mode:'family',members:S.family.members.length}); if(view==='famcode') track('family_code_shown',{pos:S.family.codePos||0}); break; }
+    case 'gLogin': googleLogin(d.from||'home'); break;
+    case 'gLogout': googleLogout(); break;
     case 'famCodeCopy': case 'inviteCopy': inviteCopy(); track('invite_code_copy',{from:view==='famcode'?'famcode':tab}); break;
     case 'piShow': ob={fcBack:true}; view='famcode'; render(); scrollTo(0,0); break;
     case 'famCodeGo': { const back=!!ob.fcBack; if(back||isFamMember()){ ob={}; view='home'; tab=back?'family':'home'; render(); scrollTo(0,0); break; }
