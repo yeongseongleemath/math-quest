@@ -2236,9 +2236,11 @@ function copy(text,msg){
   const fallback=()=>openSheet('<h3>아래 글을 길게 눌러 복사해 주세요</h3><p>이 화면에서는 자동 복사가 막혀 있습니다.</p><textarea readonly>'+esc(text)+'</textarea><button class="btn" data-act="close">닫기</button>');
   try{ navigator.clipboard.writeText(text).then(()=>toast(msg||'복사했어요'),fallback); }catch(e){ fallback(); }
 }
-function inviteText(){ const f=S.family||{}, fi=famInfo(f);
-  return '오분수학 초대 코드: '+(f.code||'')+(fi.kind!=='plain'?' ('+famCodeLine(fi)+')':'')+'\n‘'+(f.name||'우리 그룹')+'’에서 하루 5분 수학을 같이 해요. 앱을 열고 ‘초대 코드가 있어요’에 이 코드를 넣어 주세요.'; }
-const inviteCopy=()=>copy(inviteText(),'초대 코드를 복사했어요');
+const APP_URL='https://yeongseongleemath.github.io/math-quest/';
+// 모든 초대 코드 복사 버튼(홈 배지·π 코드 화면·그룹 탭 카드)이 같은 문구를 쓴다: 코드 + 접속 링크
+function inviteText(){ const f=S.family||{};
+  return '「오분수학」 같이 풀어요!\n초대 코드: '+(f.code||'')+'\n접속하기: '+APP_URL; }
+const inviteCopy=()=>copy(inviteText(),'초대 코드와 접속 링크를 복사했어요');
 function goHome(){ view='home'; tab='home'; render(); scrollTo(0,0); }
 function goToday(){
   const p=P(), eps=episodes(p), i=eps.findIndex((e,k)=>epState(p,eps,k)==='open');
