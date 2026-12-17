@@ -662,6 +662,7 @@ const LV={low:'입문',mid:'기본',high:'실전'};
 const LVD={adult:{low:'퍼센트·비율부터 차근차근. 힌트를 처음부터 펼쳐 둡니다.',mid:'보고서 숫자는 읽지만 가끔 헷갈립니다.',high:'증가율·%p·기댓값까지 자신 있습니다.'},
   senior:{low:'처음부터 차근차근. 도움말을 미리 펼쳐 둡니다.',mid:'장보기 계산은 익숙합니다.',high:'할인·이자 계산도 자신 있습니다.'}};
 const KIN=['엄마','아빠','할머니','할아버지','이모','삼촌','고모','외할머니','외할아버지'];
+const DEF_NICK='방울이'; // 닉네임을 비우고 시작할 때 쓰는 기본 이름
 const nm=()=>{ const n=RAW().nick; return n?(KIN.includes(n)?n:S.aud==='senior'?n+' 님':n+'님'):''; };
 // 같은 학년·유형을 다시 고르면 같은 과정으로 돌아온다
 function courseKey(a,st){
@@ -999,19 +1000,18 @@ const memberForm=(pre='')=>'<div class="mform"><label for="mname">이름 또는 
 function vStart(){
   return top(false)+'<main class="wrap"><section class="intro"><p class="eyebrow">하루 5분 · 작은 방울이 모여 무게가 됩니다</p><h1 class="h1">어떻게 시작할까요?</h1>'+
     '<p class="lead">혼자 해도, 함께 해도 내가 푼 문제는 ‘오늘 모두의 물통’에 똑같이 모여요.</p>'+
-    '<ul class="rows" style="margin-top:24px"><li><button data-act="goSolo"><span class="sw minimal" aria-hidden="true">'+I.user1+'</span><span><b>혼자 공부할게요</b><small>닉네임과 연령대만 정하고 바로 시작해요. 그룹은 언제든 만들거나 합류할 수 있어요.</small></span><span class="chev">'+I.chev+'</span></button></li>'+
-    '<li><button data-act="goFamily"><span class="sw minimal" aria-hidden="true">'+I.fam+'</span><span><b>가족·친구 그룹을 만들게요</b><small>그룹 이름과 특별한 날 4자리로 π 초대 코드를 만들어요.</small></span><span class="chev">'+I.chev+'</span></button></li>'+
-    '<li><button data-act="goJoin"><span class="sw minimal" aria-hidden="true">'+I.ticket+'</span><span><b>초대 코드가 있어요</b><small>받은 6자리 코드(예: KM0324)로 그룹에 합류해요.</small></span><span class="chev">'+I.chev+'</span></button></li></ul>'+
+    '<div style="margin-top:24px"><button class="btn" data-act="goSolo">혼자 바로 시작하기</button><p class="fine" style="margin-top:8px;text-align:center">연령대만 고르면 바로 문제를 풀어요. 그룹은 나중에 언제든 만들거나 합류할 수 있어요.</p></div>'+
+    '<p class="label">가족·친구와 함께라면</p><div class="invbtns sm"><button class="btn sub" data-act="goFamily">그룹 만들기</button><button class="btn sub" data-act="goJoin">초대 코드 입력하기</button></div>'+
     '<div class="sec poolsec" style="margin-top:20px">'+poolBadge()+'</div>'+acctLine('start')+'</section></main>';
 }
 const THEME_NAME={kids:'물방울 키즈 테마',minimal:'미니멀 테마',classic:'큰 글씨 클래식 테마'};
 function vSolo(){
   return top(false)+'<main class="wrap"><section class="intro"><button class="textbtn" data-act="startBack" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;margin-left:-6px">'+I.back+'뒤로</button>'+
-    '<h1 class="h1" style="margin-top:8px">어떤 닉네임으로 시작할까요?</h1><p class="lead">홈 화면과 나중에 들어갈 그룹에서 나를 부르는 이름이에요.</p>'+
-    '<div class="field"><label for="sname">닉네임</label><input id="sname" maxlength="10" autocomplete="nickname" placeholder="예: 민수, 영성" value="'+esc(ob.sname||'')+'"></div>'+
+    '<h1 class="h1" style="margin-top:8px">어떤 닉네임으로 시작할까요?</h1><p class="lead">홈 화면과 나중에 들어갈 그룹에서 나를 부르는 이름이에요. 비워 두면 ‘방울이’로 시작하고, 나중에 바꿀 수 있어요.</p>'+
+    '<div class="field"><label for="sname">닉네임 (선택)</label><input id="sname" maxlength="10" autocomplete="nickname" placeholder="예: 민수, 영성" value="'+esc(ob.sname||'')+'"></div>'+
     '<p class="label">연령대 · 테마</p><ul class="rows" role="radiogroup" aria-label="연령대와 테마" style="margin-top:0">'+Object.keys(AUD).map(k=>{ const a=AUD[k];
       return '<li><button role="radio" aria-checked="'+(ob.maud===k)+'" data-act="soloAud" data-v="'+k+'"><span class="sw '+a.theme+'" aria-hidden="true">'+a.sw+'</span><span><b>'+a.name+'</b><small>'+a.desc+' · '+THEME_NAME[a.theme]+'</small></span><span class="dot" aria-hidden="true"></span></button></li>'; }).join('')+'</ul>'+
-    '<div class="dock"><button class="btn" data-act="soloGo">이 닉네임으로 시작하기</button></div></section></main>';
+    '<div class="dock"><button class="btn" data-act="soloGo">시작하기</button></div></section></main>';
 }
 function vFamSetup(){
   const f=S.family;
@@ -1233,7 +1233,7 @@ function vSetup(){
   if((!raw.nick&&!raw.skipNick)||ob.editNick) return top()+'<main class="wrap"><section class="intro">'+(sen?'<p class="eyebrow">어르신 생활 수학</p>':'<p class="eyebrow">1 / 2</p>')+
     '<h1 class="h1">'+(sen?'어떻게 불러 드릴까요?':'어떻게 불러 드릴까요?')+'</h1><p class="lead">'+(sen?'화면에 이 이름으로 인사드립니다. 나중에 기록 화면에서 바꾸실 수 있습니다.':'홈과 결과 화면에서 이 이름으로 불러 드려요. 나중에 바꿀 수 있습니다.')+'</p>'+
     '<div class="field"><label for="nick">닉네임</label><input id="nick" name="nick" maxlength="12" autocomplete="nickname" placeholder="'+(sen?'예: 김 선생, 행복할머니':'예: 민지, 야근요정')+'" value="'+esc(ob.nick!=null?ob.nick:(raw.nick||''))+'">'+
-    '<small>12자까지 · 입력 후 다음을 눌러 주세요</small><div class="dock"><button class="btn" type="button" data-act="nickGo" data-nickgo>다음</button></div></div></section></main>';
+    '<small>12자까지 · 비워 두면 ‘'+DEF_NICK+'’로 불러 드려요</small><div class="dock"><button class="btn" type="button" data-act="nickGo" data-nickgo>다음</button></div></div></section></main>';
   return top()+'<main class="wrap"><section class="intro"><p class="eyebrow">'+(sen?'':'2 / 2 · ')+esc(nm())+'</p><h1 class="h1">'+(sen?'수준을 골라 주세요':'시작 수준을 정해 주세요')+'</h1>'+
     '<p class="lead">'+(sen?'잘 모르시겠으면 다섯 문제로 알아보시면 됩니다. 3분이면 충분합니다.':'잘 모르겠다면 5문항 테스트로 정하세요. 쉬운 문제부터 점점 어려워집니다.')+'</p>'+
     '<div style="margin-top:24px"><button class="btn" data-act="levelTest">5문항 수준 테스트로 정하기</button></div>'+
@@ -1762,7 +1762,7 @@ function vResult(){
     unlock=r.fresh?'오늘 '+r.n+'문제 완료! 연속 '+r.after+'일 달성 · 방울이 하나 더 뭉쳤어요'+(r.usedFreeze?' (어제는 프리즈로 지켰어요)':'')+' — '+(r.next&&r.next.qs.length?'내일도 이어가면 '+r.next.code+' 「'+r.next.title+'」이 무료로 열립니다.':'다음 편은 준비 중입니다. 내일은 오답 복습으로 연속 기록을 이어가세요.'):'오늘 출석은 이미 기록됐어요. 다음 편은 내일 무료로 열립니다.';
     if(r.gotFreeze) unlock+=' 7일 연속 보상으로 스트릭 프리즈(하루 쉬어도 기록 유지) 1개를 받았어요.';
     cta='홈으로'; ctaAct='home';
-  } else if(r.mode==='taste'){ title='맛보기 끝!'; unlock='이제 오늘의 1스테이지를 풀면 연속 1일이 시작되고, 내일 다음 편이 무료로 열립니다.'; cta='오늘의 1스테이지 시작'; ctaAct='goToday'; }
+  } else if(r.mode==='taste'){ title='맛보기 끝!'; unlock='맛보기는 출석에 포함되지 않아요. 오늘 스테이지를 마치면 1일째가 시작돼요! 내일은 다음 편이 무료로 열립니다.'; cta='오늘의 1스테이지 시작'; ctaAct='goToday'; }
   else if(r.mode==='check'){ const sen=S.aud==='senior';
     title=(nm()?nm()+'의 ':'')+'수준: '+LV[p.level];
     unlock=(sen?{high:'계산 감각이 훌륭하십니다. 도움말은 필요할 때만 여시면 됩니다.',mid:'기본 계산은 충분하십니다. 막히시면 도움말을 눌러 보세요.',low:'처음부터 도움말을 펼쳐 둔 채로 천천히 시작하겠습니다.'}
@@ -1954,9 +1954,9 @@ document.addEventListener('click',e=>{
       ob={fstep:'members',role:'parent',maud:'adult'}; view='famsetup'; save(); publishFamily(); render(); scrollTo(0,0); break; }
     case 'fJoinGo': ob={pick:'family',join:true,fstep:ob.fstep,fromStart:ob.fromStart}; render(); scrollTo(0,0); break; // pick을 유지해야 처음 쓰는 기기에서도 참여 화면이 열린다
     case 'fBack': if(S.family&&S.family.solo){ ob={}; view='home'; tab='home'; } else ob=ob.fromStart?{}:{pick:'family'}; render(); scrollTo(0,0); break;
-    case 'fJoin': { const c=(document.getElementById('fcode').value||'').replace(/\s/g,'').toUpperCase(); if(!/^[A-Z0-9]{6}$/.test(c)||!DB){ toast('6자리 코드를 확인해 주세요 (예: KM0324)'); break; }
+    case 'fJoin': { const auto=INVITE_AUTO; INVITE_AUTO=false; const c=(document.getElementById('fcode').value||'').replace(/\s/g,'').toUpperCase(); if(!/^[A-Z0-9]{6}$/.test(c)||!DB){ toast('6자리 코드를 확인해 주세요 (예: KM0324)'); break; }
       if(S.family&&!S.family.solo&&S.family.code===c){ toast('이미 이 가족이에요'); break; }
-      DB.doc('fam/'+c).get().then(sn=>{ if(!sn.exists){ toast(DB.local?'이 브라우저에서 그 코드를 찾지 못했어요 · 다른 기기 연결은 Firebase 설정 후 가능해요':'그 코드의 가족을 찾지 못했어요'); return; }
+      DB.doc('fam/'+c).get().then(sn=>{ if(!sn.exists){ toast(auto?INVITE_BAD_MSG:DB.local?'이 브라우저에서 그 코드를 찾지 못했어요 · 다른 기기 연결은 Firebase 설정 후 가능해요':'그 코드의 가족을 찾지 못했어요'); return; }
         const fm=sn.data()||{}; ob=Object.assign({},ob,{jfam:{code:c,name:fm.name||'우리 가족',codePos:fm.codePos||0,codeDay:fm.codeDay||'',codeNear:!!fm.codeNear,by:fm.by||''}}); render(); scrollTo(0,0);
         if(fm.by) DB.collection('fam/'+c+'/m').get().then(ms=>{ const own=ms.docs.map(x=>x.data()||{}).filter(x=>x.dev===fm.by).sort((a,b)=>(a.role==='parent'?0:1)-(b.role==='parent'?0:1)).map(x=>x.name).filter(Boolean);
           if(own.length&&ob.jfam&&ob.jfam.code===c){ const jn=document.getElementById('jname'); if(jn) ob.jname=jn.value; ob.jfam.owner=own.slice(0,2).join(' · '); render(); } }).catch(()=>{});
@@ -1997,8 +1997,8 @@ document.addEventListener('click',e=>{
     case 'goJoin': ob={pick:'family',join:true,fromStart:true}; render(); scrollTo(0,0); break;
     case 'startBack': ob={}; render(); break;
     case 'soloAud': { ob.sname=(document.getElementById('sname')||{}).value||''; ob.maud=d.v; render(); break; }
-    case 'soloGo': { const v=((document.getElementById('sname')||{}).value||'').trim().slice(0,10), aud=ob.maud||'adult';
-      if(!v){ toast('닉네임을 입력해 주세요'); const el=document.getElementById('sname'); el&&el.focus(); break; }
+    case 'soloGo': { let v=((document.getElementById('sname')||{}).value||'').trim().slice(0,10), aud=ob.maud||'adult';
+      if(!v) v=DEF_NICK; // 닉네임을 비우면 기본 이름으로 시작 (기록 화면에서 바꿀 수 있음)
       S.family={name:v?v+'의 공부':'혼자 공부',solo:true,code:null,members:[],events:[],read:{},remind:'20:00'};
       const id=addMember(v||'나','self',aud); if(!v){ S.profiles[id].nick=''; S.profiles[id].skipNick=true; }
       S.me=id; S.aud=aud; save(); ob={units:[],diff:'mid',goal:'naesin'}; tab='home';
@@ -2095,8 +2095,7 @@ document.addEventListener('input',e=>{
 });
 function saveNick(){
   const el=document.getElementById('nick'); if(!el) return;
-  const v=el.value.trim().slice(0,12);
-  if(!v){ toast('닉네임을 한 글자 이상 입력해 주세요'); el.focus(); return; }
+  const v=el.value.trim().slice(0,12)||DEF_NICK; // 비우면 기본 이름
   const raw=RAW(), had=!!raw.nick; raw.nick=v; save(); const wasEdit=ob.editNick; ob={};
   if(wasEdit||had&&P().checkDone){ toast(nm()+', 반갑습니다'); goHome(); } else { render(); scrollTo(0,0); }
 }
@@ -2110,13 +2109,15 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.getElemen
 
 /* 초대 링크(?invite=코드): 한 번만 읽고 주소창에서 지운다 (새로고침 때 다시 동작하지 않게) */
 var INVITE=null, INVITE_OPEN=false;
-try{ const qs=new URLSearchParams(location.search), raw=(qs.get('invite')||'').replace(/\s/g,'').toUpperCase();
+var INVITE_BAD=false, INVITE_AUTO=false; // ?invite= 값이 코드 형식이 아니거나(BAD) 링크로 자동 조회 중일 때(AUTO)
+const INVITE_BAD_MSG='초대 링크를 확인해 주세요. 코드로 직접 입력할 수도 있어요';
+try{ const qs=new URLSearchParams(location.search), qs0=qs.has('invite'), raw=(qs.get('invite')||'').replace(/\s/g,'').toUpperCase();
   if(qs.has('invite')){ qs.delete('invite'); const rest=qs.toString(); history.replaceState(history.state,'',location.pathname+(rest?'?'+rest:'')+location.hash); }
-  if(/^[A-Z0-9]{6}$/.test(raw)) INVITE=raw; }catch(e){}
+  if(/^[A-Z0-9]{6}$/.test(raw)) INVITE=raw; else if(qs0) INVITE_BAD=true; }catch(e){}
 function inviteFill(){ // 합류 화면의 코드 칸을 채우고, 저장소가 준비됐으면 바로 그룹을 조회한다
   if(!INVITE||view!=='famsetup'||!ob.join||ob.jfam) return;
   const el=document.getElementById('fcode'); if(!el) return; el.value=INVITE;
-  if(!DB) return; const btn=document.querySelector('[data-act=fJoin]'); INVITE=null; if(btn) btn.click();
+  if(!DB) return; const btn=document.querySelector('[data-act=fJoin]'); INVITE=null; if(btn){ INVITE_AUTO=true; btn.click(); }
 }
 if(!S.family) view=S.joinReq?'famwait':'famsetup';
 else if(!S.me||!S.profiles[S.me]){ S.me=null; view='who'; }
@@ -2126,6 +2127,10 @@ if(INVITE){
   if(S.family&&!S.family.solo){ inviteNote=S.family.code===INVITE?'이미 이 그룹에 들어와 있어요':'이미 다른 그룹에 속해 있어서 초대 링크는 열지 않았어요'; INVITE=null; }
   else if(S.joinReq){ inviteNote='보낸 참여 신청을 기다리는 중이에요'; INVITE=null; view='famwait'; }
   else { INVITE_OPEN=true; view='famsetup'; ob=S.family?{pick:'family',join:true,fstep:'name'}:{pick:'family',join:true,fromStart:true}; track('invite_link_open',{solo:!!S.family}); }
+}
+if(INVITE_BAD){ // 형식이 틀린 초대 링크: 안내하고, 그룹이 없으면 코드 직접 입력 화면을 연다 (토스트가 소개 화면에 가리지 않게)
+  inviteNote=INVITE_BAD_MSG;
+  if(!(S.family&&!S.family.solo)&&!S.joinReq){ INVITE_OPEN=true; view='famsetup'; ob=S.family?{pick:'family',join:true,fstep:'name'}:{pick:'family',join:true,fromStart:true}; }
 }
 render();
 if(INVITE) inviteFill();
