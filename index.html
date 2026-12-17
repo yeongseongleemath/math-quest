@@ -374,6 +374,10 @@ body[data-t=classic] .pistage{--pig:var(--gold,#B8862B)}
 .pool{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;min-height:56px}
 .pool .tank{width:34px;height:41px;flex:none}
 .pool .lvl{transform:translateY(var(--to));animation:fillup 1.4s cubic-bezier(.3,.7,.3,1)}
+.pool .lvl.still{animation:none}
+.pool .pskel{display:block;width:180px;max-width:60vw;height:11px;margin-top:5px;border-radius:6px;background:linear-gradient(90deg,var(--line) 0%,color-mix(in srgb,var(--line) 40%,transparent) 50%,var(--line) 100%);background-size:200% 100%;animation:pskel 1.3s ease-in-out infinite}
+@keyframes pskel{from{background-position:100% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.pool .pskel{animation:none}}
 @keyframes fillup{from{transform:translateY(var(--from))}to{transform:translateY(var(--to))}}
 .pool .wv{animation:wave 3.2s linear infinite}.pool .wv.b{animation-duration:5s;animation-direction:reverse}
 .pool .ptxt b{display:block;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -459,6 +463,13 @@ body[data-t=kids] .tok:active:not([disabled]){transform:translateY(2px);border-b
 @keyframes pdrop{0%{transform:translateY(-6px) scaleY(.85);opacity:0}12%{opacity:1}52%{transform:translateY(30px) scaleY(1.1);opacity:1}56%,100%{transform:translateY(32px) scaleY(.4);opacity:0}}
 @keyframes prip{0%,54%{transform:scale(.4);opacity:0}58%{transform:scale(1);opacity:.85}100%{transform:scale(6.2);opacity:0}}
 .pud.calm .pdrop,.pud.calm .prip{animation-duration:4.6s}
+.ppool{fill:none;stroke-dasharray:3 3}
+.pfill{fill:color-mix(in srgb,var(--water) 38%,transparent);transform-box:fill-box;transform-origin:50% 50%;animation:pudfill var(--hw,20s) linear var(--hd,0s) both}
+.pud.calm .pfill{animation-play-state:paused}
+.pud.full .pfill{animation:none;transform:none;fill:color-mix(in srgb,var(--water) 48%,transparent)}
+@keyframes pudfill{from{transform:scale(.12,.35)}to{transform:scale(1)}}
+.pudcap{margin:4px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+body[data-t=classic] .pudcap{font-size:15px}
 .pudask{position:absolute;left:50%;bottom:30px;z-index:2;display:flex;align-items:center;gap:6px;width:max-content;max-width:min(320px,86vw);padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:13.5px;font-weight:700;line-height:1.35;text-align:left;white-space:normal;transform:translate(-50%,6px) scale(.9);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,transform .38s cubic-bezier(.3,1.6,.5,1),visibility 0s .38s}
 .pudask svg{width:12px;height:14px;flex:none}
 .pudask::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;margin-left:-5px;background:var(--bg);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
@@ -473,16 +484,12 @@ body[data-t=classic] .pudask{font-size:16px}
 body[data-t=classic] .hintcard p{font-size:18px}
 .hintcard.fresh{animation:hintopen .45s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 100%}
 @keyframes hintopen{0%{opacity:0;transform:translateY(14px) scaleY(.6)}100%{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.pdrop,.prip{animation:none}.pdrop{opacity:.6;transform:translateY(8px)}.pudask,.pudask.on{animation:none;transition:none}.hintcard.fresh{animation:none}}
+@media (prefers-reduced-motion:reduce){.pdrop,.prip{animation:none}.pfill{animation-duration:var(--hw,20s);animation-timing-function:steps(4)}.pdrop{opacity:.6;transform:translateY(8px)}.pudask,.pudask.on{animation:none;transition:none}.hintcard.fresh{animation:none}}
 .hintline{display:flex;gap:10px;align-items:flex-start;margin-top:22px;padding-top:16px;border-top:1px dashed var(--line);color:var(--ink)}
 .hintline .ico{color:var(--accent);margin-top:2px}
 .lfoot{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--bg);border-top:1px solid var(--line);padding:14px 0 calc(16px + env(safe-area-inset-bottom))}
 body[data-t=kids] .lfoot{border-top:2px solid var(--line)}
 .lfoot .wrap{display:flex;gap:10px}
-.hbtn{flex:none;min-width:84px;min-height:56px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);font-weight:700;font-size:15px;color:var(--muted)}
-.hbtn[disabled]{opacity:.45;cursor:default}
-body[data-t=kids] .hbtn{box-shadow:none;border:2px solid var(--line);border-bottom-width:4px;color:var(--blue-2)}
-body[data-t=classic] .hbtn{min-height:62px;font-size:17px}
 .fb{animation:rise .22s ease-out}
 .fb.good{background:var(--good-bg);border-top-color:transparent}.fb.bad{background:var(--bad-bg);border-top-color:transparent}
 body[data-t=classic] .fb{border-top:3px double var(--ink)}
@@ -1400,25 +1407,45 @@ try{ const rn=sessionStorage.getItem('obsuhak.restored'); if(rn){ sessionStorage
 pickDB().catch(()=>localDB()).then(db=>{ DB=db||localDB(); if(DB){ if(S.aud) pushMine(S.aud); publishFamily(); subscribeFamily(); watchJoinReq(); if(view!=='lesson') render(); inviteFill(); } }).catch(()=>{});
 /* ════════════ 오늘 모두의 물통: dailyStats/{한국 날짜} ════════════
    1문제 = 10mL. totalDrops · totalProblems · participants(기기당 하루 1번) · byAge(연령대별 문제 수) */
-const POUR_ML=10, POOL_GOAL=10000;
+const POUR_ML=10;
+/* 목표는 단계로 연다: 오늘 닿을 만한 500mL부터, 채우면 다음 단계. 10,000mL 뒤로는 10,000mL씩.
+   참여 인원은 POOL_CROWD명 이상일 때만 숫자로 보여 준다 (적을 때는 "지금 함께 채우는 중"). 저장 구조(dailyStats)는 그대로. */
+const POOL_STAGES=[500,1000,2000,5000,10000], POOL_CROWD=30;
+function poolStage(ml){
+  for(let i=0;i<POOL_STAGES.length;i++) if(ml<POOL_STAGES[i]) return {lv:i+1,goal:POOL_STAGES[i],prev:i?POOL_STAGES[i-1]:0};
+  const top=POOL_STAGES[POOL_STAGES.length-1], k=Math.floor(ml/top);
+  return {lv:POOL_STAGES.length+k,goal:(k+1)*top,prev:k*top};
+}
 const kstDay=()=>{ const d=new Date(Date.now()+9*3600e3); d.setUTCDate(d.getUTCDate()+(S.dayOffset||0)); return d.toISOString().slice(0,10); };
-let POOL={day:null,data:null,ready:false,unsub:null,lastPct:0,mine:0,timer:null}, poolQ=Promise.resolve();
-function poolSub(){ // 오늘 문서를 한 번만 구독한다 (날짜가 바뀌면 새로)
-  const day=kstDay(); if(!DB||POOL.day===day&&POOL.unsub) return;
-  try{ POOL.unsub&&POOL.unsub(); }catch(e){}
-  POOL.day=day; POOL.data=null; POOL.ready=false; POOL.unsub=null;
+let POOL={day:null,data:null,ready:false,unsub:null,lastPct:0,mine:0,timer:null,warm:null,crossed:null}, poolQ=Promise.resolve();
+/* 새로고침 때 0mL로 깜빡이지 않도록, 마지막으로 본 오늘 값을 이 기기에 표시용으로만 적어 둔다 */
+function poolWarm(){
+  const day=kstDay(); if(POOL.warm===day) return;
+  if(POOL.warm){ POOL.data=null; POOL.ready=false; POOL.lastPct=0; POOL.crossed=null; } // 앱을 켜 둔 채 날짜가 바뀌면 비운다
+  POOL.warm=day;
   try{ POOL.mine=+localStorage.getItem('obsuhak.poured.'+day)||0; }catch(e){ POOL.mine=0; }
-  const ref=DB.doc('dailyStats/'+day), take=sn=>{ POOL.data=sn&&sn.exists?(sn.data()||{}):{}; POOL.ready=true; poolPaint(); };
+  let c=null; try{ c=JSON.parse(localStorage.getItem('obsuhak.poolc')||'null'); }catch(e){}
+  if(c&&c.day===day&&c.d&&!POOL.ready){ POOL.data=c.d; POOL.ready=true; POOL.cached=true; const {ml}=poolNums(); POOL.lastPct=ml?Math.max(ml/poolStage(ml).goal*100,8):0; }
+}
+function poolSave(){ try{ const d=POOL.data||{}; localStorage.setItem('obsuhak.poolc',JSON.stringify({day:POOL.day||kstDay(),d:{totalDrops:+d.totalDrops||0,totalProblems:+d.totalProblems||0,participants:+d.participants||0}})); }catch(e){} }
+function poolSub(){ // 오늘 문서를 한 번만 구독한다 (날짜가 바뀌면 새로)
+  poolWarm(); const day=kstDay(); if(!DB||POOL.day===day&&POOL.unsub) return;
+  try{ POOL.unsub&&POOL.unsub(); }catch(e){}
+  POOL.day=day; POOL.unsub=null; // 이전 값(POOL.data)은 새 값이 올 때까지 그대로 둔다
+  const ref=DB.doc('dailyStats/'+day), take=sn=>{
+    if(POOL.cached&&sn&&!sn.exists&&sn.metadata&&sn.metadata.fromCache) return; // 오프라인 캐시의 빈 문서로 덮어써 0으로 떨어지지 않게
+    POOL.data=sn&&sn.exists?(sn.data()||{}):{}; POOL.ready=true; POOL.cached=false; poolSave(); poolPaint(); };
   try{
     if(ref.onSnapshot) POOL.unsub=ref.onSnapshot(take,()=>{ POOL.ready=true; poolPaint(); });
     else { const poll=()=>ref.get().then(take).catch(()=>{}); poll(); const h=setInterval(poll,20000); POOL.unsub=()=>clearInterval(h); }
   }catch(e){ POOL.ready=true; }
 }
 function poolPour(){ // 한 문제를 마칠 때마다 10mL를 보탠다 (오프라인이어도 조용히)
-  if(!S.aud) return; const day=kstDay(), first=(()=>{ try{ const k='obsuhak.joined.'+day; if(localStorage.getItem(k)) return false; localStorage.setItem(k,'1'); return true; }catch(e){ return false; } })();
+  if(!S.aud) return; poolWarm(); const before=poolNums().ml, day=kstDay(), first=(()=>{ try{ const k='obsuhak.joined.'+day; if(localStorage.getItem(k)) return false; localStorage.setItem(k,'1'); return true; }catch(e){ return false; } })();
   const delta={totalDrops:POUR_ML,totalProblems:1,byAge:{}}; delta.byAge[S.aud]=1; if(first) delta.participants=1;
   POOL.mine+=POUR_ML; try{ localStorage.setItem('obsuhak.poured.'+day,String(POOL.mine)); }catch(e){}
   if(POOL.data){ const d=POOL.data; d.totalDrops=(+d.totalDrops||0)+POUR_ML; d.totalProblems=(+d.totalProblems||0)+1; if(first) d.participants=(+d.participants||0)+1; } // 화면에는 바로 반영
+  { const a=poolStage(before), b=poolStage(poolNums().ml); POOL.crossed=b.lv>a.lv?{lv:a.lv,goal:a.goal,next:b.goal}:null; if(POOL.data) poolSave(); }
   if(!DB) return; const ref=DB.doc('dailyStats/'+day), extra={date:day,updatedAt:new Date().toISOString()};
   poolQ=poolQ.then(()=>{
     if(ref.inc) return ref.inc(delta,extra);
@@ -1429,17 +1456,22 @@ function poolPour(){ // 한 문제를 마칠 때마다 10mL를 보탠다 (오프
 }
 function poolNums(){ const d=POOL.data||{}; return {ml:Math.max(+d.totalDrops||0,POOL.mine),n:Math.max(+d.participants||0,POOL.mine?1:0),probs:+d.totalProblems||0}; }
 function poolBadge(){
-  poolSub(); const {ml,n}=poolNums(), lap=Math.floor(ml/POOL_GOAL), pct=Math.min(100,(ml%POOL_GOAL)/POOL_GOAL*100||(ml&&ml%POOL_GOAL===0?100:0));
-  const from=POOL.lastPct, to=Math.max(pct,ml?8:0); POOL.lastPct=to;
-  const local=DB&&DB.local;
-  return '<a class="pool" href="#" data-act="poolInfo" aria-label="오늘 모두의 물통 '+fmt(ml)+'mL, '+n+'명 참여">'+
+  poolSub(); const {ml,n}=poolNums(), st=poolStage(ml), pct=Math.min(100,ml/st.goal*100);
+  const local=DB&&DB.local, crowd=n>=POOL_CROWD, wait=!POOL.ready&&!ml; // wait: 처음 불러오는 중이고 이전 값도 없을 때 → 스켈레톤
+  const from=wait?0:POOL.lastPct, to=wait?0:Math.max(pct,ml?8:0); if(!wait) POOL.lastPct=to;
+  const who=crowd?fmt(n)+'명 참여':'지금 함께 채우는 중';
+  const line=!ml?'첫 물방울을 보태 주세요 · 오늘 첫 목표 '+fmt(st.goal)+'mL'
+    :(st.lv>1?(st.lv-1)+'단계 '+fmt(st.prev)+'mL 달성! 다음 목표 '+fmt(st.goal)+'mL까지 '+fmt(st.goal-ml)+'mL'
+    :'오늘 첫 목표 '+fmt(st.goal)+'mL까지 '+fmt(st.goal-ml)+'mL');
+  return '<a class="pool'+(wait?' wait':'')+'" href="#" data-act="poolInfo" aria-label="'+(wait?'오늘 모두의 물통 불러오는 중':'오늘 모두의 물통 '+fmt(ml)+'mL, '+who+', '+line)+'"'+(wait?' aria-busy="true"':'')+'>'+
     '<svg class="tank" viewBox="0 0 40 48" aria-hidden="true"><defs><clipPath id="tk"><path d="M5 6h30v30a10 10 0 0 1-10 10H15A10 10 0 0 1 5 36z"/></clipPath></defs>'+
-    '<g clip-path="url(#tk)"><g class="lvl" style="--from:'+(46-40*from/100).toFixed(1)+'px;--to:'+(46-40*to/100).toFixed(1)+'px">'+
+    '<g clip-path="url(#tk)"><g class="lvl'+(from===to?' still':'')+'" style="--from:'+(46-40*from/100).toFixed(1)+'px;--to:'+(46-40*to/100).toFixed(1)+'px">'+
     '<path class="wv" d="M-40 0q5 -3 10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0V60H-40z" fill="var(--water)" fill-opacity=".38"/>'+
     '<path class="wv b" d="M-40 1.5q5 -2.4 10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0V60H-40z" fill="var(--water)" fill-opacity=".3"/></g></g>'+
     '<path d="M5 6h30v30a10 10 0 0 1-10 10H15A10 10 0 0 1 5 36z" fill="none" stroke="var(--water)" stroke-width="1.3"/><path d="M3 6h34" stroke="var(--water)" stroke-width="1.3" stroke-linecap="round"/></svg>'+
-    '<span class="ptxt"><b><span class="pml">'+'오늘 모두의 물통'+(POOL.ready||ml?' '+fmt(ml)+'mL':'')+'</span> · <span class="ppl">'+fmt(n)+'명 참여</span></b>'+
-    '<small>'+(lap?lap+'통 가득 · ':'')+'목표 '+fmt(POOL_GOAL)+'mL의 '+Math.round(pct)+'%'+(POOL.mine?' · 내가 보탠 물 '+fmt(POOL.mine)+'mL':'')+(local?' · 이 브라우저 기준':'')+'</small></span></a>';
+    (wait?'<span class="ptxt"><b>오늘 모두의 물통</b><small><i class="pskel"></i></small></span></a>'
+    :'<span class="ptxt"><b><span class="pml">오늘 모두의 물통 '+fmt(ml)+'mL</span> · <span class="ppl">'+who+'</span></b>'+
+    '<small>'+line+(POOL.mine?' · 내가 보탠 물 '+fmt(POOL.mine)+'mL':'')+(local?' · 이 브라우저 기준':'')+'</small></span></a>');
 }
 function poolPaint(){ // 구독 값이 바뀌면 배지만 조용히 다시 그린다 (레슨 중에는 건드리지 않음)
   if(view==='lesson') return; const el=document.querySelector('.pool'); if(!el) return;
@@ -1658,27 +1690,33 @@ function dropRow(n){
 }
 function foot(q){
   const ph=L.phase;
-  if(ph==='answer') return '<footer class="lfoot"><div class="wrap"><button class="hbtn" data-act="hint" '+(L.hint?'disabled':'')+'>'+I.bulb+T('hint')+'</button><button class="btn" data-act="checkA" '+(ready(q)?'':'disabled')+'>'+T('check')+'</button></div></footer>';
+  if(ph==='answer') return '<footer class="lfoot"><div class="wrap"><button class="btn" data-act="checkA" '+(ready(q)?'':'disabled')+'>'+T('check')+'</button></div></footer>';
   if(ph==='right'){ const r=T('right'); return '<footer class="lfoot fb good" role="alert"><div class="wrap"><h3><span class="rip" aria-hidden="true"><i></i><i></i></span>'+r[L.idx%r.length]+'</h3><p>'+esc(q.exp)+'</p>'+(q.tip?'<p class="tip">'+esc(q.tip)+'</p>':'')+''+pourLine()+'<div class="btns"><button class="btn good" data-act="next">'+T('next')+'</button></div></div></footer>'; }
   if(ph==='wrong') return '<footer class="lfoot fb bad" role="alert"><div class="wrap"><h3>'+T('wrong1')+'</h3><p>'+esc(q.coach)+'</p><div class="btns"><button class="btn sub" data-act="giveup">'+T('reveal')+'</button><button class="btn bad" data-act="retry">'+T('retry')+'</button></div></div></footer>';
   return '<footer class="lfoot fb bad" role="alert"><div class="wrap"><h3>'+T('revealHead')+'</h3><p>정답은 <span class="ans">'+esc(ansText(q))+'</span>. '+esc(q.exp)+'</p>'+(q.tip?'<p class="tip">'+esc(q.tip)+'</p>':'')+pourLine()+'<div class="btns"><button class="btn" data-act="next">'+T('next')+'</button></div></div></footer>';
 }
-function pourLine(){ const {ml}=poolNums(); return '<p class="pour"><svg viewBox="0 0 12 14" aria-hidden="true">'+drop(6,8.4,3.9,{w:.8})+'</svg>방금 내 물방울 '+POUR_ML+'mL가 모두의 물통에 보태졌어요 · 지금 '+fmt(ml)+'mL</p>'; }
-/* 문제 화면 아래 작은 물 웅덩이: 위에서 물방울이 똑똑 떨어지며 잔물결.
-   한 문항에서 20초 동안 답을 고르지 않으면 웅덩이에서 말풍선이 올라오고, 누르면 힌트 카드가 웅덩이 위로 펼쳐진다. */
+function pourLine(){ const {ml}=poolNums(), c=POOL.crossed; return '<p class="pour"><svg viewBox="0 0 12 14" aria-hidden="true">'+drop(6,8.4,3.9,{w:.8})+'</svg>'+(c?'모두의 물통 '+c.lv+'단계 '+fmt(c.goal)+'mL 달성! 다음 목표 '+fmt(c.next)+'mL':'방금 내 물방울 '+POUR_ML+'mL가 모두의 물통에 보태졌어요 · 지금 '+fmt(ml)+'mL')+'</p>'; }
+/* 문제 화면 아래 작은 물 웅덩이: 힌트의 유일한 입구.
+   문제를 열면 물방울이 떨어지며 웅덩이가 HINT_WAIT 동안 차오르고(진행감), 가득 차면 말풍선이 올라온다.
+   누르면 힌트 카드가 웅덩이 위로 펼쳐진다. 힌트는 문제마다 1번(한 번 열면 그 문제 동안 계속 열려 있음).
+   오답 뒤 화면에서는 차오르기가 멈췄다가 다시 풀기에서 이어진다. */
 const HINT_WAIT=20000; let HINT_T=0;
 function pudArea(q){
   const ans=L.phase==='answer', open=ans&&L.hint, ask=ans&&!L.hint&&L.bubble;
   const msg={kids:'힌트 볼래? (눌러서 열어 보기)',minimal:'힌트를 볼까요? (눌러서 열기)',classic:'힌트를 보시겠습니까? (눌러서 열어 보기)'}[theme()];
+  const full=open||ask||L.hint, el=Math.min(HINT_WAIT,Math.max(0,Date.now()-(L.qStart||Date.now())));
+  const cap={kids:'물이 가득 차면 힌트가 나와 · 문제마다 1번',minimal:'웅덩이가 가득 차면 힌트가 열려요 · 문제마다 1번',classic:'웅덩이에 물이 가득 차면 도움말이 열립니다 · 문제마다 1번'}[theme()];
   return '<div class="pudwrap">'+
     (open?'<div class="hintcard'+(L.hintFresh?' fresh':'')+'" role="note"><span class="hk">'+I.bulb+'힌트</span><p>'+esc(q.hint)+'</p></div>':'')+
-    '<div class="pud'+(ans?'':' calm')+'">'+
+    '<div class="pud'+(ans?'':' calm')+(full?' full':'')+'" style="--hw:'+HINT_WAIT+'ms;--hd:-'+el+'ms">'+
       '<button class="pudask'+(ask?' on':'')+'" id="pudask" data-act="pudHint"'+(ask?'':' tabindex="-1" aria-hidden="true"')+'><svg viewBox="0 0 12 14" aria-hidden="true">'+drop(6,8.4,3.9,{w:.9})+'</svg><span>'+msg+'</span></button>'+
       '<svg class="pudsvg" viewBox="0 0 200 60" aria-hidden="true">'+
         '<path class="pdrop" d="M100 4 C100 4 95.5 10.5 95.5 13.4 a4.5 4.5 0 0 0 9 0 C104.5 10.5 100 4 100 4z"/>'+
         '<ellipse class="ppool" cx="100" cy="49" rx="64" ry="6.5"/>'+
+        '<ellipse class="pfill" cx="100" cy="49" rx="64" ry="6.5"/>'+
         '<ellipse class="prip r1" cx="100" cy="49" rx="9" ry="1.6"/><ellipse class="prip r2" cx="100" cy="49" rx="9" ry="1.6"/>'+
-      '</svg></div></div>';
+      '</svg></div>'+
+    (ans&&!full?'<p class="pudcap" id="pudcap">'+cap+'</p>':'')+'</div>';
 }
 function armHint(){
   clearTimeout(HINT_T);
@@ -1686,9 +1724,9 @@ function armHint(){
   const idx=L.idx, left=Math.max(0,HINT_WAIT-(Date.now()-(L.qStart||Date.now())));
   HINT_T=setTimeout(function tick(){
     if(view!=='lesson'||!L||L.idx!==idx||L.phase!=='answer'||L.hint||L.bubble) return;
-    if(ready(L.qs[idx])){ HINT_T=setTimeout(tick,2000); return; } // 답을 골라 둔 채 고민 중이면 조금 더 기다린다
-    L.bubble=true; const b=document.getElementById('pudask');
-    if(b){ b.classList.add('on'); b.removeAttribute('tabindex'); b.removeAttribute('aria-hidden'); }
+    L.bubble=true; const b=document.getElementById('pudask'), c=document.getElementById('pudcap');
+    if(b){ b.classList.add('on'); b.removeAttribute('tabindex'); b.removeAttribute('aria-hidden'); b.closest('.pud').classList.add('full'); }
+    if(c) c.remove();
     track('hint_bubble_shown',{age_group:S.aud,question_id:L.qs[idx].id});
   },left);
 }
@@ -2004,7 +2042,7 @@ document.addEventListener('click',e=>{
       S.me=id; S.aud=aud; save(); ob={units:[],diff:'mid',goal:'naesin'}; tab='home';
       track('onboarding_complete',{mode:'solo',age_group:aud});
       view=P().onboarded?'home':'setup'; render(); scrollTo(0,0); break; }
-    case 'poolInfo': e.preventDefault(); { const {ml,n,probs}=poolNums(); openSheet('<div class="xsheet"><h3>오늘 모두의 물통</h3><p>오늘 '+fmt(n)+'명이 '+fmt(probs||Math.round(ml/POUR_ML))+'문제를 풀어 '+fmt(ml)+'mL를 모았어요. 한 문제를 마칠 때마다 10mL씩 보태지고, 혼자 공부하든 가족과 함께하든 똑같이 모입니다. 목표는 하루 '+fmt(POOL_GOAL)+'mL예요.</p><button class="btn" data-act="close">닫기</button></div>'); } break;
+    case 'poolInfo': e.preventDefault(); { const {ml,n,probs}=poolNums(), st=poolStage(ml); openSheet('<div class="xsheet"><h3>오늘 모두의 물통</h3><p>오늘 '+(n>=POOL_CROWD?fmt(n)+'명이 ':'다 함께 ')+fmt(probs||Math.round(ml/POUR_ML))+'문제를 풀어 '+fmt(ml)+'mL를 모았어요. 한 문제를 마칠 때마다 '+POUR_ML+'mL씩 보태지고, 혼자 공부하든 가족과 함께하든 똑같이 모입니다.</p><p>목표는 단계마다 열려요: '+POOL_STAGES.map(fmt).join(' → ')+'mL, 그다음은 '+fmt(POOL_STAGES[POOL_STAGES.length-1])+'mL씩. 지금은 '+st.lv+'단계('+fmt(st.goal)+'mL)를 채우는 중이에요.</p><button class="btn" data-act="close">닫기</button></div>'); } break;
     case 'toFamily': ob={pick:'family',fstep:'name'}; view='famsetup'; render(); scrollTo(0,0); break;
     case 'toJoin': ob={pick:'family',join:true,fstep:'name'}; view='famsetup'; render(); scrollTo(0,0); break;
     case 'addSheet': if(isFamMember()) break; ob=Object.assign(ob||{},{role:ob&&ob.role||'child',maud:ob&&ob.maud||'kids'}); openSheet(addSheetHtml()); break;
@@ -2051,7 +2089,6 @@ document.addEventListener('click',e=>{
     case 'opt': L.sel=+d.i; render(); break;
     case 'tok': { const k=L.fill.indexOf(null); if(k>-1){ L.fill[k]=+d.i; render(); } break; }
     case 'blank': L.fill[+d.i]=null; render(); break;
-    case 'hint': openHint('button'); break;
     case 'pudHint': openHint('puddle'); break;
     case 'checkA': if(isRight(q)){ L.phase='right'; settle(true); plink(4.2,.8); setTimeout(()=>plink(6.5,.6),110); } else { noteMiss(q); if(L.tries===0){ L.phase='wrong'; } else { L.phase='reveal'; settle(false); } } render(); { const pf=document.querySelector('.fig.post'); if(pf) pf.scrollIntoView({block:'center',behavior:'smooth'}); } break;
     case 'retry': L.tries=1; L.phase='answer'; L.sel=null; L.fill=L.fill.map(()=>null); L.touched=false; render(); break;
