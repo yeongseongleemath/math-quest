@@ -568,6 +568,15 @@ body[data-t=kids] .res .score{color:var(--accent)}
 .unlock{font-weight:700;font-size:17px;line-height:1.5;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
 body[data-t=classic] .unlock{font-family:var(--head);font-size:20px;font-weight:700}
 body[data-t=kids] .unlock{border:0;color:var(--ink)}
+/* 결과 카드 미리보기 (정규 회차 완료 화면 → 시트) */
+.cardpv{width:min(100%,calc(56dvh*.8));aspect-ratio:4/5;margin:14px auto 16px;display:grid;place-items:center;background:var(--surface);border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.cardpv img{display:block;width:100%;height:100%}
+.sheet .cardpv p{margin:0}
+.cardinv{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 0;margin-bottom:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer}
+.cardinv input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--accent)}
+.cardinv b{display:block;font-size:16px}.cardinv small{display:block;font-size:13px;color:var(--muted)}
+.sheet .cardwarn{margin:0 0 14px;padding:10px 12px;border-radius:var(--r);background:var(--bad-bg);color:var(--ink);font-size:14px;font-weight:500}
+body[data-t=classic] .cardinv b{font-size:19px}body[data-t=classic] .cardinv small{font-size:15px}body[data-t=classic] .sheet .cardwarn{font-size:16px}
 .medal{width:132px;height:132px;display:block;margin:0 auto}
 .qed{position:relative;height:150px;margin-top:8px}
 .qed svg{position:absolute;left:0;top:10px;width:208px;height:130px}
@@ -1792,6 +1801,165 @@ function feedbackText(){
   return '[오분수학 v3 테스트 피드백]\n대상: '+AUD[S.aud].name+' (테마 '+theme()+')\n세션: '+({ep:(R.code||'')+' '+(R.title||''),weekly:'일요 복습',taste:'맛보기',check:'수준 테스트',review:'오답 변형 복습',recover:'연속 기록 복구'}[R.mode])+
     '\n점수: '+R.ok+'/'+R.n+'\n틀린 문항: '+(wr.join(', ')||'없음')+'\n연속 출석: '+R.after+'일 · 프리즈 '+p.freezes+'/2\n기준일: '+today()+'\n화면: '+innerWidth+'×'+innerHeight+'\n기기: '+navigator.userAgent+'\n\n좋았던 점:\n아쉬운 점:\n';
 }
+/* ── 결과 카드: 정규 회차(ep) 완료 화면에서만. Canvas 1080×1350 PNG, 현재 연령대 테마의 색을 따른다 */
+let CARD=null; // {inv, seq, blob, url}
+const CARD_W=1080, CARD_H=1350;
+const CARD_SANS='"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif', CARD_SERIF='"Noto Serif KR","AppleMyungjo","Batang",serif';
+const cardCanInvite=()=>!!(S.family&&!S.family.solo&&S.family.code);
+const cardInv=()=>!!(CARD&&CARD.inv&&cardCanInvite());
+const cardName=()=>'obunsuhak-'+today()+'.png';
+function cardData(){
+  const r=R, p=P(), d=parse(today()), grown=S.aud==='adult'||S.aud==='senior';
+  return {t:document.body.dataset.t||theme(),
+    date:d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')',
+    course:courseLabel(S.aud,p.setup||{})+(grown?' 과정':''),
+    ep:[r.code,r.title?'「'+r.title+'」':''].filter(Boolean).join(' '),
+    ml:r.poured||0, streak:r.after||0, ok:r.ok, n:r.n,
+    code:cardInv()?S.family.code:'', url:APP_URL.replace(/^https?:\/\//,'').replace(/\/$/,'')};
+}
+function cardFonts(d){ // 카드에 들어갈 글자만큼 웹폰트를 받아 둔 뒤 그린다 (느리면 4초 뒤 시스템 글꼴로)
+  if(!document.fonts||!document.fonts.load) return Promise.resolve();
+  const txt='「」오분수학하루5분,물방울모으듯오늘도한방울모았어요이번회차에보탠물연속출석일째정답초대코드mL+0123456789/·()'+d.date+d.course+d.ep+d.code+d.url;
+  const specs=['500 40px "Noto Sans KR"','700 40px "Noto Sans KR"','900 40px "Noto Sans KR"'].concat(d.t==='classic'?['700 40px "Noto Serif KR"','900 40px "Noto Serif KR"']:[]);
+  const all=Promise.all(specs.map(s=>document.fonts.load(s,txt).catch(()=>{}))).then(()=>document.fonts.ready);
+  return Promise.race([all,new Promise(r=>setTimeout(r,4000))]);
+}
+function cardWrap(x,text,maxW){ // 띄어쓰기 단위로 줄바꿈, 한 낱말이 너무 길면 글자 단위로
+  const out=[]; let line='';
+  text.split(' ').forEach(w=>{ const t=line?line+' '+w:w;
+    if(x.measureText(t).width<=maxW){ line=t; return; }
+    if(line) out.push(line);
+    line='';
+    for(const ch of w){ if(x.measureText(line+ch).width>maxW&&line){ out.push(line); line=''; } line+=ch; } });
+  if(line) out.push(line); return out;
+}
+function cardFit(x,text,font,size,min,maxW,maxLines){ // 글자를 줄이기보다 먼저 줄을 나눈다 (최소 크기 아래로는 안 내려감)
+  for(let s=size;s>=min;s-=2){ x.font=font(s); const ls=cardWrap(x,text,maxW); if(ls.length<=maxLines) return {s,ls}; }
+  x.font=font(min); return {s:min,ls:cardWrap(x,text,maxW).slice(0,maxLines)};
+}
+function cardRound(x,X,Y,w,h,r){ x.beginPath(); x.moveTo(X+r,Y); x.arcTo(X+w,Y,X+w,Y+h,r); x.arcTo(X+w,Y+h,X,Y+h,r); x.arcTo(X,Y+h,X,Y,r); x.arcTo(X,Y,X+w,Y,r); x.closePath(); }
+function cardDropPath(x,cx,top,h){ const r=h*.4, cy=top+h-r;
+  x.beginPath(); x.moveTo(cx,top);
+  x.bezierCurveTo(cx+r*.28,top+h*.22,cx+r,cy-r*.75,cx+r,cy);
+  x.arc(cx,cy,r,0,Math.PI);
+  x.bezierCurveTo(cx-r,cy-r*.75,cx-r*.28,top+h*.22,cx,top); x.closePath(); return {r,cy}; }
+function cardSegs(x,cx,y,segs){ // [[글자, 글꼴, 색], ...]을 가운데 정렬로 한 줄에
+  let w=0; segs.forEach(s=>{ x.font=s[1]; w+=x.measureText(s[0]).width; });
+  let X=cx-w/2; x.textAlign='left'; segs.forEach(s=>{ x.font=s[1]; x.fillStyle=s[2]; x.fillText(s[0],X,y); X+=x.measureText(s[0]).width; }); return w;
+}
+function drawCard(d){
+  const W=CARD_W, H=CARD_H, cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  const x=cv.getContext('2d'), t=d.t, cs=getComputedStyle(document.body), v=(k,f)=>(cs.getPropertyValue(k)||'').trim()||f;
+  const K={bg:v('--bg','#FFFFFF'),ink:v('--ink','#111827'),muted:v('--muted','#6B7280'),line:v('--line','#E5E7EB'),accent:v('--accent','#1B64DA'),sel:v('--sel-bg','#F0F5FE'),water:v('--water','#3D8BEA'),
+    gold:v('--gold','#9A7128'),seal:v('--seal','#B33A3A'),blue:v('--blue','#1CB0F6'),blue2:v('--blue-2','#1899D6'),yellow:v('--yellow','#FFC800'),yellow2:v('--yellow-2','#E0A800')};
+  const head=t==='classic'?CARD_SERIF:CARD_SANS, hw=t==='classic'?700:900;
+  const F=(w,s,fam)=>w+' '+s+'px '+(fam||CARD_SANS), M=96, cx=W/2;
+  x.textBaseline='alphabetic';
+  // 바탕
+  x.fillStyle=K.bg; x.fillRect(0,0,W,H);
+  if(t==='kids'){ x.fillStyle=K.line; cardRound(x,36,50,W-72,H-86,56); x.fill(); x.fillStyle='#FFFFFF'; cardRound(x,36,36,W-72,H-86,56); x.fill(); x.lineWidth=5; x.strokeStyle=K.line; x.stroke(); }
+  if(t==='classic'){ x.strokeStyle=K.gold; x.lineWidth=3; x.strokeRect(40,40,W-80,H-80); x.strokeStyle=K.line; x.lineWidth=2; x.strokeRect(54,54,W-108,H-108); }
+  // 머리: 「오분수학」 · 날짜 · 문구
+  x.textAlign='left'; x.fillStyle=t==='kids'?K.accent:K.ink; x.font=F(hw,76,head); x.fillText('「오분수학」',M-34,176);
+  x.textAlign='right'; x.fillStyle=K.muted; x.font=F(500,34); x.fillText(d.date,W-M,172);
+  x.textAlign='left'; x.fillStyle=K.muted; x.font=F(t==='classic'?700:500,40,t==='classic'?CARD_SERIF:CARD_SANS); x.fillText('하루 5분, 물방울 모으듯',M,240);
+  if(t!=='kids'){ x.fillStyle=K.line; x.fillRect(M,288,W-2*M,3); }
+  // 코스 · 회차
+  x.fillStyle=t==='kids'?K.blue2:t==='classic'?K.gold:K.accent; x.font=F(700,38,t==='classic'?CARD_SERIF:CARD_SANS);
+  const cl=cardFit(x,d.course,s=>F(700,s,t==='classic'?CARD_SERIF:CARD_SANS),38,32,W-2*M,1); x.font=F(700,cl.s,t==='classic'?CARD_SERIF:CARD_SANS); x.fillText(cl.ls[0],M,370);
+  const ep=cardFit(x,d.ep,s=>F(hw,s,head),62,46,W-2*M,2); x.fillStyle=K.ink; x.font=F(hw,ep.s,head);
+  let y=370; ep.ls.forEach(l=>{ y+=Math.round(ep.s*1.3); x.fillText(l,M,y); });
+  // 아래부터 자리 잡기: 바닥글 → 연속 출석 → 문구 → 물방울
+  const footY=d.code?1138:1158, pillH=116, pillTop=footY-46-pillH, subY=pillTop-44, headY=subY-58, dropBot=headY-104;
+  const dropTop=Math.max(y+44,dropBot-330), dropH=dropBot-dropTop;
+  // 물방울 그림자/파문
+  x.save();
+  if(t==='minimal'){ x.strokeStyle=K.water; x.lineWidth=3; [[1.45,.14,.45],[2,.2,.22]].forEach(e=>{ x.globalAlpha=e[2]; x.beginPath(); x.ellipse(cx,dropBot+6,dropH*.4*e[0],dropH*.4*e[1],0,0,Math.PI*2); x.stroke(); }); }
+  else if(t==='kids'){ x.fillStyle='rgba(28,176,246,.16)'; x.beginPath(); x.ellipse(cx,dropBot+14,dropH*.5,dropH*.08,0,0,Math.PI*2); x.fill(); }
+  else { x.fillStyle=K.ink; x.globalAlpha=.08; x.beginPath(); x.ellipse(cx,dropBot+8,dropH*.62,dropH*.08,0,0,Math.PI*2); x.fill(); }
+  x.restore();
+  // 물방울 본체
+  if(t==='kids'){ x.fillStyle=K.blue2; cardDropPath(x,cx,dropTop+12,dropH); x.fill(); }
+  const dp=cardDropPath(x,cx,dropTop,dropH);
+  if(t==='minimal'){ x.fillStyle=K.sel; x.fill(); x.lineWidth=6; x.strokeStyle=K.accent; x.stroke(); }
+  else if(t==='kids'){ x.fillStyle=K.blue; x.fill(); }
+  else { x.fillStyle=K.ink; x.fill(); }
+  if(t!=='minimal'){ x.save(); x.globalAlpha=t==='kids'?.75:.4; x.fillStyle=t==='kids'?'#FFFFFF':K.bg; x.beginPath(); x.ellipse(cx-dp.r*.4,dp.cy-dp.r*.86,dp.r*.1,dp.r*.2,-.55,0,Math.PI*2); x.fill(); x.restore(); }
+  // 물방울 안: 이번 회차에 실제로 보탠 mL
+  const numCol=t==='minimal'?K.accent:t==='kids'?'#FFFFFF':K.bg, numTxt='+'+fmt(d.ml);
+  let ns=Math.round(dp.r*.78); x.font=F(900,ns); while(ns>48&&x.measureText(numTxt).width>dp.r*1.6){ ns-=4; x.font=F(900,ns); }
+  x.textAlign='center'; x.fillStyle=numCol; x.fillText(numTxt,cx,dp.cy+ns*.24);
+  x.font=F(700,Math.max(34,Math.round(ns*.4))); x.fillText('mL',cx,dp.cy+ns*.24+Math.max(38,ns*.46));
+  // 한지 테마: 인주 낙관
+  if(t==='classic'){ x.save(); x.translate(W-M-74,dropTop+90); x.rotate(-.08); x.fillStyle=K.seal; x.fillRect(-66,-66,132,132);
+    x.strokeStyle=K.bg; x.lineWidth=3; x.strokeRect(-56,-56,112,112); x.fillStyle=K.bg; x.textAlign='center';
+    x.font=F(700,24); x.fillText('Q.E.D.',0,-16); x.font=F(900,40,CARD_SERIF); x.fillText('완료',0,34); x.restore(); }
+  // 문구
+  x.textAlign='center'; x.fillStyle=K.ink; x.font=F(hw,64,head); x.fillText('오늘도 한 방울 모았어요',cx,headY);
+  cardSegs(x,cx,subY,[['이번 회차에 물 ',F(500,36),K.muted],[fmt(d.ml)+'mL',F(700,36),t==='kids'?K.blue2:t==='classic'?K.ink:K.accent],['를 보탰어요',F(500,36),K.muted]]);
+  // 연속 출석
+  const pl=[['연속 출석 ',F(700,40,head),t==='kids'?'#4B3A00':K.ink],[fmt(d.streak),F(900,64,head),t==='kids'?'#4B3A00':t==='classic'?K.gold:K.accent],['일째',F(700,40,head),t==='kids'?'#4B3A00':K.ink]];
+  let pw=0; pl.forEach(s=>{ x.font=s[1]; pw+=x.measureText(s[0]).width; }); pw+=112;
+  if(t==='kids'){ x.fillStyle=K.yellow2; cardRound(x,cx-pw/2,pillTop+10,pw,pillH,pillH/2); x.fill(); x.fillStyle=K.yellow; cardRound(x,cx-pw/2,pillTop,pw,pillH,pillH/2); x.fill(); }
+  else if(t==='classic'){ cardRound(x,cx-pw/2,pillTop,pw,pillH,6); x.lineWidth=3; x.strokeStyle=K.ink; x.stroke(); }
+  else { x.fillStyle=K.sel; cardRound(x,cx-pw/2,pillTop,pw,pillH,pillH/2); x.fill(); }
+  cardSegs(x,cx,pillTop+pillH/2+20,pl);
+  // 바닥글: (선택) 초대 코드 · 정답 수(작게) · 앱 주소
+  if(t!=='kids'){ x.fillStyle=K.line; x.fillRect(M,footY,W-2*M,3); }
+  const okTxt='정답 '+d.ok+'/'+d.n;
+  x.textAlign='right'; x.fillStyle=K.muted; x.font=F(500,30); x.fillText(okTxt,W-M,footY+72);
+  x.textAlign='left';
+  if(d.code){ x.fillStyle=K.muted; x.font=F(500,32); x.fillText('초대 코드',M,footY+72); const lw=x.measureText('초대 코드 ').width;
+    x.fillStyle=t==='kids'?K.accent:K.ink; x.font=F(900,46); x.fillText(d.code,M+lw,footY+74);
+    x.fillStyle=K.muted; x.font=F(500,30); x.fillText(d.url,M,footY+124); }
+  else { x.fillStyle=K.muted; x.font=F(500,30); x.fillText(d.url,M,footY+72); }
+  return cv;
+}
+function cardBlob(cv){ return new Promise(res=>{
+  const fromUrl=()=>{ try{ const u=cv.toDataURL('image/png'), b=atob(u.split(',')[1]), a=new Uint8Array(b.length); for(let i=0;i<b.length;i++) a[i]=b.charCodeAt(i); res(new Blob([a],{type:'image/png'})); }catch(e){ res(null); } };
+  try{ cv.toBlob(b=>b?res(b):fromUrl(),'image/png'); }catch(e){ fromUrl(); } }); }
+function cardBtns(on){ sheet.querySelectorAll('[data-act=cardSave],[data-act=cardShare]').forEach(b=>b.disabled=!on); }
+async function cardMake(){
+  const my=CARD; if(!my) return; const seq=my.seq=(my.seq||0)+1; cardBtns(false);
+  const d=cardData(); await cardFonts(d); if(CARD!==my||my.seq!==seq) return;
+  const blob=await cardBlob(drawCard(d)); if(CARD!==my||my.seq!==seq) return;
+  if(my.url) URL.revokeObjectURL(my.url); my.blob=blob; my.url=blob?URL.createObjectURL(blob):'';
+  const pv=document.getElementById('cardpv'); if(!pv) return;
+  if(!blob){ pv.innerHTML='<p class="fine">이 브라우저에서는 카드를 만들 수 없어요.</p>'; return; }
+  pv.innerHTML='<img src="'+my.url+'" width="1080" height="1350" alt="'+esc('오늘 결과 카드: '+d.ep+', 물 '+fmt(d.ml)+'mL, 연속 출석 '+d.streak+'일째'+(d.code?', 초대 코드 '+d.code:''))+'">';
+  pv.removeAttribute('aria-busy'); cardBtns(true);
+}
+function cardOpen(){
+  if(!R||R.mode!=='ep') return;
+  if(CARD&&CARD.url) URL.revokeObjectURL(CARD.url);
+  CARD={inv:false};
+  const can=cardCanInvite();
+  openSheet('<h3>오늘 결과 카드</h3><div class="cardpv" id="cardpv" aria-busy="true"><p class="fine">카드를 그리는 중…</p></div>'+
+    (can?'<label class="cardinv"><input type="checkbox" id="cardinv"><span><b>초대 코드도 함께 넣기</b><small>켜면 카드와 공유 링크에 '+esc(S.family.code)+'가 들어가요</small></span></label><p class="cardwarn" id="cardwarn" hidden>코드를 아는 사람은 누구나 그룹에 합류할 수 있어요</p>':'')+
+    '<div class="stack"><button class="btn" data-act="cardSave" disabled>이미지 저장하기</button><button class="btn sub" data-act="cardShare" disabled>공유하기</button><button class="btn sub" data-act="close">닫기</button></div>');
+  track('result_card',{action:'open',age_group:S.aud,episode:R.code||''});
+  cardMake();
+}
+function cardSave(quiet){
+  if(!CARD||!CARD.blob) return;
+  const a=document.createElement('a'); a.href=CARD.url; a.download=cardName(); a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
+  toast('카드 이미지를 저장했어요'); if(!quiet) track('result_card',{action:'save',age_group:S.aud,invite:cardInv()});
+}
+function cardShareText(){
+  const r=R, inv=cardInv(), code=inv?S.family.code:'';
+  return '오분수학 '+[r.code,r.title?'「'+r.title+'」':''].filter(Boolean).join(' ')+' 완료! 오늘도 한 방울 모았어요 (물 '+fmt(r.poured||0)+'mL · 연속 출석 '+(r.after||0)+'일째)\n'+
+    (inv?'초대 코드: '+code+'\n':'')+APP_URL+(inv?'?invite='+encodeURIComponent(code):'');
+}
+async function cardShare(){
+  if(!CARD||!CARD.blob) return;
+  let file=null; try{ file=new File([CARD.blob],cardName(),{type:'image/png'}); }catch(e){}
+  let can=false; try{ can=!!(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})); }catch(e){}
+  if(can){
+    try{ await navigator.share({files:[file],title:'오분수학',text:cardShareText()}); track('result_card',{action:'share',age_group:S.aud,invite:cardInv()}); return; }
+    catch(e){ /* 취소했거나 공유가 막힘 → 아래에서 이미지 저장으로 대신 */ }
+  }
+  cardSave(true); track('result_card',{action:'share_fallback',age_group:S.aud,invite:cardInv()});
+}
 function vResult(){
   const tone=theme(), p=P(), r=R;
   let hero='', title, unlock='', cta, ctaAct;
@@ -1820,7 +1988,7 @@ function vResult(){
     (r.mode==='recover'?'':'<div class="score num">'+r.ok+'<small> / '+r.n+'</small></div>')+'<p class="unlock">'+unlock+'</p></section>'+
     (r.poured?'<section class="sec poolsec">'+poolBadge()+'<p class="fine" style="margin-top:8px">이번에 '+fmt(r.poured)+'mL를 보탰어요.</p></section>':'')+
     (AU?'<section class="sec">'+acctLine('result')+'</section>':'')+
-    '<section class="sec"><div class="stack"><button class="btn" data-act="'+ctaAct+'">'+cta+'</button><button class="btn sub" data-act="copyShare">'+I.copy+shareLabel+'</button><button class="btn sub" data-act="copyFb">'+I.copy+'테스트 피드백 복사</button></div></section>'+
+    '<section class="sec"><div class="stack"><button class="btn" data-act="'+ctaAct+'">'+cta+'</button>'+(r.mode==='ep'?'<button class="btn sub" data-act="cardOpen">오늘 결과 카드 만들기</button>':'')+'<button class="btn sub" data-act="copyShare">'+I.copy+shareLabel+'</button><button class="btn sub" data-act="copyFb">'+I.copy+'테스트 피드백 복사</button></div></section>'+
     (r.told&&r.told.length?'<section class="sec"><p class="fine" style="color:var(--ink)">'+esc(r.told.join('·'))+'에게 오늘 5분을 마쳤다고 알렸어요. 확인 도장이 오면 가족 탭에서 볼 수 있어요.</p></section>':'')+
     (r.wrongTags.length?'<section class="sec"><p class="eyebrow">이번에 잡힌 약점 태그</p><ul class="list">'+r.wrongTags.map(t=>'<li class="wt"><b>'+esc(t)+'</b><span>복습에 추가</span></li>').join('')+'</ul></section>':'')+
     (tips.length?'<section class="sec"><p class="eyebrow">'+(S.aud==='adult'?'오늘의 스몰톡':'오늘의 생활 팁')+'</p><ul class="list">'+tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></section>':'')+
@@ -2110,6 +2278,9 @@ document.addEventListener('click',e=>{
       setTimeout(()=>{ closeSheet(); L=null; ob={}; tab='home'; view=S.family?'who':'famsetup'; render(); scrollTo(0,0); }, matchMedia('(prefers-reduced-motion: reduce)').matches?0:480); break; }
     case 'goToday': goToday(); break;
     case 'copyShare': copy(shareText()); break;
+    case 'cardOpen': cardOpen(); break;
+    case 'cardSave': cardSave(); break;
+    case 'cardShare': cardShare(); break;
     case 'copyFb': copy(feedbackText()); break;
     case 'skip': if(d.n==='sun'){ const dow=parse(today()).getDay(); S.dayOffset=(S.dayOffset||0)+(dow===0?7:7-dow); } else S.dayOffset=+d.n?(S.dayOffset||0)+(+d.n):0; save(); render(); toast('기준일: '+today()); break;
     case 'resetAsk': openSheet('<h3>'+AUD[S.aud].name+' 기록을 지울까요?</h3><p>연속 출석, 오답 노트, 해금된 편이 이 기기에서 지워지고 되돌릴 수 없습니다.</p><div class="stack"><button class="btn sub" data-act="close">취소</button><button class="btn bad" data-act="reset">초기화</button></div>'); break;
@@ -2123,6 +2294,9 @@ document.addEventListener('pointerdown',e=>{ // 누르는 자리에서 물방울
   i.className='rpl'; i.style.cssText='left:'+(e.clientX-r.left)+'px;top:'+(e.clientY-r.top)+'px;width:'+d+'px;height:'+d+'px';
   b.appendChild(i); setTimeout(()=>i.remove(),650);
 },{passive:true});
+document.addEventListener('change',e=>{
+  if(e.target.id==='cardinv'&&CARD){ CARD.inv=e.target.checked; const w=document.getElementById('cardwarn'); if(w) w.hidden=!CARD.inv; cardMake(); }
+});
 document.addEventListener('input',e=>{
   if(e.target.id==='nick'){ ob.nick=e.target.value; return; }
   if(e.target.id==='rg'&&L){ const r=L.qs[L.idx].range; L.val=+e.target.value;
