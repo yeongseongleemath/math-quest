@@ -1785,7 +1785,7 @@ function finish(){
   if(mode==='recover'){ const y=addDays(t,-1); p.recovered.push(y); p.lastDone=y; }
   if(mode==='taste') p.tasteDone=true;
   if(mode==='check'){ R.prevLevel=p.checkDone?p.level:null; p.checkDone=true; p.level=ok>=4?'high':ok>=2?'mid':'low'; }
-  R.after=p.streak; save();
+  R.after=p.streak; R.day=t; save();
   if(S.family&&(mode==='ep'||mode==='weekly')&&R.fresh){ const others=allMembers().filter(m=>m.id!==S.me); others.forEach(m=>sendEvent(m.id,'done')); R.told=others.map(m=>m.name); publishFamily(); }
   L=null; view='result'; render(); scrollTo(0,0);
 }
@@ -1807,9 +1807,9 @@ const CARD_W=1080, CARD_H=1350;
 const CARD_SANS='"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif', CARD_SERIF='"Noto Serif KR","AppleMyungjo","Batang",serif';
 const cardCanInvite=()=>!!(S.family&&!S.family.solo&&S.family.code);
 const cardInv=()=>!!(CARD&&CARD.inv&&cardCanInvite());
-const cardName=()=>'obunsuhak-'+today()+'.png';
+const cardName=()=>'obunsuhak-'+((R&&R.day)||today())+'.png';
 function cardData(){
-  const r=R, p=P(), d=parse(today()), grown=S.aud==='adult'||S.aud==='senior';
+  const r=R, p=P(), d=parse(r.day||today()), grown=S.aud==='adult'||S.aud==='senior';
   return {t:document.body.dataset.t||theme(),
     date:d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')',
     course:courseLabel(S.aud,p.setup||{})+(grown?' 과정':''),
@@ -1835,7 +1835,9 @@ function cardWrap(x,text,maxW){ // 띄어쓰기 단위로 줄바꿈, 한 낱말�
 }
 function cardFit(x,text,font,size,min,maxW,maxLines){ // 글자를 줄이기보다 먼저 줄을 나눈다 (최소 크기 아래로는 안 내려감)
   for(let s=size;s>=min;s-=2){ x.font=font(s); const ls=cardWrap(x,text,maxW); if(ls.length<=maxLines) return {s,ls}; }
-  x.font=font(min); return {s:min,ls:cardWrap(x,text,maxW).slice(0,maxLines)};
+  x.font=font(min); const all=cardWrap(x,text,maxW), ls=all.slice(0,maxLines);
+  if(all.length>maxLines){ let l=ls[maxLines-1]; while(l&&x.measureText(l+'…').width>maxW) l=l.slice(0,-1); ls[maxLines-1]=l.replace(/\s+$/,'')+'…'; }
+  return {s:min,ls};
 }
 function cardRound(x,X,Y,w,h,r){ x.beginPath(); x.moveTo(X+r,Y); x.arcTo(X+w,Y,X+w,Y+h,r); x.arcTo(X+w,Y+h,X,Y+h,r); x.arcTo(X,Y+h,X,Y,r); x.arcTo(X,Y,X+w,Y,r); x.closePath(); }
 function cardDropPath(x,cx,top,h){ const r=h*.4, cy=top+h-r;
@@ -1956,7 +1958,7 @@ async function cardShare(){
   let can=false; try{ can=!!(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})); }catch(e){}
   if(can){
     try{ await navigator.share({files:[file],title:'오분수학',text:cardShareText()}); track('result_card',{action:'share',age_group:S.aud,invite:cardInv()}); return; }
-    catch(e){ /* 취소했거나 공유가 막힘 → 아래에서 이미지 저장으로 대신 */ }
+    catch(e){ if(e&&e.name==='AbortError'){ track('result_card',{action:'share_cancel',age_group:S.aud}); return; } /* 사용자가 취소 → 조용히 그대로. 그 밖에 막힌 경우만 아래에서 이미지 저장으로 대신 */ }
   }
   cardSave(true); track('result_card',{action:'share_fallback',age_group:S.aud,invite:cardInv()});
 }
