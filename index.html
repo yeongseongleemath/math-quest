@@ -999,8 +999,8 @@ function decideReq(id,ok){
   REM.req=REM.req.filter(x=>x.id!==id); toast(ok?r.name+'님을 가족으로 맞았어요':r.name+'님의 신청을 받지 않았어요'); render();
 }
 const reqRows=()=>!isFamOwner()||!(REM.req||[]).length?'':'<section class="sec"><p class="eyebrow">참여 신청 '+REM.req.length+'</p><ul class="list fam">'+REM.req.map(r=>'<li class="frow">'+avatar(r)+'<div class="fmain"><b>'+esc(r.name)+'</b><small>'+(ROLE[r.role]||'')+' · '+(AUD[r.aud]?AUD[r.aud].name:'')+' · 가족 코드로 참여를 신청했어요</small></div><div class="fact"><button class="mini go" data-act="reqOk" data-id="'+esc(r.id)+'">승낙</button> <button class="mini" data-act="reqNo" data-id="'+esc(r.id)+'">거절</button></div></li>').join('')+'</ul></section>';
-function addMember(name,role,aud){
-  const id=uid('m'), pr=newProfile(); pr.nick=name;
+function addMember(name,role,aud,fixedId){ // fixedId: 승낙 대기 중 혼자 시작할 때 신청서 id를 그대로 써서, 승낙 뒤 기록이 이어지게 한다
+  const id=fixedId||uid('m'), pr=newProfile(); pr.nick=name;
   // 이 기기에 예전 대상 기록이 있으면 첫 구성원에게 넘겨준다
   const legacy=S.profiles[aud]; if(legacy&&legacy.onboarded&&!S.family.members.some(m=>m.aud===aud)){ S.profiles[id]=Object.assign(legacy,{nick:name}); S.profiles[aud]=newProfile(); }
   else S.profiles[id]=pr;
@@ -1062,7 +1062,7 @@ function vFamWait(){
   return top(false)+'<main class="wrap"><section class="intro"><p class="eyebrow">'+esc(J.code)+' · 참여 신청</p><h1 class="h1">가장의 승낙을 기다리고 있어요</h1>'+
     '<p class="lead">‘'+esc(J.famName)+'’에 <b>'+esc(J.name)+'</b> 님으로 신청했어요 ('+(ROLE[J.role]||'')+' · '+(AUD[J.aud]?AUD[J.aud].name:'')+'). 가족방을 처음 만든 분이 승낙하면 이 화면이 저절로 내 공부 화면으로 바뀌어요.</p>'+
     '<div class="waitline" aria-hidden="true"><span></span></div>'+
-    '<div class="dock stack" style="margin-top:22px">'+(S.family&&S.family.solo?'<button class="btn" data-act="waitStudy">기다리는 동안 공부하기</button>':'')+'<button class="btn sub" data-act="jCancel">신청 취소</button></div></section></main>';
+    '<div class="dock stack" style="margin-top:22px">'+(S.family&&S.family.solo?'<button class="btn" data-act="waitStudy">기다리는 동안 공부하기</button>':!S.family?'<button class="btn" data-act="waitSolo">기다리는 동안 혼자 1편 풀기</button>':'')+'<button class="btn sub" data-act="jCancel">신청 취소</button></div></section></main>';
 }
 /* ── 누가 공부하나요? */
 function vWho(){
@@ -2182,6 +2182,8 @@ document.addEventListener('click',e=>{
       stopReqSub(); delete S.joinReq; save(); if(S.family){ view='home'; tab='home'; ob={}; } else { view='famsetup'; ob={pick:'family'}; } render(); scrollTo(0,0); toast('참여 신청을 취소했어요'); break; }
     case 'waitStudy': view=S.me?(P().onboarded?'home':'setup'):'who'; tab='home'; render(); scrollTo(0,0); break;
     case 'famWait': view='famwait'; render(); scrollTo(0,0); break;
+    case 'waitSolo': { const J=S.joinReq; if(!J||S.family) break; // 신청서(S.joinReq)는 그대로 두고, 혼자 시작 화면만 연다
+      ob={pick:'solo',maud:AUD[J.aud]?J.aud:'adult',sname:J.name||'',wait:true}; view='famsetup'; render(); scrollTo(0,0); break; }
     case 'reqOk': decideReq(d.id,true); break;
     case 'reqNo': decideReq(d.id,false); break;
     case 'mRole': ob.role=d.v; ob.maud=d.v==='parent'?'adult':'kids'; { const nm0=(document.getElementById('mname')||{}).value; render(); if(nm0) document.getElementById('mname').value=nm0; } break;
@@ -2197,18 +2199,18 @@ document.addEventListener('click',e=>{
     case 'piShow': ob={fcBack:true}; view='famcode'; render(); scrollTo(0,0); break;
     case 'famCodeGo': { const back=!!ob.fcBack; if(back||isFamMember()){ ob={}; view='home'; tab=back?'family':'home'; render(); scrollTo(0,0); break; }
       if(S.family.members.length===1){ const m=S.family.members[0]; S.me=m.id; S.aud=m.aud; save(); pushMine(S.aud); ob={units:[],diff:'mid',goal:'naesin'}; tab='home';
-        view=isStudent()&&Object.keys(RAW().courses).length?'courses':P().onboarded?'home':'setup'; render(); scrollTo(0,0); break; }
+        view=isStudent()&&Object.keys(RAW().courses).length>1?'courses':P().onboarded?'home':'setup'; render(); scrollTo(0,0); break; }
       ob={}; view='who'; save(); render(); scrollTo(0,0); break; }
     case 'piReplay': scrollTo({top:0,behavior:'smooth'}); piPlay(); break;
     case 'goSolo': ob={pick:'solo',maud:ob.maud||'adult'}; render(); scrollTo(0,0); break;
     case 'goFamily': ob={pick:'family'}; render(); scrollTo(0,0); break;
     case 'goJoin': ob={pick:'family',join:true,fromStart:true}; render(); scrollTo(0,0); break;
-    case 'startBack': ob={}; render(); break;
+    case 'startBack': if(S.joinReq&&!S.family){ ob={}; view='famwait'; render(); scrollTo(0,0); break; } ob={}; render(); break; // 승낙 대기 중이면 대기 화면으로 돌아간다
     case 'soloAud': { ob.sname=(document.getElementById('sname')||{}).value||''; ob.maud=d.v; render(); break; }
     case 'soloGo': { let v=((document.getElementById('sname')||{}).value||'').trim().slice(0,10), aud=ob.maud||'adult';
       if(!v) v=DEF_NICK; // 닉네임을 비우면 기본 이름으로 시작 (기록 화면에서 바꿀 수 있음)
       S.family={name:v?v+'의 공부':'혼자 공부',solo:true,code:null,members:[],events:[],read:{},remind:'20:00'};
-      const id=addMember(v||'나','self',aud); if(!v){ S.profiles[id].nick=''; S.profiles[id].skipNick=true; }
+      const id=addMember(v||'나','self',aud,S.joinReq&&S.joinReq.id); if(!v){ S.profiles[id].nick=''; S.profiles[id].skipNick=true; } // 승낙 대기 중이면 신청서 id를 써서 joinApproved가 이 기록을 그대로 가져간다
       S.me=id; S.aud=aud; save(); ob={units:[],diff:'mid',goal:'naesin'}; tab='home';
       track('onboarding_complete',{mode:'solo',age_group:aud});
       view=P().onboarded?'home':'setup'; render(); scrollTo(0,0); break; }
@@ -2217,12 +2219,12 @@ document.addEventListener('click',e=>{
     case 'toJoin': ob={pick:'family',join:true,fstep:'name'}; view='famsetup'; render(); scrollTo(0,0); break;
     case 'addSheet': if(isFamMember()) break; ob=Object.assign(ob||{},{role:ob&&ob.role||'child',maud:ob&&ob.maud||'kids'}); openSheet(addSheetHtml()); break;
     case 'pickMe': { const m=S.family.members.find(x=>x.id===d.id); if(!m) break; S.me=m.id; S.aud=m.aud; save(); pushMine(S.aud); ob={units:[],diff:'mid',goal:'naesin'}; tab='home';
-      view=isStudent()&&Object.keys(RAW().courses).length?'courses':P().onboarded?'home':'setup'; render(); scrollTo(0,0); remindCheck(); break; }
+      view=isStudent()&&Object.keys(RAW().courses).length>1?'courses':P().onboarded?'home':'setup'; render(); scrollTo(0,0); remindCheck(); break; }
     case 'stamp': sendEvent(d.id,'stamp'); toast(nameOf(d.id)+'에게 확인 도장을 찍었어요'); if(theme()==='kids') burst(); plink(5,.8); render(); break;
     case 'nudge': sendEvent(d.id,'nudge'); toast(nameOf(d.id)+'에게 콕! 알림을 보냈어요'); render(); break;
     case 'copyCode': inviteCopy(); break;
     case 'pickAud': S.me=null; S.aud=d.a; save(); pushMine(S.aud); ob={units:[],diff:'mid',goal:'naesin'}; tab='home';
-      view=isStudent()&&Object.keys(RAW().courses).length?'courses':isGrown()&&!RAW().nick?'setup':P().onboarded?'home':'setup'; render(); scrollTo(0,0); break;
+      view=isStudent()&&Object.keys(RAW().courses).length>1?'courses':isGrown()&&!RAW().nick?'setup':P().onboarded?'home':'setup'; render(); scrollTo(0,0); break;
     case 'courses': view='courses'; closeSheet(); render(); scrollTo(0,0); break;
     case 'pickCourse': RAW().cur=d.k; save(); goHome(); toast(courseLabel(S.aud,P().setup)+' 이어서 시작'); break;
     case 'newCourse': ob={units:[],diff:'mid',goal:'naesin'}; view='setup'; render(); scrollTo(0,0); break;
@@ -2348,8 +2350,8 @@ if(INVITE_BAD){ // 형식이 틀린 초대 링크: 안내하고, 그룹이 없�
 render();
 if(INVITE) inviteFill();
 if(inviteNote) setTimeout(()=>toast(inviteNote),600);
-// 처음 여는 사람(가족이 아직 없음)에게는 예전에 소개를 본 적이 있어도 물방울 소개부터 보여 준다 (초대 링크로 온 사람은 바로 합류 화면)
-if(!INVITE_OPEN&&(!S.introSeen||!S.family)) showIntro();
+// 물방울 소개는 아직 본 적 없을 때만 자동으로 띄운다 (초대 링크로 온 사람은 바로 합류 화면, 승낙 대기자는 바로 대기 화면)
+if(!INVITE_OPEN&&!S.joinReq&&!S.introSeen) showIntro();
 }
 }
 /* ════════════ 문항 데이터 불러오기 ════════════
