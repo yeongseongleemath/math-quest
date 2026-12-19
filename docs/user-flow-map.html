@@ -17,7 +17,7 @@
 <body>
 <div class="bar"><h1>오분수학 사용자 이동 경로 가지도</h1><button id="png" type="button">이미지로 저장 (.png)</button></div>
 <div class="wrap">
-<svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 2120" width="1920" height="2120" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 2250" width="1920" height="2250" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
 <defs>
 <marker id="ar-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker>
 <marker id="ar-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7C3AED"/></marker>
@@ -27,9 +27,9 @@
 <marker id="ar-core" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker>
 <filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity=".10"/></filter>
 </defs>
-<rect width="1920" height="2120" fill="#ffffff"/>
+<rect width="1920" height="2250" fill="#ffffff"/>
 <text x="40" y="44" font-size="26" font-weight="700" fill="#0f172a">오분수학 · 사용자 이동 경로 가지도</text>
-<text x="40" y="70" font-size="13" fill="#64748b">index.html 실제 코드(render · obunStart 부팅 분기 · data-act 핸들러) 기준 · 2026-12-19</text>
+<text x="40" y="70" font-size="13" fill="#64748b">index.html 실제 코드(render · obunStart 부팅 분기 · data-act 핸들러) 기준 · 2026-12-19 · 커밋 a160b91(이탈 방지 3건) 반영</text>
 <rect x="860" y="30" width="22" height="14" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
 <text x="888" y="42" font-size="13" fill="#0f172a">완전 신규 (일반 접속)</text>
 <rect x="1051.7" y="30" width="22" height="14" rx="3" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
@@ -43,12 +43,13 @@
 <rect x="1685.1200000000001" y="30" width="22" height="14" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
 <text x="1713.1200000000001" y="42" font-size="13" fill="#0f172a">공통 화면/분기</text>
 <circle cx="1835.2" cy="37" r="7" fill="#DC2626"/><text x="1848.2" y="42" font-size="13" fill="#DC2626" font-weight="700">이탈 주의</text>
-<text x="860" y="68" font-size="12" fill="#64748b">점선 = 되돌아가기·예외·선택 이동 · [ ] = 실제 버튼 문구 · 화살표 라벨 = 코드 분기 조건</text>
+<text x="860" y="68" font-size="12" fill="#64748b">점선 = 되돌아가기·예외·선택 이동 · [ ] = 실제 버튼 문구 · 화살표 라벨 = 코드 분기 조건 · 초록 체크 = 이번에 해결된 장벽</text>
 <path d="M960 176 L960 210" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-core)"/>
 <path d="M1095 240 L1635 240" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-gray)"/>
 <path d="M1635 268 L1095 268" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#ar-gray)"/>
 <path d="M960 296 L960 330" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-core)"/>
 <path d="M835 355 L315 355 L315 500" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-blue)"/>
+<path d="M835 378 L625 378 L625 662 L450 662" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#ar-blue)"/>
 <path d="M850 416 L850 500" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-purple)"/>
 <path d="M1095 340 L1700 340 L1700 400" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-gray)"/>
 <path d="M1095 357 L1610 357 L1610 723 L1635 723" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#ar-gray)"/>
@@ -61,6 +62,7 @@
 <path d="M380 726 L380 760 L470 760 L470 800" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-blue)"/>
 <path d="M450 682 L660 682 L660 560 L695 560" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-purple)"/>
 <path d="M830 586 L830 640" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-purple)"/>
+<path d="M695 872 L650 872 L650 928 L230 928 L230 886" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#ar-purple)"/>
 <path d="M965 563 L1635 563" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-gray)"/>
 <path d="M830 726 L830 800" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-purple)"/>
 <path d="M965 863 L1635 863" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-gray)"/>
@@ -90,8 +92,10 @@
 <text x="1370" y="272" font-size="12" text-anchor="middle" fill="#6B7280" font-weight="600">[다시 시도]</text>
 <rect x="958.4" y="303" width="163.3" height="20" rx="10" fill="#fff" stroke="#334155" stroke-width="1"/>
 <text x="1040" y="317" font-size="12" text-anchor="middle" fill="#334155" font-weight="600">성공 → obunStart(DATA)</text>
-<rect x="439.8" y="345" width="240.3" height="20" rx="10" fill="#fff" stroke="#2563EB" stroke-width="1"/>
-<text x="560" y="359" font-size="12" text-anchor="middle" fill="#2563EB" font-weight="600">S.family 없음 · 초대 없음 (첫 방문)</text>
+<rect x="430.4" y="345" width="259.3" height="20" rx="10" fill="#fff" stroke="#2563EB" stroke-width="1"/>
+<text x="560" y="359" font-size="12" text-anchor="middle" fill="#2563EB" font-weight="600">그룹 없음 · 초대 없음 · introSeen 없음</text>
+<rect x="525.4" y="415" width="199.3" height="20" rx="10" fill="#fff" stroke="#2563EB" stroke-width="1"/>
+<text x="625" y="429" font-size="12" text-anchor="middle" fill="#2563EB" font-weight="600">introSeen=true → 인트로 생략</text>
 <rect x="641.3" y="452" width="207.4" height="20" rx="10" fill="#fff" stroke="#7C3AED" stroke-width="1"/>
 <text x="745" y="466" font-size="12" text-anchor="middle" fill="#7C3AED" font-weight="600">?invite= 유효 · 그룹 없음/혼자</text>
 <rect x="1334.2" y="330" width="131.6" height="20" rx="10" fill="#fff" stroke="#6B7280" stroke-width="1"/>
@@ -102,8 +106,8 @@
 <text x="1170" y="704" font-size="12" text-anchor="middle" fill="#16A34A" font-weight="600">S.family 있음 · 혼자/1명/가족 구성원</text>
 <rect x="1346.8" y="905" width="226.4" height="20" rx="10" fill="#fff" stroke="#EA580C" stroke-width="1"/>
 <text x="1460" y="919" font-size="12" text-anchor="middle" fill="#EA580C" font-weight="600">가족 2명+ (가장 기기) · S.me 없음</text>
-<rect x="936.2" y="750" width="107.6" height="20" rx="10" fill="#fff" stroke="#7C3AED" stroke-width="1"/>
-<text x="990" y="764" font-size="12" text-anchor="middle" fill="#7C3AED" font-weight="600">S.joinReq 있음</text>
+<rect x="892.3" y="750" width="195.4" height="20" rx="10" fill="#fff" stroke="#7C3AED" stroke-width="1"/>
+<text x="990" y="764" font-size="12" text-anchor="middle" fill="#7C3AED" font-weight="600">S.joinReq 있음 (인트로 생략)</text>
 <rect x="1219.1" y="442" width="161.8" height="20" rx="10" fill="#fff" stroke="#6B7280" stroke-width="1"/>
 <text x="1300" y="456" font-size="12" text-anchor="middle" fill="#6B7280" font-weight="600">코드 직접 입력 화면 열기</text>
 <rect x="200.8" y="603" width="228.3" height="20" rx="10" fill="#fff" stroke="#2563EB" stroke-width="1"/>
@@ -116,6 +120,8 @@
 <text x="560" y="686" font-size="12" text-anchor="middle" fill="#7C3AED" font-weight="600">초대 코드 입력하기</text>
 <rect x="760.7" y="603" width="138.6" height="20" rx="10" fill="#fff" stroke="#7C3AED" stroke-width="1"/>
 <text x="830" y="617" font-size="12" text-anchor="middle" fill="#7C3AED" font-weight="600">그룹 찾음 (ob.jfam)</text>
+<rect x="254.9" y="918" width="170.2" height="20" rx="10" fill="#fff" stroke="#7C3AED" stroke-width="1"/>
+<text x="340" y="932" font-size="12" text-anchor="middle" fill="#7C3AED" font-weight="600">waitSolo · joinReq 유지</text>
 <rect x="1045.5" y="553" width="69.0" height="20" rx="10" fill="#fff" stroke="#6B7280" stroke-width="1"/>
 <text x="1080" y="567" font-size="12" text-anchor="middle" fill="#6B7280" font-weight="600">코드 없음</text>
 <rect x="774.6" y="753" width="110.7" height="20" rx="10" fill="#fff" stroke="#7C3AED" stroke-width="1"/>
@@ -126,8 +132,8 @@
 <text x="830" y="1014" font-size="12" text-anchor="middle" fill="#7C3AED" font-weight="600">승낙 → joinApproved</text>
 <rect x="81.8" y="1150" width="156.3" height="20" rx="10" fill="#fff" stroke="#2563EB" stroke-width="1"/>
 <text x="160" y="1164" font-size="12" text-anchor="middle" fill="#2563EB" font-weight="600">soloGo (신규 → setup)</text>
-<rect x="423.2" y="903" width="93.7" height="20" rx="10" fill="#fff" stroke="#2563EB" stroke-width="1"/>
-<text x="470" y="917" font-size="12" text-anchor="middle" fill="#2563EB" font-weight="600">fName [다음]</text>
+<rect x="423.2" y="894" width="93.7" height="20" rx="10" fill="#fff" stroke="#2563EB" stroke-width="1"/>
+<text x="470" y="908" font-size="12" text-anchor="middle" fill="#2563EB" font-weight="600">fName [다음]</text>
 <rect x="398.2" y="1043" width="143.6" height="20" rx="10" fill="#fff" stroke="#2563EB" stroke-width="1"/>
 <text x="470" y="1057" font-size="12" text-anchor="middle" fill="#2563EB" font-weight="600">fDone [N명으로 시작]</text>
 <rect x="560.3" y="1200" width="159.4" height="20" rx="10" fill="#fff" stroke="#2563EB" stroke-width="1"/>
@@ -140,8 +146,8 @@
 <text x="1560" y="1404" font-size="12" text-anchor="middle" fill="#EA580C" font-weight="600">[바꾸기] · 로고→처음(markLeave)</text>
 <rect x="640.8" y="1263" width="118.4" height="20" rx="10" fill="#fff" stroke="#334155" stroke-width="1"/>
 <text x="700" y="1277" font-size="12" text-anchor="middle" fill="#334155" font-weight="600">onboarded=false</text>
-<rect x="903.1" y="1340" width="113.8" height="20" rx="10" fill="#fff" stroke="#334155" stroke-width="1"/>
-<text x="960" y="1354" font-size="12" text-anchor="middle" fill="#334155" font-weight="600">학생 · 과정 있음</text>
+<rect x="902.1" y="1340" width="115.8" height="20" rx="10" fill="#fff" stroke="#334155" stroke-width="1"/>
+<text x="960" y="1354" font-size="12" text-anchor="middle" fill="#334155" font-weight="600">학생 · 과정 2개+</text>
 <rect x="1134.3" y="1430" width="111.4" height="20" rx="10" fill="#fff" stroke="#334155" stroke-width="1"/>
 <text x="1190" y="1444" font-size="12" text-anchor="middle" fill="#334155" font-weight="600">onboarded=true</text>
 <rect x="375.2" y="1503" width="189.7" height="20" rx="10" fill="#fff" stroke="#334155" stroke-width="1"/>
@@ -188,8 +194,8 @@
 <rect x="180.0" y="500" width="6" height="86" rx="3" fill="#2563EB"/>
 <text x="315" y="527" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">물방울 인트로</text>
 <text x="315" y="548" font-size="12" text-anchor="middle" fill="#2563EB" font-family="Consolas, Menlo, monospace" font-weight="600">#intro · showIntro()</text>
-<text x="315" y="570" font-size="12.5" text-anchor="middle" fill="#475569">물방울 애니메이션 · [시작하기]/[건너뛰기]</text>
-<circle cx="446.0" cy="504" r="12" fill="#DC2626" stroke="#fff" stroke-width="2.5"/><text x="446.0" y="508.5" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="315" y="570" font-size="12.5" text-anchor="middle" fill="#475569">introSeen 없을 때만 자동 · [시작하기]</text>
+<circle cx="184.0" cy="504" r="12" fill="#16A34A" stroke="#fff" stroke-width="2.5"/><path d="M179.0 504 l3.5 3.5 l6.5 -7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="695.0" y="500" width="270" height="86" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.2" filter="url(#sh)"/>
 <rect x="695.0" y="500" width="6" height="86" rx="3" fill="#7C3AED"/>
 <text x="830" y="527" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">초대 코드로 합류</text>
@@ -205,7 +211,7 @@
 <text x="315" y="667" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">시작 선택</text>
 <text x="315" y="688" font-size="12" text-anchor="middle" fill="#2563EB" font-family="Consolas, Menlo, monospace" font-weight="600">famsetup · vStart</text>
 <text x="315" y="710" font-size="12.5" text-anchor="middle" fill="#475569">혼자 시작 / 그룹 만들기 / 초대 코드</text>
-<circle cx="446.0" cy="644" r="12" fill="#DC2626" stroke="#fff" stroke-width="2.5"/><text x="446.0" y="648.5" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<circle cx="446.0" cy="644" r="12" fill="#DC2626" stroke="#fff" stroke-width="2.5"/><text x="446.0" y="648.5" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">1</text>
 <rect x="695.0" y="640" width="270" height="86" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.2" filter="url(#sh)"/>
 <rect x="695.0" y="640" width="6" height="86" rx="3" fill="#7C3AED"/>
 <text x="830" y="667" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">참여 신청서</text>
@@ -216,7 +222,7 @@
 <text x="1770" y="707" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">이미 그룹 소속</text>
 <text x="1770" y="728" font-size="12" text-anchor="middle" fill="#6B7280" font-family="Consolas, Menlo, monospace" font-weight="600">INVITE 무시 (inviteNote)</text>
 <text x="1770" y="750" font-size="12.5" text-anchor="middle" fill="#475569">“이미 다른 그룹에 속해…” 토스트만</text>
-<circle cx="1901.0" cy="684" r="12" fill="#DC2626" stroke="#fff" stroke-width="2.5"/><text x="1901.0" y="688.5" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">8</text>
+<circle cx="1901.0" cy="684" r="12" fill="#DC2626" stroke="#fff" stroke-width="2.5"/><text x="1901.0" y="688.5" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">5</text>
 <rect x="25.0" y="800" width="270" height="86" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2" filter="url(#sh)"/>
 <rect x="25.0" y="800" width="6" height="86" rx="3" fill="#2563EB"/>
 <text x="160" y="827" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">혼자 시작</text>
@@ -231,8 +237,9 @@
 <rect x="695.0" y="800" width="6" height="86" rx="3" fill="#7C3AED"/>
 <text x="830" y="827" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">승낙 대기</text>
 <text x="830" y="848" font-size="12" text-anchor="middle" fill="#7C3AED" font-family="Consolas, Menlo, monospace" font-weight="600">famwait · vFamWait</text>
-<text x="830" y="870" font-size="12.5" text-anchor="middle" fill="#475569">“가장의 승낙을 기다리고 있어요”</text>
-<circle cx="961.0" cy="804" r="12" fill="#DC2626" stroke="#fff" stroke-width="2.5"/><text x="961.0" y="808.5" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="830" y="870" font-size="12.5" text-anchor="middle" fill="#475569">승낙 기다림 · [혼자 1편 풀기] 가능</text>
+<circle cx="961.0" cy="804" r="12" fill="#DC2626" stroke="#fff" stroke-width="2.5"/><text x="961.0" y="808.5" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">6</text>
+<circle cx="699.0" cy="804" r="12" fill="#16A34A" stroke="#fff" stroke-width="2.5"/><path d="M694.0 804 l3.5 3.5 l6.5 -7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="1635.0" y="820" width="270" height="86" rx="12" fill="#F3F4F6" stroke="#6B7280" stroke-width="2.2" filter="url(#sh)"/>
 <rect x="1635.0" y="820" width="6" height="86" rx="3" fill="#6B7280"/>
 <text x="1770" y="847" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">참여 거절</text>
@@ -248,29 +255,29 @@
 <text x="1460" y="987" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">누가 공부하나요?</text>
 <text x="1460" y="1008" font-size="12" text-anchor="middle" fill="#EA580C" font-family="Consolas, Menlo, monospace" font-weight="600">who · vWho</text>
 <text x="1460" y="1030" font-size="12.5" text-anchor="middle" fill="#475569">구성원 고르기 + 참여 신청 승낙</text>
-<circle cx="1591.0" cy="964" r="12" fill="#DC2626" stroke="#fff" stroke-width="2.5"/><text x="1591.0" y="968.5" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">5</text>
+<circle cx="1591.0" cy="964" r="12" fill="#DC2626" stroke="#fff" stroke-width="2.5"/><text x="1591.0" y="968.5" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">3</text>
 <rect x="335.0" y="1080" width="270" height="86" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2" filter="url(#sh)"/>
 <rect x="335.0" y="1080" width="6" height="86" rx="3" fill="#2563EB"/>
 <text x="470" y="1107" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">π 가족 코드</text>
 <text x="470" y="1128" font-size="12" text-anchor="middle" fill="#2563EB" font-family="Consolas, Menlo, monospace" font-weight="600">famcode · vFamCode</text>
 <text x="470" y="1150" font-size="12.5" text-anchor="middle" fill="#475569">π 속 초대 코드 연출 · 복사 · [시작]</text>
-<circle cx="601.0" cy="1084" r="12" fill="#DC2626" stroke="#fff" stroke-width="2.5"/><text x="601.0" y="1088.5" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<circle cx="601.0" cy="1084" r="12" fill="#DC2626" stroke="#fff" stroke-width="2.5"/><text x="601.0" y="1088.5" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">2</text>
 <polygon points="1033.0,1230.0 1267.0,1230.0 1285.0,1273.0 1267.0,1316.0 1033.0,1316.0 1015.0,1273.0" fill="#F8FAFC" stroke="#334155" stroke-width="2.2" filter="url(#sh)"/>
 <text x="1150" y="1257" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">내 화면 결정</text>
-<text x="1150" y="1278" font-size="12" text-anchor="middle" fill="#334155" font-family="Consolas, Menlo, monospace" font-weight="600">onboarded · courses 수 확인</text>
+<text x="1150" y="1278" font-size="12" text-anchor="middle" fill="#334155" font-family="Consolas, Menlo, monospace" font-weight="600">onboarded · 과정 2개+ 확인</text>
 <text x="1150" y="1300" font-size="12.5" text-anchor="middle" fill="#475569">setup / courses / home 중 하나로</text>
 <rect x="335.0" y="1390" width="270" height="86" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="2.2" filter="url(#sh)"/>
 <rect x="335.0" y="1390" width="6" height="86" rx="3" fill="#334155"/>
 <text x="470" y="1417" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">첫 설정</text>
 <text x="470" y="1438" font-size="12" text-anchor="middle" fill="#334155" font-family="Consolas, Menlo, monospace" font-weight="600">setup · vSetup</text>
 <text x="470" y="1460" font-size="12.5" text-anchor="middle" fill="#475569">학생: 학년·방향 / 성인: 닉네임→수준</text>
-<circle cx="601.0" cy="1394" r="12" fill="#DC2626" stroke="#fff" stroke-width="2.5"/><text x="601.0" y="1398.5" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">6</text>
+<circle cx="601.0" cy="1394" r="12" fill="#DC2626" stroke="#fff" stroke-width="2.5"/><text x="601.0" y="1398.5" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">4</text>
 <rect x="695.0" y="1390" width="270" height="86" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="2.2" filter="url(#sh)"/>
 <rect x="695.0" y="1390" width="6" height="86" rx="3" fill="#334155"/>
 <text x="830" y="1417" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">과정 고르기</text>
 <text x="830" y="1438" font-size="12" text-anchor="middle" fill="#334155" font-family="Consolas, Menlo, monospace" font-weight="600">courses · vCourses</text>
 <text x="830" y="1460" font-size="12.5" text-anchor="middle" fill="#475569">“이어서 할 과정을 고르세요”</text>
-<circle cx="961.0" cy="1394" r="12" fill="#DC2626" stroke="#fff" stroke-width="2.5"/><text x="961.0" y="1398.5" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">7</text>
+<circle cx="699.0" cy="1394" r="12" fill="#16A34A" stroke="#fff" stroke-width="2.5"/><path d="M694.0 1394 l3.5 3.5 l6.5 -7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="335.0" y="1550" width="270" height="86" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="2.2" filter="url(#sh)"/>
 <rect x="335.0" y="1550" width="6" height="86" rx="3" fill="#334155"/>
 <text x="470" y="1577" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">문제 풀이</text>
@@ -301,28 +308,29 @@
 <text x="1460" y="1747" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">가족 탭</text>
 <text x="1460" y="1768" font-size="12" text-anchor="middle" fill="#EA580C" font-family="Consolas, Menlo, monospace" font-weight="600">home · tab=family</text>
 <text x="1460" y="1790" font-size="12.5" text-anchor="middle" fill="#475569">구성원 현황 · 콕 찌르기 · 초대 코드</text>
-<rect x="30" y="1830" width="1860" height="260" rx="14" fill="#FEF2F2" stroke="#FECACA"/>
+<rect x="30" y="1830" width="1860" height="224" rx="14" fill="#FEF2F2" stroke="#FECACA"/>
 <text x="56" y="1862" font-size="17" font-weight="700" fill="#991B1B">● 이탈 주의 포인트 (신규 사용자가 홈에 닿기 전 장벽)</text>
 <circle cx="66" cy="1891" r="11" fill="#DC2626"/><text x="66" y="1895.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff">1</text>
-<text x="86" y="1896" font-size="13" fill="#7F1D1D">물방울 인트로: S.family가 없으면 introSeen=true여도 접속할 때마다 다시 뜸 (시작 선택에서 나간 사람·승낙 대기자 포함). 매번</text>
-<text x="86" y="1915" font-size="13" fill="#7F1D1D">[건너뛰기]가 필요.</text>
+<text x="86" y="1896" font-size="13" fill="#7F1D1D">시작 선택(vStart): 첫 화면부터 혼자 시작 / 그룹 만들기 / 초대 코드 입력 세 갈래 결정을 요구.</text>
 <circle cx="996" cy="1891" r="11" fill="#DC2626"/><text x="996" y="1895.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff">2</text>
-<text x="1016" y="1896" font-size="13" fill="#7F1D1D">시작 선택(vStart): 첫 화면부터 혼자 시작 / 그룹 만들기 / 초대 코드 입력 세 갈래 결정을 요구.</text>
+<text x="1016" y="1896" font-size="13" fill="#7F1D1D">그룹 만들기 경로: 그룹 이름 → 구성원 추가 → π 가족 코드 → (2명+면) who → setup. 첫 문제 전까지 4~5화면.</text>
 <circle cx="66" cy="1945" r="11" fill="#DC2626"/><text x="66" y="1949.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff">3</text>
-<text x="86" y="1950" font-size="13" fill="#7F1D1D">그룹 만들기 경로: 그룹 이름 → 구성원 추가 → π 가족 코드 → (2명+면) who → setup. 첫 문제 전까지 4~5화면.</text>
+<text x="86" y="1950" font-size="13" fill="#7F1D1D">who: 가족 2명 이상 + 가장 기기면 앱을 열 때마다 “누가 공부하나요?”부터 (부팅 분기: members.length≥2 → who).</text>
 <circle cx="996" cy="1945" r="11" fill="#DC2626"/><text x="996" y="1949.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff">4</text>
-<text x="1016" y="1950" font-size="13" fill="#7F1D1D">승낙 대기(famwait): 혼자 하던 기록이 없는 초대 유입자에게는 [기다리는 동안 공부하기]가 없음 (S.family.solo일 때만 노출). 승낙</text>
-<text x="1016" y="1969" font-size="13" fill="#7F1D1D">전까지 문제 0개.</text>
+<text x="1016" y="1950" font-size="13" fill="#7F1D1D">첫 설정(setup): 성인·어르신은 닉네임→수준 2단계, 학생은 학년/학교급→방향/단원 후 맛보기. 홈은 첫 문제 세트와 결과 화면을 지나야</text>
+<text x="1016" y="1969" font-size="13" fill="#7F1D1D">처음 보임.</text>
 <circle cx="66" cy="1999" r="11" fill="#DC2626"/><text x="66" y="2003.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff">5</text>
-<text x="86" y="2004" font-size="13" fill="#7F1D1D">who: 가족 2명 이상 + 가장 기기면 앱을 열 때마다 “누가 공부하나요?”부터 (부팅 분기: members.length≥2 → who).</text>
+<text x="86" y="2004" font-size="13" fill="#7F1D1D">초대 예외: 이미 다른 그룹이면 초대 링크는 토스트만 남기고 무시. 자동 조회는 저장소(DB) 준비 뒤에만 실행되고, 실패하면 토스트뿐.</text>
 <circle cx="996" cy="1999" r="11" fill="#DC2626"/><text x="996" y="2003.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff">6</text>
-<text x="1016" y="2004" font-size="13" fill="#7F1D1D">첫 설정(setup): 성인·어르신은 닉네임→수준 2단계, 학생은 학년/학교급→방향/단원 후 맛보기. 홈은 첫 문제 세트와 결과 화면을 지나야</text>
-<text x="1016" y="2023" font-size="13" fill="#7F1D1D">처음 보임.</text>
-<circle cx="66" cy="2053" r="11" fill="#DC2626"/><text x="66" y="2057.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff">7</text>
-<text x="86" y="2058" font-size="13" fill="#7F1D1D">과정 고르기 조건 불일치: 부팅은 과정 2개 이상일 때만 courses, pickMe·famCodeGo는 1개만 있어도 courses → 가족 학생은 고를</text>
-<text x="86" y="2077" font-size="13" fill="#7F1D1D">때마다 한 화면 더.</text>
-<circle cx="996" cy="2053" r="11" fill="#DC2626"/><text x="996" y="2057.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff">8</text>
-<text x="1016" y="2058" font-size="13" fill="#7F1D1D">초대 예외: 이미 다른 그룹이면 초대 링크는 토스트만 남기고 무시. 자동 조회는 저장소(DB) 준비 뒤에만 실행되고, 실패하면 토스트뿐.</text>
+<text x="1016" y="2004" font-size="13" fill="#7F1D1D">승낙 대기 중 혼자 풀다가 문제 도중 승낙이 오면 joinApproved가 화면을 바로 setup/홈으로 바꿈 (풀던 문제는 처음부터).</text>
+<rect x="30" y="2068" width="1860" height="168" rx="14" fill="#F0FDF4" stroke="#BBF7D0"/>
+<text x="56" y="2100" font-size="17" font-weight="700" fill="#166534">✔ 해결됨 (커밋 a160b91)</text>
+<circle cx="66" cy="2127" r="10" fill="#16A34A"/><path d="M61 2127 l3.5 3.5 l6.5 -7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="86" y="2132" font-size="13" fill="#14532D">물방울 인트로: introSeen이 없을 때만 자동으로 뜸. 시작 선택에서 나갔다 돌아온 사람·승낙 대기자에게 더 이상 반복되지 않음.</text>
+<circle cx="66" cy="2155" r="10" fill="#16A34A"/><path d="M61 2155 l3.5 3.5 l6.5 -7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="86" y="2160" font-size="13" fill="#14532D">승낙 대기(famwait): 그룹이 없는 초대 유입자도 [기다리는 동안 혼자 1편 풀기] 가능. 신청서(joinReq)는 유지되고, 신청서 id로 만든 혼자 기록이 승낙 뒤 그룹으로 이어짐.</text>
+<circle cx="66" cy="2183" r="10" fill="#16A34A"/><path d="M61 2183 l3.5 3.5 l6.5 -7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="86" y="2188" font-size="13" fill="#14532D">과정 고르기: 부팅·pickMe·famCodeGo·pickAud 모두 과정 2개 이상일 때만 courses (조건 통일).</text>
 </svg>
 </div>
 <script>
