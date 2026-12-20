@@ -119,6 +119,7 @@ body[data-t=kids] .btn.good{border-bottom-color:#478A00}body[data-t=kids] .btn.b
 <filter id="goo" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="3.2"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"/></filter>
 <filter id="gooEdge" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="3.2"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="g"/><feMorphology in="g" operator="erode" radius="5" result="e"/><feComposite in="g" in2="e" operator="out"/><feGaussianBlur stdDeviation="1.6"/></filter>
 <filter id="gooRim" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="3.2"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="g"/><feMorphology in="g" operator="erode" radius="1.1" result="e"/><feComposite in="g" in2="e" operator="out"/></filter>
+<filter id="glint" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation=".9"/></filter>
 </defs></svg>
 <div id="fx" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status"></div>
@@ -2040,7 +2041,7 @@ function showIntro(){
   const lost=[...Array(3)].map(()=>({x:rnd(20,200),y:rnd(40,260),r:rnd(1.4,2.2),vx:rnd(60,110),vy:rnd(-25,5)}));
   const rings=[], reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let t0=null, prev=0, raf, single=null, landed=null;
-  const rain=[]; let nextRain=0, grow=0, growS=0; // 마지막: 가는 비가 내려 시냇물이 조금씩 넓어진다
+  const rain=[], splash=[], jets=[], streaks=[]; let nextRain=0, grow=0, growS=0; // 마지막: 가는 비가 내려 시냇물이 조금씩 넓어진다
   const merge=(a,b,t)=>{ const A=a.r*a.r, B=b.r*b.r, s=A+B;
     a.x=(a.x*A+b.x*B)/s; a.y=(a.y*A+b.y*B)/s; a.vx=(a.vx*A+b.vx*B)/s; a.vy=(a.vy*A+b.vy*B)/s; a.r=Math.sqrt(s); a.k=Math.min(a.k,b.k); a.go=Math.min(a.go,b.go); if(a.c!==b.c) a.c=a.c<0?b.c:a.c;
     a.wob=1; b.dead=true; rings.push({x:a.x,y:a.y,r:a.r,t}); plink(a.r,.9); };
@@ -2085,20 +2086,53 @@ function showIntro(){
     // 땅에 닿은 방울이 퍼지며 작은 시냇물이 되어 흐른다
     // 시냇물이 생긴 뒤 비가 조금씩 떨어지고, 떨어질 때마다 강이 은은하게 넓어진다
     growS+=(grow-growS)*Math.min(1,dt*1.6);
+    // 수면: 길이·속도가 다른 4겹 물결(큰 너울·주 물결·잔물결·모세관 물결) + 빗방울 파문
+    // 양 끝은 표면장력으로 둥글게 맺히고(메니스커스), 물결도 가장자리에서는 잦아든다
+    const half=Math.min(W/2-8,(W/2-26)*melt+22*growS), th=2.5+13*melt+5*growS;
+    const pin=x=>Math.min(1,Math.max(0,(half-Math.abs(x-CX))/28));
+    const swell=x=>Math.sin(x/47-t/520+1.3)*.5+Math.sin(x/26-t/240)*.6+Math.sin(x/11+t/170)*.22+Math.sin(x/7-t/90+.7)*.14;
+    const ripple=x=>{ let s=0; for(const p of splash){ const a=(t-p.t)/1000, d=Math.abs(x-p.x)-a*46; s+=p.a*Math.exp(-a*2.4)*Math.exp(-d*d/220)*Math.cos(d/4.5); } return s; };
+    const surfY=x=>{ const u=pin(x), e=.12+.88*Math.sqrt(1-(1-u)*(1-u)); return REST-th*e+(swell(x)*3.2*melt+ripple(x))*u; };
+    for(let i=splash.length-1;i>=0;i--) if(t-splash[i].t>1800) splash.splice(i,1);
     let rs='';
     if(!reduce&&landed&&t-landed>1400){
       if(t>=nextRain){ const hw=Math.min(W/2-8,(W/2-26)+22*growS);
         rain.push({x:rnd(CX-hw,CX+hw),y:rnd(-20,-4),vy:rnd(40,90),r:rnd(1.7,3)}); nextRain=t+rnd(280,620)*(rain.length>6?1.6:1); }
-      const surf=REST-(2.5+9*melt+4*growS);
-      for(let i=rain.length-1;i>=0;i--){ const d=rain[i]; d.vy=Math.min(240,d.vy+420*dt); d.y+=d.vy*dt;
-        if(d.y+d.r>=surf){ rain.splice(i,1); grow=Math.min(1,grow+.035); rings.push({x:d.x,y:surf+1,r:d.r*2.2,t,flat:true}); plink(1.6,.18); continue; }
-        rs+=drop(d.x,d.y,d.r,{w:.6,op:.7}); } }
-    if(melt>0){ const half=Math.min(W/2-8,(W/2-26)*melt+22*growS), th=2.5+9*melt+4*growS, ph=t/240; let top='', flow='';
-      for(let x=CX-half;x<=CX+half+.1;x+=6){ const e=Math.min(1,(half-Math.abs(x-CX))/30+.15);
-        top+=' L'+x.toFixed(1)+' '+(REST-th*e+Math.sin(x/26-ph)*1.3*melt).toFixed(1);
-        flow+=(flow?' L':'M')+x.toFixed(1)+' '+(REST-th*.5*e+Math.sin(x/26-ph)*.9).toFixed(1); }
+      for(let i=rain.length-1;i>=0;i--){ const d=rain[i]; d.vy=Math.min(240,d.vy+420*dt); d.y+=d.vy*dt; const sy=surfY(d.x);
+        if(d.y+d.r>=sy){ rain.splice(i,1); grow=Math.min(1,grow+.035); rings.push({x:d.x,y:sy+1,r:d.r*2.2,t,flat:true}); plink(1.6,.18);
+          splash.push({x:d.x,t,a:Math.min(5,d.r*1.9)});
+          // 표면장력: 큰 빗방울은 수면에서 작은 물방울 하나를 튕겨 올렸다가 다시 끌어당긴다
+          if(d.r>2.2) jets.push({x:d.x+rnd(-1,1),y:sy-1,vy:-rnd(75,110),r:d.r*.5});
+          continue; }
+        rs+=drop(d.x,d.y,d.r,{w:.6,op:.7}); }
+      for(let i=jets.length-1;i>=0;i--){ const j=jets[i]; j.vy+=420*dt; j.y+=j.vy*dt;
+        if(j.vy>0&&j.y>=surfY(j.x)){ jets.splice(i,1); splash.push({x:j.x,t,a:1.6}); continue; }
+        const st=1+Math.min(.5,Math.abs(j.vy)/260);
+        shapes+='<ellipse cx="'+j.x.toFixed(1)+'" cy="'+j.y.toFixed(1)+'" rx="'+(j.r/Math.sqrt(st)).toFixed(2)+'" ry="'+(j.r*st).toFixed(2)+'"/>'; } }
+    if(melt>0){ let top='', crest='';
+      for(let x=CX-half;x<=CX+half+.1;x+=4){ const y=surfY(x);
+        top+=' L'+x.toFixed(1)+' '+y.toFixed(1); crest+=(crest?' L':'M')+x.toFixed(1)+' '+(y+1.6).toFixed(1); }
       shapes+='<path d="M'+(CX-half)+' '+(REST+1.5)+top+' L'+(CX+half)+' '+(REST+1.5)+'Z"/>';
-      if(melt>.35) hi+='<path d="'+flow+'" fill="none" stroke="#fff" stroke-opacity="'+(.75*(melt-.35)/.65)+'" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="9 15" stroke-dashoffset="'+(-t/16).toFixed(1)+'"/>'; }
+      // 물살 무늬: 길이가 제각각인 여러 줄이 깊이별로 흐른다 — 가운데 결은 빠르고 수면·바닥 쪽과 양 끝은 느리다
+      if(melt>.35){ const op=Math.min(1,(melt-.35)/.65), sb=x=>{ const y=surfY(x); return [y,REST-y]; };
+        if(!streaks.length) for(let i=0;i<11;i++){ const v=.2+.6*(i/10)+rnd(-.04,.04);
+          streaks.push({v,x:rnd(-1,1),len:rnd(5,26),sp:(1-.78*Math.pow(2*v-1,2))*rnd(.8,1.2),ph:rnd(0,6.3),w:rnd(.7,1.25)}); }
+        streaks.forEach(k=>{ const X=CX+k.x*half, ease=.3+.7*pin(X);
+          k.x+=k.sp*44*ease*dt/Math.max(20,half);
+          if(k.x>1.08){ k.x=-1.08-rnd(0,.25); k.len=rnd(5,26); k.ph=rnd(0,6.3); }
+          const L=k.len*(.75+.35*Math.sin(t/(700+k.len*40)+k.ph)), x0=CX+k.x*half;
+          let d='', a=0; for(let x=x0;x<=x0+L+.1;x+=3){ if(Math.abs(x-CX)>half-5) continue; const [y,h]=sb(x);
+            d+=(d?' L':'M')+x.toFixed(1)+' '+(y+h*(k.v+Math.sin(x/19-t/600+k.ph)*.05)).toFixed(1); a++; }
+          if(a<2) return;
+          const o=op*(.42+.33*(1-Math.abs(2*k.v-1)))*(.7+.3*Math.sin(t/900+k.ph))*Math.min(pin(x0),pin(x0+L));
+          if(o>.02) hi+='<path d="'+d+'" fill="none" stroke="#fff" stroke-opacity="'+o.toFixed(2)+'" stroke-width="'+k.w.toFixed(2)+'" stroke-linecap="round"/>'; }); }
+      // 수면 윤곽선: 블러 밖에 얇은 빛줄기를 그려 물결의 움직임이 또렷이 보이게
+      if(melt>.2) hi+='<path d="'+crest+'" fill="none" stroke="#fff" stroke-opacity="'+(.55*Math.min(1,(melt-.2)/.5)).toFixed(2)+'" stroke-width="1.4" stroke-linecap="round"/>';
+      // 반짝임: 물결 마루를 따라 흘러가며 잠깐씩 빛나는 햇살, 빗방울이 닿은 자리도 한 번 반짝인다
+      const span=2*half-24, star=(x,y,s,o)=>'<g filter="url(#glint)"><ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+(s*1.1).toFixed(2)+'" ry="'+(s*.45).toFixed(2)+'" fill="#fffdf6" opacity="'+(o*.45).toFixed(2)+'"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(s*.3).toFixed(2)+'" fill="#fff" opacity="'+(o*.7).toFixed(2)+'"/></g>';
+      if(span>20&&melt>.5) for(let i=0;i<7;i++){ const x=CX-half+12+((i*73.7+t/38)%span), tw=Math.pow(Math.max(0,Math.sin(t/(210+i*37)+i*1.9)),4)*(melt-.5)*2;
+        if(tw>.05) hi+=star(x,surfY(x)+1.2,1.4+1.8*tw,.8*tw); }
+      splash.forEach(p=>{ const a=(t-p.t)/240; if(a<1&&p.a>2) hi+=star(p.x,surfY(p.x)-1,1.5+1.6*Math.sin(a*Math.PI),.7*(1-a)); }); }
     let ls=''; lost.forEach(l=>{ const k=Math.min(1,t/1500); if(k<1) ls+=drop(l.x,l.y,l.r,{w:.6,op:(1-k)*.85}); });
     const sh=single?'<ellipse cx="'+CX+'" cy="'+(REST+1)+'" rx="'+(single.r*D*.95*fall)+'" ry="'+(3.2*fall)+'" fill="var(--water)" opacity="'+(.16*fall)+'"/>':'';
     svg.innerHTML='<line x1="'+(36-28*growS).toFixed(1)+'" x2="'+(324+28*growS).toFixed(1)+'" y1="'+(REST+1.5)+'" y2="'+(REST+1.5)+'" stroke="var(--line)"/>'+sh+ls+rg+
