@@ -36,6 +36,30 @@ const firebaseConfig = {
 })();
 </script>
 <title>오분수학 — 하루 5분 수학 습관</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#1B64DA">
+<meta name="apple-mobile-web-app-title" content="오분수학">
+<script>
+/* 앱으로 설치하기(PWA): 설치 이벤트는 문항을 불러오기 전에 올 수 있어 여기서 먼저 잡아 둔다 */
+window.PWA=(function(){
+  var ua=navigator.userAgent, prompt=null, installed=false;
+  var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var iosSafari=ios&&/Version\/[\d.]+.*Safari\//.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|DuckDuckGo|KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua); // 앱 안 브라우저에는 '홈 화면에 추가'가 없다
+  function standalone(){ return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches; }
+  function available(){ return !installed&&!standalone()&&(!!prompt||iosSafari); }
+  function sync(){ document.querySelectorAll('[data-pwa]').forEach(function(el){ el.hidden=!available(); }); }
+  addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); prompt=e; sync(); }); // 브라우저 배너 대신 홈 하단·기록 탭 버튼으로만
+  addEventListener('appinstalled',function(){ installed=true; prompt=null; sync(); });
+  if('serviceWorker' in navigator) addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(e){ console.warn('[오분수학] 서비스 워커 등록 실패',e); }); });
+  return { available:available,
+    install:function(){ // 설치 창을 띄웠으면 true, 직접 안내가 필요하면 false
+      if(!prompt) return false;
+      var p=prompt; prompt=null; p.prompt(); // 이벤트는 한 번만 쓸 수 있다. 취소하면 브라우저가 다시 보내 줄 때 버튼이 돌아온다
+      sync(); return true; } };
+})();
+</script>
 <meta name="claude:search" content="작은 물방울이 모여 무게가 되듯 매일 5분씩 수학 개념을 쌓는 학습 앱 프로토타입. 초등학생은 통통 튀는 물방울 게임형, 중고등·직장인은 1px 선과 물결 파문의 미니멀, 어르신은 한지 위 먹물 방울과 큰 글씨 테마로 문제를 풀고, 맞힐수록 방울이 뭉쳐 커진다. 연속 출석, 다음 편 무료 해금, 일요 복습, 수준 테스트가 있는 습관형 수학 앱.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -186,6 +210,8 @@ body[data-t=kids] .streak .n{color:#FF9600;display:flex;align-items:center;gap:6
 .btn.big{min-height:72px;font-size:21px}
 body[data-t=kids] .btn.big{font-size:21px}
 body[data-t=classic] .btn.big{min-height:78px;font-size:23px}
+.pwains{text-align:center;margin:0}
+.pwasteps{margin:0 0 16px;padding-left:22px;line-height:1.9}
 .homemore{border-top:1px solid var(--line)}
 .homemore summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;list-style:none}
 .homemore summary::-webkit-details-marker{display:none}
@@ -1580,6 +1606,8 @@ function homeToday(p,nb){
   return '<p class="eyebrow">오늘 출석 완료</p><div class="done-note">'+I.check+'<div><h2 style="font-size:22px;margin:0 0 4px">오늘의 한 편을 마쳤습니다</h2><p class="meta" style="margin:0">'+msg+'</p></div></div>'+
     '<div class="stack">'+(p.wrong.length?'<button class="btn sub" data-act="review">오답 변형 복습 ('+Math.min(3,p.wrong.length)+'문항)</button>':'')+'<button class="btn sub" data-act="ep" data-i="'+doneIdx+'">'+eps[doneIdx].code+' 다시 풀기</button></div>';
 }
+// 앱으로 설치하기: 홈 맨 아래와 기록 탭에만 둔다 (설치할 수 없거나 이미 앱이면 숨김)
+const pwaLine=()=>'<p class="pwains" data-pwa'+(PWA.available()?'':' hidden')+'><button class="textbtn" data-act="pwaInstall">앱으로 설치하기</button></p>';
 let HOME_MORE=false; document.addEventListener('toggle',e=>{ if(e.target.id==='homemore') HOME_MORE=e.target.open; },true); // 다시 그려도 펼친 상태 유지
 function vHome(){
   const p=P(); normalize(p);
@@ -1603,7 +1631,7 @@ function vHome(){
    (later?'<section class="sec homeacct">'+later+'</section>':'')+(nb?'':soloInvite())+
    '<section class="sec"><p class="eyebrow">'+(tone==='kids'?'스테이지 지도':'에피소드')+'</p><ul class="ladder">'+eps.map((e,i)=>{ const s=st[i];
      return '<li><span class="st '+s+'">'+(s==='done'?I.check:s==='open'?I.dot:I.lock)+'</span><span><b>'+e.code+' '+e.title+'</b><small>'+(e.qs.length?e.qs.length+'문항':'곧 공개')+(p.completions[e.id]?' · '+p.completions[e.id].slice(5).replace('-','/')+' 완료':'')+'</small></span><span class="tag'+(s==='open'?' go':'')+'">'+stLabel[s]+'</span></li>'; }).join('')+'</ul></section>'+
-   '<section class="sec"><p class="fine">유료 결제 없이 씁니다. 매일 한 편을 끝내면 다음 편이 다음 날 무료로 열리고, 하루를 놓쳐도 오답 1문제로 연속 기록을 되살릴 수 있습니다.</p></section>'+(nb?'</details>':'')+
+   '<section class="sec"><p class="fine">유료 결제 없이 씁니다. 매일 한 편을 끝내면 다음 편이 다음 날 무료로 열리고, 하루를 놓쳐도 오답 1문제로 연속 기록을 되살릴 수 있습니다.</p></section>'+pwaLine()+(nb?'</details>':'')+
    '</main>'+tabs();
 }
 function tabs(){ const t=(k,l,i)=>'<button data-act="tab" data-v="'+k+'" '+(tab===k?'aria-current="page"':'')+'>'+i+l+'</button>';
@@ -1651,7 +1679,7 @@ function vRecord(){
    (DEBUG?'<section class="sec"><p class="eyebrow">테스트 도구</p><p class="fine" style="margin-bottom:12px">날짜를 넘겨 다음 편 해금과 연속 기록 복구를 확인해 볼 수 있습니다. 지금 기준일: '+t+'</p><div class="tools">'+
    '<button class="btn sub" data-act="skip" data-n="1">하루 넘기기</button><button class="btn sub" data-act="skip" data-n="sun">다가오는 일요일로 이동</button><button class="btn sub" data-act="skip" data-n="2">이틀 넘기기 (하루 결석)</button>'+(S.dayOffset?'<button class="btn sub" data-act="skip" data-n="0">실제 오늘로 되돌리기</button>':'')+
    '<button class="textbtn" data-act="resetAsk" style="justify-self:center">이 대상 기록 초기화</button></div></section>':'')+
-   '<p style="text-align:center;margin:0"><button class="textbtn" data-act="intro">소개 다시 보기</button></p></main>'+tabs();
+   pwaLine()+'<p style="text-align:center;margin:0"><button class="textbtn" data-act="intro">소개 다시 보기</button></p></main>'+tabs();
 }
 
 /* ════════════ 레슨 엔진 ════════════ */
@@ -2304,6 +2332,7 @@ document.addEventListener('click',e=>{
     case 'soundBtn': { const was=soundOn()&&audioLive(), c=audio(); S.sound=!was; // 버튼에 보이는 상태를 그대로 뒤집는다
       if(S.sound&&c) c.resume().then(()=>{ syncSoundBtn(); plink(5); }).catch(()=>{}); save(); syncSoundBtn(); break; }
     case 'soundToggle': S.sound=!soundOn(); save(); unlockAudio(); if(soundOn()) setTimeout(()=>plink(5),60); render(); break;
+    case 'pwaInstall': if(!PWA.install()) openSheet('<h3>앱으로 설치하기</h3><p style="margin-bottom:12px">사파리에서 두 번이면 홈 화면에 놓을 수 있어요.</p><ol class="pwasteps"><li><b>공유(↑)</b> 버튼 누르기</li><li><b>홈 화면에 추가</b> 고르기</li></ol><p class="fine" style="margin:0 0 20px">공유 버튼이 안 보이면 ··· 메뉴를 먼저 눌러 주세요. 홈 화면 앱은 기록을 따로 보관하니, 쓰던 기록을 이어 가려면 먼저 Google로 기록을 저장해 두세요.</p><button class="btn" data-act="close">확인</button>'); break;
     case 'intro': closeSheet(); showIntro(); break;
     case 'weekly': { const set=sundaySet(P()); if(set.ids.length) start('weekly',set.ids,{code:'일요 복습'}); break; }
     case 'levelTest': enterCourse({}); start('check',tasteIds(P()),{code:'수준 테스트'}); break;
