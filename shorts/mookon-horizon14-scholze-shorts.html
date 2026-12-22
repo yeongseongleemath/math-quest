@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>묵언수학 HORIZON #14 · 만 24세 최연소 교수, 30세 필즈상 — 페터 숄체</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #2a2623; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  #stage { height: 100vh; aspect-ratio: 9 / 16; max-width: 100vw; display: block; background: #F6F1E6; box-shadow: 0 0 40px rgba(0,0,0,.5); }
+  #ui { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(720px, 96vw);
+        background: rgba(30,28,26,.86); color: #F6F1E6; border-radius: 14px; padding: 10px 14px; box-sizing: border-box;
+        display: flex; flex-wrap: wrap; gap: 8px; align-items: center; z-index: 10; font-size: 14px; }
+  #ui.hidden { display: none; }
+  #ui button { background: #F6F1E6; color: #1E1C1A; border: 0; border-radius: 8px; padding: 7px 12px; font: inherit; font-weight: 700; cursor: pointer; }
+  #ui button:disabled { opacity: .45; cursor: default; }
+  #ui button.rec { background: #2B4C7E; color: #F6F1E6; }
+  #seek { flex: 1 1 100%; accent-color: #C89B3C; }
+  #time { font-variant-numeric: tabular-nums; min-width: 92px; }
+  #msg { flex: 1 1 100%; font-size: 12px; opacity: .85; min-height: 1em; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1080" height="1920"></canvas>
+
+<!-- 캔버스 밖 오버레이 UI : 녹화본에 찍히지 않음 -->
+<div id="ui">
+  <input id="seek" type="range" min="0" max="45" step="0.01" value="0" aria-label="타임라인">
+  <button id="btnPlay">▶ 재생</button>
+  <button id="btnRestart">⏮ 처음으로</button>
+  <button id="btnBgm">♪ 배경음 ON</button>
+  <button id="btnHide">UI 숨김 (H)</button>
+  <button id="btnRec" class="rec">● 영상 저장 (.mp4)</button>
+  <span id="time">0.00 / 45.00</span>
+  <div id="msg"></div>
+</div>
+
+<script>
+"use strict";
+/* =========================================================
+   묵언수학 HORIZON #14 · 만 24세 최연소 교수, 30세 필즈상 — 페터 숄체
+   트랙 C (16:30 하교·퇴근 · 중고등 대상) · 45.0초 · 1080×1920 · 30fps
+   원문 : 고등과학원(KIAS) 웹진 HORIZON 「2018 필즈상 수상자 페터 숄체: 새로운 길을 걸어가는 개척자」
+          김완수(KAIST 수리과학과 조교수) · 2018-08-01 · https://horizon.kias.re.kr/7348/
+   색 규칙 : 한지 #F6F1E6 · 먹 #1E1C1A · 쪽빛 #2B4C7E(정수론·소수의 세계)
+            금색 #C89B3C(두 세계를 잇는 다리 '퍼펙토이드 공간' · 빛) · 단청 주황 #C84B31(낙관 전용)
+   장면 : S1 0~7 · S2 7~15 · S3 15~23 · S4 23~31 · S5 31~38 · S6 38~45
+   인물 초상화 없음 — 기하 도형·타임라인·텍스트로만 표현
+   ========================================================= */
+const W = 1080, H = 1920, DUR = 45.0, FPS = 30;
+const HANJI = "#F6F1E6", INK = "#1E1C1A", JJOK = "#2B4C7E", GOLD = "#C89B3C", DAN = "#C84B31";
+const FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+const FILE_NAME = "mookon-horizon14-scholze-shorts.mp4";
+
+const cv = document.getElementById("stage");
+const ctx = cv.getContext("2d");
+
+/* ---------- 유틸 ---------- */
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const eout = k => 1 - Math.pow(1 - k, 3);
+const eback = k => { const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const win = (t, a, b, f = .3) => Math.min(prog(t, a, a + f), 1 - prog(t, b - f, b));
+const TAU = Math.PI * 2;
+function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+/* ---------- 한지 질감 (1회 생성) ---------- */
+const paper = document.createElement("canvas");
+paper.width = W; paper.height = H;
+(function makePaper() {
+  const p = paper.getContext("2d"), r = rng(2018);
+  p.fillStyle = HANJI; p.fillRect(0, 0, W, H);
+  for (let i = 0; i < 9000; i++) {
+    p.fillStyle = r() < .5 ? "rgba(120,100,70,0.05)" : "rgba(255,255,255,0.18)";
+    p.fillRect(r() * W, r() * H, 1 + r() * 2.2, 1 + r() * 2.2);
+  }
+  p.lineCap = "round";
+  for (let i = 0; i < 520; i++) {
+    const x = r() * W, y = r() * H, len = 30 + r() * 120, a = r() * TAU;
+    p.strokeStyle = `rgba(110,90,60,${0.03 + r() * 0.05})`;
+    p.lineWidth = .6 + r() * 1.1;
+    p.beginPath(); p.moveTo(x, y);
+    p.quadraticCurveTo(x + Math.cos(a + .6) * len * .5, y + Math.sin(a + .6) * len * .5, x + Math.cos(a) * len, y + Math.sin(a) * len);
+    p.stroke();
+  }
+  const g = p.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .75);
+  g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(80,60,30,0.10)");
+  p.fillStyle = g; p.fillRect(0, 0, W, H);
+  p.strokeStyle = "rgba(30,28,26,0.55)"; p.lineWidth = 3; p.strokeRect(46, 46, W - 92, H - 92);
+  p.strokeStyle = "rgba(30,28,26,0.25)"; p.lineWidth = 1.5; p.strokeRect(60, 60, W - 120, H - 120);
+})();
+
+/* ---------- 글씨 (최소 28px) ---------- */
+function text(str, x, y, size, color = INK, alpha = 1, opt = {}) {
+  if (alpha <= 0) return;
+  size = Math.max(28, size);
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.font = `${opt.weight || 800} ${size}px ${FONT}`;
+  ctx.textAlign = opt.align || "center"; ctx.textBaseline = "middle";
+  if (opt.outline) { ctx.lineJoin = "round"; ctx.lineWidth = opt.outline; ctx.strokeStyle = INK; ctx.strokeText(str, x, y); }
+  ctx.fillStyle = color; ctx.fillText(str, x, y);
+  ctx.restore();
+}
+/* 여러 색 조각을 한 줄로 [[글, 색, 테두리?], ...] */
+function rich(parts, cx, y, size, alpha = 1, weight = 800) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.font = `${weight} ${size}px ${FONT}`;
+  const ws = parts.map(p => ctx.measureText(p[0]).width), total = ws.reduce((a, b) => a + b, 0);
+  ctx.restore();
+  let x = cx - total / 2;
+  parts.forEach((p, i) => { text(p[0], x, y, size, p[1], alpha, { align: "left", weight, outline: p[2] || 0 }); x += ws[i]; });
+}
+const G = s => [s, GOLD, 6];                                  // 금색(다리·빛) + 먹 테두리
+const I = s => [s, INK];
+const J = s => [s, JJOK];
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+/* 장면 제목 : 작은 단계 라벨(44px) + 64px 카피 */
+function title(step, parts, a) {
+  if (step) text(step, 540, 190, 44, INK, a * .6, { weight: 800 });
+  rich(parts, 540, 285, 64, a, 900);
+}
+
+/* ---------- 금빛 터짐 ---------- */
+function goldBurst(cx, cy, t, t0, rad = 160, seed = 1) {
+  const p = prog(t, t0, t0 + .75);
+  if (p <= 0 || p >= 1) return;
+  const r = rng(seed), k = eout(p);
+  ctx.save();
+  const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad * (.4 + k));
+  g.addColorStop(0, `rgba(200,155,60,${.75 * (1 - p)})`); g.addColorStop(1, "rgba(200,155,60,0)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, rad * (.4 + k), 0, TAU); ctx.fill();
+  ctx.strokeStyle = GOLD; ctx.lineCap = "round";
+  for (let i = 0; i < 14; i++) {
+    const a = i / 14 * TAU + r() * .2, d0 = rad * .25 + rad * .7 * k, d1 = d0 + rad * .35 * (1 - p);
+    ctx.globalAlpha = 1 - p; ctx.lineWidth = 6 * (1 - p) + 1;
+    ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * d0, cy + Math.sin(a) * d0); ctx.lineTo(cx + Math.cos(a) * d1, cy + Math.sin(a) * d1); ctx.stroke();
+  }
+  ctx.restore();
+}
+/* 금색 반짝이 */
+function sparkle(cx, cy, t, t0, rad = 150, n = 8, seed = 9) {
+  if (t < t0) return;
+  const r = rng(seed);
+  for (let i = 0; i < n; i++) {
+    const ph = r() * 1.6, ang = r() * TAU, d = rad * (.75 + r() * .5);
+    const k = ((t - t0 + ph) % 1.2) / 1.2;
+    const s = Math.sin(k * Math.PI), x = cx + Math.cos(ang) * d, y = cy + Math.sin(ang) * d;
+    ctx.save(); ctx.globalAlpha *= s; ctx.translate(x, y); ctx.rotate(k * 2); ctx.fillStyle = GOLD;
+    const L = 20 * s + 5;
+    ctx.beginPath(); ctx.moveTo(0, -L); ctx.quadraticCurveTo(0, 0, L, 0); ctx.quadraticCurveTo(0, 0, 0, L);
+    ctx.quadraticCurveTo(0, 0, -L, 0); ctx.quadraticCurveTo(0, 0, 0, -L); ctx.fill(); ctx.restore();
+  }
+}
+
+/* ---------- 먹 번짐 전환 (장면 경계) ---------- */
+const CUTS = [7, 15, 23, 31, 38];
+function inkBleed(t) {
+  for (const b of CUTS) {
+    const p = prog(t, b - .35, b + .4);
+    if (p <= 0 || p >= 1) continue;
+    const k = Math.sin(p * Math.PI), r = rng(b * 97);
+    ctx.save();
+    for (let i = 0; i < 16; i++) {
+      const x = r() * W, y = r() * H, R = (180 + r() * 320) * (.35 + .9 * eout(Math.min(p * 1.4, 1)));
+      const g = ctx.createRadialGradient(x, y, 0, x, y, R);
+      g.addColorStop(0, `rgba(30,28,26,${.85 * k})`); g.addColorStop(.6, `rgba(30,28,26,${.5 * k})`); g.addColorStop(1, "rgba(30,28,26,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+/* =========================================================
+   S1 (0~7) : T=0 결론 선제시 + 시간표 점프 16 → 22 → 24 → 30
+   ========================================================= */
+const AGES = [16, 22, 24, 30];
+const AGE_EVT = ["페르마의 난제에 빠지다", "석사논문으로 세계를 놀라게", "독일 역사상 최연소 정교수", "필즈상 수상"];
+const AGE_ARR = [0, 1.5, 2.8, 4.3];                          // 각 나이에 도착하는 시각
+const ageX = a => 160 + (a - 16) / 14 * 760;
+function s1Age(t) {                                            // 현재 마커 위치(연속 나이)
+  const jumps = [[.9, 1.5], [2.3, 2.8], [3.6, 4.3]];
+  let a = 16;
+  jumps.forEach(([s, e], i) => { a = lerp(a, AGES[i + 1], eio(prog(t, s, e))); });
+  return a;
+}
+function medal(cx, cy, R, t, t0) {
+  const p = prog(t, t0, t0 + .5);
+  if (p <= 0) return;
+  const s = eback(p);
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s); ctx.globalAlpha *= clamp(p * 3);
+  // 쪽빛 리본
+  ctx.fillStyle = JJOK;
+  ctx.beginPath(); ctx.moveTo(-R * .75, -R * 2.0); ctx.lineTo(-R * .25, -R * 2.0); ctx.lineTo(R * .12, -R * .8); ctx.lineTo(-R * .28, -R * .8); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(R * .75, -R * 2.0); ctx.lineTo(R * .25, -R * 2.0); ctx.lineTo(-R * .12, -R * .8); ctx.lineTo(R * .28, -R * .8); ctx.closePath(); ctx.fill();
+  // 금 원판
+  ctx.shadowColor = GOLD; ctx.shadowBlur = 40;
+  ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.stroke();
+  ctx.strokeStyle = "rgba(30,28,26,0.55)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, R * .78, 0, TAU); ctx.stroke();
+  // 기하 무늬 : 팔각 별 (회전)
+  ctx.rotate(t * .4);
+  ctx.strokeStyle = INK; ctx.lineWidth = 4;
+  for (let k = 0; k < 2; k++) {
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + k * Math.PI / 4; const x = Math.cos(a) * R * .55, y = Math.sin(a) * R * .55; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.closePath(); ctx.stroke();
+  }
+  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(0, 0, R * .1, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+function sceneS1(t) {
+  const a = 1 - prog(t, 6.6, 7.0);
+  // T=0 첫 프레임부터 상단 카피 (62px 굵은 먹색)
+  text("만 24세 정교수", 540, 230, 62, INK, a, { weight: 900 });
+  text("30세에 필즈상", 540, 320, 62, INK, a, { weight: 900 });
+  text("페터 숄체 · 독일 수학자", 540, 410, 36, INK, a * .65 * prog(t, .3, .9), { weight: 700 });
+
+  // 시간표 막대
+  const y = 860, age = s1Age(t), mx = ageX(age);
+  ctx.save(); ctx.globalAlpha = a; ctx.lineCap = "round";
+  ctx.strokeStyle = INK; ctx.lineWidth = 10;
+  ctx.beginPath(); ctx.moveTo(140, y); ctx.lineTo(940, y); ctx.stroke();
+  ctx.strokeStyle = GOLD; ctx.lineWidth = 16;
+  ctx.beginPath(); ctx.moveTo(160, y); ctx.lineTo(mx, y); ctx.stroke();
+  AGES.forEach((ag, i) => {
+    const x = ageX(ag), reached = t >= AGE_ARR[i];
+    ctx.fillStyle = reached ? GOLD : HANJI; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(x, y, 18, 0, TAU); ctx.fill(); ctx.stroke();
+    text(`${ag}세`, x, y - 70, 42, reached ? INK : "rgba(30,28,26,0.45)", 1, { weight: 900 });
+  });
+  ctx.restore();
+  // 마커 (금빛 구슬)
+  ctx.save(); ctx.globalAlpha = a; ctx.shadowColor = GOLD; ctx.shadowBlur = 36;
+  ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(mx, y, 30, 0, TAU); ctx.fill();
+  ctx.shadowBlur = 0; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.stroke(); ctx.restore();
+  AGE_ARR.forEach((ta, i) => goldBurst(ageX(AGES[i]), y, t, Math.max(ta, .15), i === 3 ? 260 : 170, 11 + i));
+
+  // 큰 나이 카운터
+  const cur = AGE_ARR.reduce((k, ta, i) => (t >= ta ? i : k), 0);
+  const bump = 1 + .18 * (1 - eout(prog(t, AGE_ARR[cur], AGE_ARR[cur] + .35)));
+  const isFinal = cur === 3;
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(540, 1150); ctx.scale(bump, bump);
+  text(`${AGES[cur]}세`, 0, 0, 230, isFinal ? GOLD : INK, 1, { weight: 900, outline: isFinal ? 10 : 0 });
+  ctx.restore();
+  text(AGE_EVT[cur], 540, 1340, 52, cur === 0 ? JJOK : INK, a * prog(t, AGE_ARR[cur], AGE_ARR[cur] + .25), { weight: 800 });
+
+  // 30세 : 메달 + 반짝이
+  medal(540, 1630, 105, t, 4.3);
+  if (t >= 4.3) sparkle(540, 1630, t, 4.4, 170, 9, 30);
+}
+
+/* =========================================================
+   S2 (7~15) : 16세 소년의 시작 — 페르마의 마지막 정리
+   ========================================================= */
+/* 등각 정육면체 (n×n×n 블록 격자) */
+function isoCube(cx, cy, s, n, col, a = 1) {
+  if (a <= 0) return;
+  const c = Math.cos(Math.PI / 6) * s, h = Math.sin(Math.PI / 6) * s;
+  const P = [cx, cy], R = [c, -h], L = [-c, -h], U = [0, -s];
+  const add = (...v) => v.reduce((o, q) => [o[0] + q[0], o[1] + q[1]], [0, 0]);
+  const mul = (v, k) => [v[0] * k, v[1] * k];
+  const face = (o, d1, d2, fill) => {
+    ctx.fillStyle = fill; ctx.beginPath();
+    const q = [o, add(o, d1), add(o, d1, d2), add(o, d2)];
+    q.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(246,241,230,0.7)"; ctx.lineWidth = 2.5;
+    for (let i = 1; i < n; i++) {
+      let p0 = add(o, mul(d1, i / n)), p1 = add(p0, d2);
+      ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+      p0 = add(o, mul(d2, i / n)); p1 = add(p0, d1);
+      ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+    }
+    ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath();
+    q.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.stroke();
+  };
+  ctx.save(); ctx.globalAlpha *= a;
+  const rgb = col === JJOK ? "43,76,126" : "30,28,26";
+  face(P, L, U, `rgba(${rgb},0.62)`);
+  face(P, R, U, `rgba(${rgb},0.85)`);
+  face(add(P, U), R, L, `rgba(${rgb},0.38)`);
+  ctx.restore();
+}
+function sceneS2(t) {
+  const a = prog(t, 7.0, 7.4) * (1 - prog(t, 14.6, 15.0));
+  title("16세 · 고등학생", [I("고등학교 때 만난 난제")], a);
+  text("페르마의 마지막 정리", 540, 410, 70, JJOK, a * prog(t, 7.3, 7.7), { weight: 900 });
+  text("400년 가까이 아무도 못 푼 수수께끼", 540, 490, 38, INK, a * .8 * prog(t, 7.6, 8.0), { weight: 700 });
+
+  // 정육면체 두 개 → 하나로 합치기 시도 (n = 3 의 경우를 그림으로)
+  const pa = eback(prog(t, 7.8, 8.3)), pb = eback(prog(t, 8.1, 8.6));
+  const slide = eio(prog(t, 9.0, 9.7));
+  const shake = t > 9.7 && t < 10.3 ? Math.sin(t * 60) * 10 * (1 - prog(t, 9.7, 10.3)) : 0;
+  isoCube(lerp(300, 430, slide) + shake, 830, 90 * pa, 3, JJOK, a * clamp(pa));
+  isoCube(lerp(720, 620, slide) - shake, 830, 120 * pb, 4, JJOK, a * clamp(pb));
+  if (t > 9.6) {                                               // 안 맞는 틈 — 점선 큰 정육면체
+    const q = a * prog(t, 9.6, 10.0);
+    ctx.save(); ctx.globalAlpha = q * .7; ctx.setLineDash([14, 12]); ctx.strokeStyle = INK; ctx.lineWidth = 4;
+    const s = 150, c = Math.cos(Math.PI / 6) * s, h = Math.sin(Math.PI / 6) * s, x = 540, y = 860;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + c, y - h); ctx.lineTo(x + c, y - h - s); ctx.lineTo(x, y - 2 * h - s);
+    ctx.lineTo(x - c, y - h - s); ctx.lineTo(x - c, y - h); ctx.closePath(); ctx.stroke(); ctx.restore();
+  }
+  text("정육면체 두 개를 합쳐 꼭 맞는 하나로?", 540, 960, 40, INK, a * prog(t, 8.6, 9.0), { weight: 700 });
+  text("세제곱부터는 영원히 불가능!", 540, 1035, 48, JJOK, a * prog(t, 10.0, 10.3), { weight: 900 });
+
+  // 1994 와일즈 증명 (먹 도장 상자)
+  const ps = prog(t, 10.6, 10.9);
+  if (ps > 0) {
+    const s = lerp(1.6, 1, eout(ps));
+    ctx.save(); ctx.globalAlpha = a * clamp(ps * 2); ctx.translate(540, 1195); ctx.rotate(-.025); ctx.scale(s, s);
+    ctx.fillStyle = INK; roundRect(-380, -58, 760, 116, 18); ctx.fill();
+    ctx.restore();
+    text("1994년 · 앤드류 와일즈가 증명!", 540, 1195, 48, HANJI, a * clamp(ps * 2), { weight: 900 });
+  }
+
+  // 빠져드는 소용돌이 길
+  const pp = prog(t, 12.0, 13.6);
+  if (pp > 0) {
+    ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = INK; ctx.lineCap = "round"; ctx.lineWidth = 7;
+    const cx = 540, cy = 1430, turns = 2.6, N = 140, end = Math.floor(N * eio(pp));
+    let px = 0, py = 0;
+    ctx.beginPath();
+    for (let i = 0; i <= end; i++) {
+      const k = i / N, ang = -Math.PI / 2 + k * turns * TAU, rr = 110 * (1 - k) + 8;
+      px = cx + Math.cos(ang) * rr * 1.5; py = cy + Math.sin(ang) * rr * .8;
+      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    }
+    ctx.stroke();
+    ctx.fillStyle = JJOK; ctx.beginPath(); ctx.arc(px, py, 16, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+  text("증명을 다 이해하진 못했지만,", 540, 1630, 56, INK, a * prog(t, 12.3, 12.7), { weight: 800 });
+  text("그 길로 빠져들었다.", 540, 1720, 62, JJOK, a * prog(t, 13.2, 13.6), { weight: 900 });
+}
+
+/* =========================================================
+   S3 (15~23) : 22세 석사논문의 충격 → 만 24세 최연소 정교수
+   ========================================================= */
+function sheet(x, y, w, h, rot, messy, seed, a = 1) {
+  if (a <= 0) return;
+  const r = rng(seed);
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(rot);
+  ctx.fillStyle = "rgba(30,28,26,0.12)"; ctx.fillRect(-w / 2 + 8, -h / 2 + 10, w, h);
+  ctx.fillStyle = "#FBF8F0"; ctx.fillRect(-w / 2, -h / 2, w, h);
+  ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.strokeRect(-w / 2, -h / 2, w, h);
+  ctx.lineCap = "round";
+  if (messy) {                                                 // 빽빽한 낙서 같은 줄
+    ctx.strokeStyle = "rgba(30,28,26,0.55)"; ctx.lineWidth = 3;
+    for (let yy = -h / 2 + 30; yy < h / 2 - 20; yy += 20) {
+      ctx.beginPath(); ctx.moveTo(-w / 2 + 22, yy);
+      for (let xx = -w / 2 + 22; xx < w / 2 - 22; xx += 14) ctx.lineTo(xx, yy + (r() - .5) * 9);
+      ctx.stroke();
+    }
+  } else {                                                     // 깔끔한 몇 줄 + 쪽빛 동그라미
+    ctx.strokeStyle = INK; ctx.lineWidth = 5;
+    [0, 1, 2, 3].forEach(i => { const yy = -h / 2 + 70 + i * 62; ctx.beginPath(); ctx.moveTo(-w / 2 + 40, yy); ctx.lineTo(w / 2 - 40 - (i === 3 ? 90 : 0), yy); ctx.stroke(); });
+    ctx.strokeStyle = JJOK; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(w / 2 - 90, h / 2 - 90, 46, 0, TAU * .92); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(w / 2 - 112, h / 2 - 92); ctx.lineTo(w / 2 - 94, h / 2 - 72); ctx.lineTo(w / 2 - 62, h / 2 - 112); ctx.stroke();
+  }
+  ctx.restore();
+}
+function sceneS3(t) {
+  const a = prog(t, 15.0, 15.4) * (1 - prog(t, 22.6, 23.0));
+  title("22세 · 석사논문", [I("석사논문의 "), J("충격")], a);
+
+  // 수십 쪽 더미 → 한 장으로 압축
+  const N = 14, cx = 540, cy = 690, collapse = eio(prog(t, 17.6, 18.5));
+  const r = rng(22);
+  for (let i = 0; i < N; i++) {
+    const appear = eout(prog(t, 15.4 + i * .1, 15.7 + i * .1));
+    const ox = (r() - .5) * 220, oy = (i - N / 2) * -14 + (r() - .5) * 40, rot = (r() - .5) * .5;
+    sheet(cx + ox * (1 - collapse), cy + oy * (1 - collapse) - (1 - appear) * 120, 300, 390, rot * (1 - collapse), true, i + 3,
+          a * appear * (1 - prog(t, 18.2, 18.6)));
+  }
+  const pc = eback(prog(t, 18.3, 18.8));
+  if (pc > 0) {
+    sheet(cx, cy, 300 * pc + 40 * (1 - pc), 390 * pc + 40 * (1 - pc), 0, false, 1, a * clamp(pc * 2));
+    sparkle(cx, cy, t, 18.6, 230, 6, 7);
+  }
+  text("수십 쪽짜리 복잡한 증명", 540, 960, 48, INK, a * win(t, 16.0, 18.3, .3), { weight: 800 });
+  text("박사논문도 아닌 석사논문으로", 540, 960, 42, INK, a * .85 * prog(t, 18.4, 18.7), { weight: 700 });
+  text("짧고 명료하게 다시 증명!", 540, 1040, 60, JJOK, a * prog(t, 18.7, 19.0), { weight: 900 });
+
+  // 계단 : 하버드 초청 강연 → 정교수
+  const b1 = eback(prog(t, 19.4, 19.8)), b2 = eback(prog(t, 20.3, 20.7));
+  const box = (x, y, w, hh, s, str, fill, col) => {
+    if (s <= 0) return;
+    ctx.save(); ctx.globalAlpha = a * clamp(s * 2); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.fillStyle = fill; roundRect(-w / 2, -hh / 2, w, hh, 16); ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 4; roundRect(-w / 2, -hh / 2, w, hh, 16); ctx.stroke();
+    ctx.restore();
+    text(str, x, y, 40, col, a * clamp(s * 2), { weight: 900 });
+  };
+  box(300, 1300, 400, 100, b1, "하버드 초청 강연", HANJI, INK);
+  if (t > 19.9) {                                              // 오르는 화살표
+    const q = eout(prog(t, 19.9, 20.4));
+    ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.lineCap = "round";
+    const x0 = 510, y0 = 1290, x1 = lerp(x0, 590, q), y1 = lerp(y0, 1220, q);
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    if (q > .9) { ctx.beginPath(); ctx.moveTo(x1 - 30, y1 - 2); ctx.lineTo(x1, y1); ctx.lineTo(x1 - 6, y1 + 30); ctx.stroke(); }
+    ctx.restore();
+  }
+  box(790, 1200, 360, 100, b2, "정교수 임용", INK, HANJI);
+  text("독일 역사상 최연소 정교수", 540, 1470, 56, INK, a * prog(t, 20.9, 21.3), { weight: 900 });
+  const p24 = prog(t, 21.4, 21.8);
+  if (p24 > 0) {
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(540, 1660); const s = eback(p24); ctx.scale(s, s);
+    text("만 24세", 0, 0, 140, JJOK, clamp(p24 * 2), { weight: 900 });
+    ctx.restore();
+  }
+}
+
+/* =========================================================
+   S4 (23~31) : 핵심 무기 '퍼펙토이드 공간' — 두 세계를 잇는 금색 다리
+   ========================================================= */
+const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+function lattice(x0, y0, cols, rows, gap, t, t0, a) {     // 왼쪽 : 쪽빛 격자점 (소수는 크게)
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const n = r * cols + c + 1, ap = prog(t, t0 + n * .02, t0 + n * .02 + .25);
+    if (ap <= 0) continue;
+    const pr = isPrime(n), pulse = pr ? 1 + .15 * Math.sin(t * 6 + n) : 1;
+    ctx.save(); ctx.globalAlpha = a * ap; ctx.fillStyle = JJOK;
+    const x = x0 + c * gap, y = y0 + r * gap, s = (pr ? 15 : 7) * pulse * eback(ap);
+    if (pr) { ctx.fillRect(x - s, y - s, s * 2, s * 2); }
+    else { ctx.beginPath(); ctx.arc(x, y, s, 0, TAU); ctx.fill(); }
+    ctx.restore();
+  }
+}
+function surface(x0, y0, w, h, t, t0, a) {                   // 오른쪽 : 먹색 매끈한 곡면 (그물)
+  const p = eio(prog(t, t0, t0 + 1.0));
+  if (p <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = INK; ctx.lineCap = "round";
+  const f = (u, v) => [x0 + u * w + Math.sin(v * 3 + t * .8) * 18, y0 + v * h + Math.sin(u * 5 + v * 2 + t * 1.2) * 22];
+  for (let j = 0; j <= 8; j++) {
+    const v = j / 8; ctx.lineWidth = j % 4 === 0 ? 4 : 2.2; ctx.beginPath();
+    for (let i = 0; i <= 30 * p; i++) { const q = f(i / 30, v); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
+    ctx.stroke();
+  }
+  for (let i = 0; i <= 6; i++) {
+    const u = i / 6; ctx.lineWidth = 2.2; ctx.beginPath();
+    for (let j = 0; j <= 30 * p; j++) { const q = f(u, j / 30); j ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+/* 금색 아치 다리 (x0→x1, 상판 높이 y) */
+function goldBridge(x0, x1, y, rise, p, a, t) {
+  if (p <= 0 || a <= 0) return;
+  const arch = k => { const x = lerp(x0, x1, k); return [x, y - rise * 4 * k * (1 - k)]; };
+  ctx.save(); ctx.globalAlpha *= a; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.shadowColor = GOLD; ctx.shadowBlur = 24 + 10 * Math.sin(t * 4);
+  // 아치
+  ctx.strokeStyle = INK; ctx.lineWidth = 20; ctx.beginPath();
+  for (let i = 0; i <= 60 * p; i++) { const q = arch(i / 60); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.stroke();
+  ctx.strokeStyle = GOLD; ctx.lineWidth = 12; ctx.stroke();
+  ctx.shadowBlur = 0;
+  // 상판
+  const xe = lerp(x0, x1, p);
+  ctx.strokeStyle = INK; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(xe, y); ctx.stroke();
+  ctx.strokeStyle = GOLD; ctx.lineWidth = 9; ctx.stroke();
+  // 매단 줄
+  ctx.strokeStyle = GOLD; ctx.lineWidth = 4;
+  for (let i = 1; i < 8; i++) { const k = i / 8; if (k > p) break; const q = arch(k); ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(q[0], y); ctx.stroke(); }
+  ctx.restore();
+
+}
+function sceneS4(t) {
+  const a = prog(t, 23.0, 23.4) * (1 - prog(t, 30.6, 31.0));
+  title("핵심 무기", [I("두 세계를 잇는 "), G("다리")], a);
+
+  lattice(120, 700, 5, 7, 58, t, 23.3, a);
+  surface(730, 690, 240, 360, t, 23.8, a);
+  text("정수론·소수의 세계", 240, 1140, 34, JJOK, a * prog(t, 23.6, 24.0), { weight: 900 });
+  text("딱딱 끊긴 점", 240, 1190, 30, JJOK, a * .8 * prog(t, 23.6, 24.0), { weight: 700 });
+  text("기하의 세계", 850, 1140, 34, INK, a * prog(t, 24.0, 24.4), { weight: 900 });
+  text("매끈한 곡면", 850, 1190, 30, INK, a * .8 * prog(t, 24.0, 24.4), { weight: 700 });
+
+  // 금색 다리
+  const bp = eio(prog(t, 24.8, 26.4));
+  goldBridge(370, 710, 900, 150, bp, a, t);
+  goldBurst(540, 820, t, 26.4, 220, 44);
+  text("퍼펙토이드", 540, 640, 46, GOLD, a * prog(t, 26.2, 26.6), { weight: 900, outline: 6 });
+  text("공간", 540, 698, 46, GOLD, a * prog(t, 26.2, 26.6), { weight: 900, outline: 6 });
+
+  // 다리를 건너는 번역 : 쪽빛 네모 → 먹색 동그라미
+  if (t > 26.6) {
+    for (let i = 0; i < 6; i++) {
+      const k = ((t - 26.6 - i * .45) / 1.8);
+      if (k < 0) continue;
+      const u = k % 1, x = lerp(380, 700, u), y = 870 - Math.sin(u * Math.PI) * 10;
+      const m = clamp((u - .35) / .3);                          // 0 = 네모, 1 = 동그라미
+      ctx.save(); ctx.globalAlpha = a * Math.sin(u * Math.PI) * 1.2;
+      ctx.fillStyle = m < .5 ? JJOK : INK;
+      roundRect(x - 13, y - 13, 26, 26, 13 * m); ctx.fill();
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+    }
+  }
+  text("서로 다른 두 세계를", 540, 1340, 62, INK, a * prog(t, 27.6, 28.0), { weight: 900 });
+  rich([J("같은 언어"), I("로 번역해 버렸다.")], 540, 1430, 62, a * prog(t, 28.4, 28.8), 900);
+  text("금색 다리가 두 세계의 통역사", 540, 1560, 38, INK, a * .75 * prog(t, 29.2, 29.6), { weight: 700 });
+}
+
+/* =========================================================
+   S5 (31~38) : 랭글랜즈 프로그램 → 2018 리우 필즈상(30세)
+   ========================================================= */
+const ISLES = (function () {
+  const out = [];
+  for (let i = 0; i < 6; i++) { const ang = -Math.PI / 2 + i / 6 * TAU; out.push([540 + Math.cos(ang) * 320, 760 + Math.sin(ang) * 240, i % 2 ? "ink" : "jjok"]); }
+  return out;
+})();
+function isle(x, y, kind, s, a) {
+  if (s <= 0) return;
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = HANJI; ctx.beginPath(); ctx.arc(0, 0, 58, 0, TAU); ctx.fill();
+  ctx.strokeStyle = kind === "jjok" ? JJOK : INK; ctx.lineWidth = 6; ctx.stroke();
+  if (kind === "jjok") {
+    ctx.fillStyle = JJOK;
+    for (let r = -1; r <= 1; r++) for (let c = -1; c <= 1; c++) { ctx.beginPath(); ctx.arc(c * 22, r * 22, (r + c) % 2 ? 5 : 8, 0, TAU); ctx.fill(); }
+  } else {
+    ctx.strokeStyle = INK; ctx.lineWidth = 3;
+    for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.moveTo(-36, k * 18); ctx.bezierCurveTo(-12, k * 18 - 18, 12, k * 18 + 18, 36, k * 18); ctx.stroke(); }
+  }
+  ctx.restore();
+}
+function sceneS5(t) {
+  const a = prog(t, 31.0, 31.4) * (1 - prog(t, 37.6, 38.0));
+  title("더 큰 그림", [I("거대한 다리로 확장")], a);
+
+  // 금색 다리 그물 (모든 섬을 잇는다)
+  const net = a * (1 - .45 * prog(t, 34.0, 34.6));
+  const pairs = [];
+  for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) pairs.push([i, j]);
+  ctx.save(); ctx.globalAlpha = net; ctx.lineCap = "round";
+  pairs.forEach(([i, j], n) => {
+    const p = eio(prog(t, 31.6 + n * .12, 32.2 + n * .12));
+    if (p <= 0) return;
+    const A = ISLES[i], B = ISLES[j], mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
+    const cx = lerp(mx, 540, -.25), cy = lerp(my, 760, -.25) - 30;
+    ctx.beginPath(); ctx.moveTo(A[0], A[1]);
+    const steps = 30;
+    for (let k = 1; k <= steps * p; k++) {
+      const u = k / steps, x = (1 - u) * (1 - u) * A[0] + 2 * (1 - u) * u * cx + u * u * B[0], y = (1 - u) * (1 - u) * A[1] + 2 * (1 - u) * u * cy + u * u * B[1];
+      ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = INK; ctx.lineWidth = 9; ctx.stroke();
+    ctx.strokeStyle = GOLD; ctx.lineWidth = 5; ctx.stroke();
+  });
+  ctx.restore();
+  ISLES.forEach(([x, y, k], i) => isle(x, y, k, eback(prog(t, 31.2 + i * .08, 31.6 + i * .08)), net));
+  if (t > 33.4) sparkle(540, 760, t, 33.4, 200, 7, 51);
+
+  text("랭글랜즈 프로그램", 540, 1100, 72, GOLD, a * prog(t, 32.9, 33.3), { weight: 900, outline: 8 });
+  text("수학의 여러 세계를 잇는 거대한 설계도", 540, 1190, 38, INK, a * .85 * prog(t, 33.3, 33.7), { weight: 700 });
+
+  // 2018 리우 필즈상
+  medal(540, 1470, 110, t, 34.4);
+  goldBurst(540, 1470, t, 34.6, 280, 77);
+  if (t > 34.8) sparkle(540, 1470, t, 34.8, 190, 9, 61);
+  text("2018 브라질 리우 세계수학자대회", 540, 1660, 40, INK, a * prog(t, 35.0, 35.4), { weight: 800 });
+  rich([I("30세, "), G("필즈상"), I(" 수상")], 540, 1755, 72, a * prog(t, 35.4, 35.8), 900);
+}
+
+/* =========================================================
+   S6 (38~45) : 질문 + 출처 + 오분수학 배지 + 단청 주황 낙관
+   ========================================================= */
+function badge(t) {
+  const a = prog(t, 44.05, 44.3);
+  if (a <= 0) return;
+  const y = 1765 + (1 - eout(a)) * 30, w = 860, h = 100;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = "rgba(30,28,26,0.92)";
+  roundRect(540 - w / 2, y - h / 2, w, h, 50); ctx.fill(); ctx.restore();
+  text("직접 풀어보기 → 고정댓글 '오분수학' 💧", 540, y, 38, HANJI, a, { weight: 700 });
+}
+function seal(t) {
+  const p = prog(t, 44.15, 44.4);
+  if (p <= 0) return;
+  const s = lerp(1.8, 1, eout(p));
+  ctx.save(); ctx.translate(900, 1110); ctx.rotate(-.06); ctx.scale(s, s); ctx.globalAlpha = clamp(p * 2);
+  const r = rng(7);
+  ctx.fillStyle = DAN;
+  ctx.beginPath(); ctx.moveTo(-50, -60);
+  for (let i = 0; i <= 8; i++) ctx.lineTo(-50 + i * 12.5, -60 + (r() - .5) * 4);
+  for (let i = 0; i <= 8; i++) ctx.lineTo(50 + (r() - .5) * 4, -60 + i * 15);
+  for (let i = 8; i >= 0; i--) ctx.lineTo(-50 + i * 12.5, 60 + (r() - .5) * 4);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = HANJI; ctx.font = `900 40px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("묵", 0, -24); ctx.fillText("언", 0, 26);
+  for (let i = 0; i < 40; i++) { ctx.fillStyle = "rgba(246,241,230,0.55)"; ctx.fillRect(-48 + r() * 96, -58 + r() * 116, 2 + r() * 3, 2 + r() * 3); }
+  ctx.restore();
+}
+function sceneS6(t) {
+  const a = prog(t, 38.0, 38.4);
+  text("HORIZON #14 · 페터 숄체", 540, 190, 36, INK, a * .6, { weight: 800 });
+  // 다시 16세 점 (처음으로 돌아온 시간표)
+  ctx.save(); ctx.globalAlpha = a; ctx.lineCap = "round"; ctx.strokeStyle = "rgba(30,28,26,0.35)"; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(200, 420); ctx.lineTo(880, 420); ctx.stroke();
+  const pulse = 1 + .12 * Math.sin(t * 6);
+  ctx.fillStyle = JJOK; ctx.beginPath(); ctx.arc(300, 420, 24 * pulse, 0, TAU); ctx.fill();
+  ctx.restore();
+  text("16세", 300, 355, 40, JJOK, a, { weight: 900 });
+  text("?", 800, 420, 60, INK, a * .6, { weight: 900 });
+
+  rich([I("당신이 "), J("16세"), I(" 때")], 540, 660, 84, a * prog(t, 38.4, 38.8), 900);
+  text("빠졌던 건?", 540, 790, 104, INK, a * prog(t, 38.9, 39.3), { weight: 900 });
+  text("댓글로 알려 주세요", 540, 920, 40, INK, .75 * a * prog(t, 39.6, 40.0), { weight: 700 });
+
+  // 출처 블록 (28px 이상)
+  const sa = prog(t, 39.0, 39.5);
+  if (sa > 0) {
+    ctx.save(); ctx.globalAlpha = sa; ctx.fillStyle = "rgba(255,255,255,0.45)";
+    roundRect(100, 1330, 880, 330, 20); ctx.fill();
+    ctx.strokeStyle = "rgba(30,28,26,0.45)"; ctx.lineWidth = 2; roundRect(100, 1330, 880, 330, 20); ctx.stroke();
+    ctx.restore();
+    const L = [
+      ["출처: 고등과학원(KIAS) 웹진 HORIZON", 30, 900],
+      ["「2018 필즈상 수상자 페터 숄체:", 28, 700],
+      ["새로운 길을 걸어가는 개척자」", 28, 700],
+      ["김완수 (KAIST 수리과학과 조교수) · 2018-08-01", 28, 700],
+      ["horizon.kias.re.kr/7348/", 30, 800]
+    ];
+    L.forEach(([s, size, w], i) => text(s, 540, 1385 + i * 56, size, INK, sa, { weight: w }));
+  }
+  badge(t);
+  seal(t);
+}
+
+/* =========================================================
+   프레임 렌더 (시간 t 에 대해 결정적)
+   ========================================================= */
+function render(t) {
+  t = clamp(t, 0, DUR);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.drawImage(paper, 0, 0);
+  if (t < 7.05) sceneS1(t);
+  if (t >= 7 && t < 15.05) sceneS2(t);
+  if (t >= 15 && t < 23.05) sceneS3(t);
+  if (t >= 23 && t < 31.05) sceneS4(t);
+  if (t >= 31 && t < 38.05) sceneS5(t);
+  if (t >= 38) sceneS6(t);
+  inkBleed(t);
+}
+
+/* =========================================================
+   배경음 : 120 BPM 3층 리듬 (Web Audio 합성)
+   ① 베이스  ② 맑은 아르페지오(16분)  ③ 가벼운 타악 펄스(킥·하이햇)
+   한 마디 = 2초 · 진행 C – Am – F – G (밝고 경쾌하게)
+   ========================================================= */
+const BEAT = .5, BAR = 2;
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+const CHORDS = [[48, 52, 55, 60], [45, 48, 52, 57], [41, 45, 48, 53], [43, 47, 50, 55]]; // C Am F G
+let AC = null, master, bgmGain, recDest, noiseBuf;
+let bgmOn = true;
+/* 결정적 악보 [시간, 악기, 주파수, 세기] */
+const NOTES = (function () {
+  const out = [], E = BEAT / 2, S = BEAT / 4;
+  for (let bar = 0; bar * BAR < 44; bar++) {
+    const t0 = bar * BAR, ch = CHORDS[bar % 4];
+    const outro = t0 >= 38;                                    // S6 는 한층 가볍게
+    // ① 베이스 : 8분음표 통통 (근음·옥타브)
+    const bpat = [0, null, 0, 12, 0, null, 7, 12];
+    bpat.forEach((iv, k) => {
+      if (iv === null || (outro && k % 2)) return;
+      out.push([t0 + k * E, "bass", mtof(ch[0] - 12 + iv), k === 0 ? 1 : .75]);
+    });
+    // ② 맑은 아르페지오 : 16분음표 위아래로
+    const arp = [0, 1, 2, 3, 4, 3, 2, 1];
+    for (let k = 0; k < 16; k++) {
+      if (t0 < 1 && k < 1) continue;
+      if (outro && k % 2) continue;
+      const step = arp[k % 8], m = (step === 4 ? ch[0] + 24 : ch[step] + 12) + 12;
+      out.push([t0 + k * S, "arp", mtof(m), k % 4 === 0 ? .9 : .6]);
+    }
+    // ③ 타악 펄스 : 박마다 킥, 뒷박 하이햇, 2·4박 손뼉
+    for (let b = 0; b < 4; b++) {
+      out.push([t0 + b * BEAT, "kick", 0, outro ? .6 : 1]);
+      out.push([t0 + b * BEAT + E, "hat", 0, .8]);
+      if (!outro) out.push([t0 + b * BEAT + E + S, "hat", 0, .35]);
+      if (b % 2 && !outro) out.push([t0 + b * BEAT, "clap", 0, .6]);
+    }
+  }
+  // 금빛 효과음 : 시간표 점프 · 다리 완성 · 필즈상 · 낙관
+  const chime = (t, base) => [0, 4, 7, 12].forEach((iv, i) => out.push([t + i * .06, "bell", mtof(base + iv), .8]));
+  [[0.15, 84], [1.5, 86], [2.8, 88], [4.3, 91]].forEach(([t, b]) => chime(t, b));
+  chime(26.4, 84); chime(33.0, 86); chime(34.6, 91);
+  out.push([44.15, "kick", 0, 1], [44.15, "bass", mtof(36), 1]);
+  [60, 64, 67, 72, 76].forEach((m, i) => out.push([44.15 + i * .03, "bell", mtof(m + 12), .7]));
+  return out.filter(n => n[0] < DUR - .1).sort((x, y) => x[0] - y[0]);
+})();
+function initAudio() {
+  if (AC) return;
+  AC = new (window.AudioContext || window.webkitAudioContext)();
+  master = AC.createGain(); master.gain.value = .55;
+  bgmGain = AC.createGain(); bgmGain.gain.value = bgmOn ? 1 : 0;
+  const comp = AC.createDynamicsCompressor();
+  master.connect(comp); comp.connect(bgmGain); bgmGain.connect(AC.destination);
+  recDest = AC.createMediaStreamDestination();
+  bgmGain.connect(recDest);
+  noiseBuf = AC.createBuffer(1, AC.sampleRate * .3, AC.sampleRate);
+  const d = noiseBuf.getChannelData(0), r = rng(120);
+  for (let i = 0; i < d.length; i++) d[i] = r() * 2 - 1;
+}
+let live = [], schedT = 0;
+function env(g, when, peak, dec) {
+  g.gain.setValueAtTime(0, when);
+  g.gain.linearRampToValueAtTime(peak, when + .005);
+  g.gain.exponentialRampToValueAtTime(.0005, when + dec);
+}
+function voice(when, type, f, vel) {
+  const g = AC.createGain(); g.connect(master);
+  const osc = (tp, fr) => { const o = AC.createOscillator(); o.type = tp; o.frequency.value = fr; live.push(o); return o; };
+  const noise = () => { const s = AC.createBufferSource(); s.buffer = noiseBuf; live.push(s); return s; };
+  if (type === "bass") {                                       // 통통 튀는 베이스
+    const o = osc("triangle", f), sub = osc("sine", f), lp = AC.createBiquadFilter();
+    lp.type = "lowpass"; lp.frequency.setValueAtTime(1400, when); lp.frequency.exponentialRampToValueAtTime(300, when + .25);
+    env(g, when, .22 * vel, .32); o.connect(lp); sub.connect(lp); lp.connect(g);
+    [o, sub].forEach(x => { x.start(when); x.stop(when + .36); });
+  } else if (type === "arp") {                                 // 맑은 유리 아르페지오
+    const o1 = osc("sine", f), o2 = osc("triangle", f * 2), g2 = AC.createGain();
+    g2.gain.value = .18; env(g, when, .075 * vel, .26);
+    o1.connect(g); o2.connect(g2); g2.connect(g);
+    [o1, o2].forEach(x => { x.start(when); x.stop(when + .3); });
+  } else if (type === "bell") {                                // 금빛 종소리
+    const o1 = osc("sine", f), o2 = osc("sine", f * 2.76), g2 = AC.createGain();
+    g2.gain.setValueAtTime(.35, when); g2.gain.exponentialRampToValueAtTime(.001, when + .3);
+    env(g, when, .1 * vel, .7); o1.connect(g); o2.connect(g2); g2.connect(g);
+    [o1, o2].forEach(x => { x.start(when); x.stop(when + .75); });
+  } else if (type === "kick") {                                // 가벼운 킥
+    const o = osc("sine", 140);
+    o.frequency.setValueAtTime(140, when); o.frequency.exponentialRampToValueAtTime(48, when + .12);
+    env(g, when, .32 * vel, .2); o.connect(g); o.start(when); o.stop(when + .22);
+  } else if (type === "hat") {                                 // 하이햇 펄스
+    const s = noise(), hp = AC.createBiquadFilter();
+    hp.type = "highpass"; hp.frequency.value = 7500;
+    env(g, when, .07 * vel, .05); s.connect(hp); hp.connect(g); s.start(when); s.stop(when + .07);
+  } else if (type === "clap") {                                // 손뼉
+    const s = noise(), bp = AC.createBiquadFilter();
+    bp.type = "bandpass"; bp.frequency.value = 1800; bp.Q.value = 1.2;
+    env(g, when, .09 * vel, .12); s.connect(bp); bp.connect(g); s.start(when); s.stop(when + .14);
+  }
+}
+function stopNotes() { live.forEach(o => { try { o.stop(); } catch (e) {} }); live = []; }
+function audioTick(t) {
+  if (!AC || !playing) return;
+  const now = AC.currentTime, ahead = t + .3;
+  for (const [nt, tp, f, v] of NOTES) if (nt >= schedT && nt < ahead && nt < DUR) voice(now + Math.max(0, nt - t), tp, f, v);
+  schedT = Math.max(schedT, ahead);
+  if (live.length > 900) live = live.slice(-400);
+}
+
+/* =========================================================
+   재생 제어
+   ========================================================= */
+let T = 0, playing = false, startPerf = 0, startT = 0, recorder = null, recording = false;
+const $ = id => document.getElementById(id);
+const seek = $("seek"), timeEl = $("time"), msg = $("msg");
+
+function setTime(t) {
+  T = clamp(t, 0, DUR); render(T);
+  seek.value = T.toFixed(2); timeEl.textContent = `${T.toFixed(2)} / ${DUR.toFixed(2)}`;
+}
+function play() {
+  initAudio(); AC.resume();
+  if (T >= DUR) setTime(0);
+  playing = true; startPerf = performance.now(); startT = T; schedT = T;
+  audioTick(T);
+  $("btnPlay").textContent = "⏸ 일시정지";
+  requestAnimationFrame(loop);
+}
+function pause() {
+  playing = false; stopNotes();
+  $("btnPlay").textContent = "▶ 재생";
+}
+function loop() {
+  if (!playing) return;
+  const t = startT + (performance.now() - startPerf) / 1000;
+  if (t >= DUR) {
+    setTime(DUR); pause();
+    if (recording) finishRecording();
+    return;
+  }
+  setTime(t); audioTick(t);
+  requestAnimationFrame(loop);
+}
+setInterval(() => { if (playing) audioTick(T); }, 50);
+
+$("btnPlay").onclick = () => { if (recording) return; playing ? pause() : play(); };
+$("btnRestart").onclick = () => { if (recording) return; const was = playing; pause(); setTime(0); if (was) play(); };
+seek.oninput = () => { if (recording) return; const was = playing; pause(); setTime(+seek.value); if (was) play(); };
+$("btnBgm").onclick = () => {
+  bgmOn = !bgmOn; $("btnBgm").textContent = bgmOn ? "♪ 배경음 ON" : "♪ 배경음 OFF";
+  if (bgmGain) bgmGain.gain.setTargetAtTime(bgmOn ? 1 : 0, AC.currentTime, .05);
+};
+const toggleUI = () => $("ui").classList.toggle("hidden");
+$("btnHide").onclick = toggleUI;
+window.addEventListener("keydown", e => {
+  if (e.key === "h" || e.key === "H" || e.key === "ㅗ") toggleUI();
+  else if (e.code === "Space") { e.preventDefault(); $("btnPlay").click(); }
+});
+
+/* =========================================================
+   MP4 저장 : captureStream(30) + MediaStreamDestination → MediaRecorder
+   video/mp4;codecs=avc1 우선, 미지원 시에만 WebM 폴백(안내 표시)
+   ========================================================= */
+function pickMime() {
+  const mp4 = ["video/mp4;codecs=avc1", 'video/mp4;codecs="avc1.640028,mp4a.40.2"', 'video/mp4;codecs="avc1.42E01E,mp4a.40.2"',
+               "video/mp4;codecs=avc1,mp4a.40.2", "video/mp4;codecs=avc1,opus", "video/mp4"];
+  for (const m of mp4) if (MediaRecorder.isTypeSupported(m)) return { mime: m, mp4: true };
+  for (const m of ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"])
+    if (MediaRecorder.isTypeSupported(m)) return { mime: m, mp4: false };
+  return null;
+}
+let chunks = [], recInfo = null;
+$("btnRec").onclick = async () => {
+  if (recording) return;
+  if (!window.MediaRecorder || !cv.captureStream) { msg.textContent = "이 브라우저는 영상 녹화를 지원하지 않습니다. 최신 Chrome/Edge에서 열어 주세요."; return; }
+  recInfo = pickMime();
+  if (!recInfo) { msg.textContent = "지원되는 녹화 형식이 없습니다."; return; }
+  msg.textContent = recInfo.mp4
+    ? `녹화 중… (${recInfo.mime}) 45초 동안 이 탭을 앞에 띄워 두세요.`
+    : "⚠ 이 브라우저는 MP4 녹화를 지원하지 않아 WebM으로 저장합니다. (MP4가 필요하면 최신 Chrome/Edge 사용) 녹화 중…";
+  pause(); initAudio(); await AC.resume(); setTime(0);
+  const vs = cv.captureStream(FPS);
+  const stream = new MediaStream([...vs.getVideoTracks(), ...recDest.stream.getAudioTracks()]);
+  chunks = [];
+  recorder = new MediaRecorder(stream, { mimeType: recInfo.mime, videoBitsPerSecond: 12_000_000, audioBitsPerSecond: 160_000 });
+  recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  recorder.onstop = () => {
+    const type = recInfo.mime.split(";")[0];
+    const blob = new Blob(chunks, { type });
+    const name = recInfo.mp4 ? FILE_NAME : FILE_NAME.replace(/\.mp4$/, ".webm");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    msg.textContent = `저장 완료: ${name} (${(blob.size / 1048576).toFixed(1)} MB)`;
+    recording = false; setButtons(false);
+    vs.getTracks().forEach(tr => tr.stop());
+  };
+  recording = true; setButtons(true);
+  recorder.onstart = () => play();               // 녹화 시작과 동시에 0.0초부터 재생
+  recorder.start(250);
+};
+function finishRecording() {
+  // 45.0초 마지막 프레임이 스트림에 실리도록 한 프레임 뒤 정지
+  setTimeout(() => { if (recorder && recorder.state !== "inactive") recorder.stop(); }, 1000 / FPS + 5);
+}
+function setButtons(dis) { ["btnPlay", "btnRestart", "btnRec"].forEach(id => $(id).disabled = dis); seek.disabled = dis; }
+
+/* ---------- 시작 : T=0 첫 프레임 즉시 표시 (?t=초 · ?ui=0 미리보기 지원) ---------- */
+(function boot() {
+  const q = new URLSearchParams(location.search);
+  if (q.get("ui") === "0") $("ui").classList.add("hidden");
+  setTime(q.has("t") ? +q.get("t") || 0 : 0);
+  document.documentElement.dataset.ready = "1";
+})();
+window.addEventListener("error", e => { document.documentElement.dataset.error = String(e.message); });
+</script>
+</body>
+</html>
