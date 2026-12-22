@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>묵언수학 EP.032-A · 리볼빙 10%의 함정</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #2a2623; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  #stage { height: 100vh; aspect-ratio: 9 / 16; max-width: 100vw; display: block; background: #F6F1E6; box-shadow: 0 0 40px rgba(0,0,0,.5); }
+  #ui { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(720px, 96vw);
+        background: rgba(30,28,26,.86); color: #F6F1E6; border-radius: 14px; padding: 10px 14px; box-sizing: border-box;
+        display: flex; flex-wrap: wrap; gap: 8px; align-items: center; z-index: 10; font-size: 14px; }
+  #ui.hidden { display: none; }
+  #ui button { background: #F6F1E6; color: #1E1C1A; border: 0; border-radius: 8px; padding: 7px 12px; font: inherit; font-weight: 700; cursor: pointer; }
+  #ui button:disabled { opacity: .45; cursor: default; }
+  #ui button.rec { background: #2B4C7E; color: #F6F1E6; }
+  #seek { flex: 1 1 100%; accent-color: #2B4C7E; }
+  #time { font-variant-numeric: tabular-nums; min-width: 92px; }
+  #msg { flex: 1 1 100%; font-size: 12px; opacity: .85; min-height: 1em; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1080" height="1920"></canvas>
+
+<!-- 캔버스 밖 오버레이 UI : 녹화본에 찍히지 않음 -->
+<div id="ui">
+  <input id="seek" type="range" min="0" max="30" step="0.01" value="0" aria-label="타임라인">
+  <button id="btnPlay">▶ 재생</button>
+  <button id="btnRestart">⏮ 처음으로</button>
+  <button id="btnBgm">♪ 배경음 ON</button>
+  <button id="btnHide">UI 숨김 (H)</button>
+  <button id="btnRec" class="rec">● 영상 저장 (.mp4)</button>
+  <span id="time">0.00 / 30.00</span>
+  <div id="msg"></div>
+</div>
+
+<script>
+"use strict";
+/* =========================================================
+   묵언수학 EP.032-A · 리볼빙 10%의 함정 (30.0초, 1080×1920, 30fps)
+   색 규칙 : 한지 #F6F1E6 · 먹 #1E1C1A · 쪽빛 #2B4C7E(낸 돈)
+            금색 #C89B3C(불어나 남은 빚 전용) · 단청 주황 #C84B31(낙관 전용)
+   ========================================================= */
+const W = 1080, H = 1920, DUR = 30.0, FPS = 30;
+const HANJI = "#F6F1E6", INK = "#1E1C1A", JJOK = "#2B4C7E", GOLD = "#C89B3C", DAN = "#C84B31";
+const FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+const FILE_NAME = "mookon-ep032a-revolving-shorts.mp4";
+
+/* 매달 100만 원 사용 · 10% 결제 · 연 18%(월 1.5%) 가정 — 대본 수치 (만 원) */
+const DEBT = [90, 173, 250, 320, 383, 442, 495, 543, 586, 625, 662, 699];
+const PAID = [10, 19, 28, 35, 42, 49, 55, 60, 65, 70, 74, 78];
+
+const cv = document.getElementById("stage");
+const ctx = cv.getContext("2d");
+
+/* ---------- 유틸 ---------- */
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const eout = k => 1 - Math.pow(1 - k, 3);
+const eback = k => { const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+/* 구간 [a,b] 동안 보이는 투명도 (페이드 f초) */
+const win = (t, a, b, f = .3) => Math.min(prog(t, a, a + f), 1 - prog(t, b - f, b));
+function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+/* ---------- 한지 질감 (1회 생성) ---------- */
+const paper = document.createElement("canvas");
+paper.width = W; paper.height = H;
+(function makePaper() {
+  const p = paper.getContext("2d"), r = rng(32);
+  p.fillStyle = HANJI; p.fillRect(0, 0, W, H);
+  for (let i = 0; i < 9000; i++) {            // 미세 반점
+    p.fillStyle = r() < .5 ? "rgba(120,100,70,0.05)" : "rgba(255,255,255,0.18)";
+    p.fillRect(r() * W, r() * H, 1 + r() * 2.2, 1 + r() * 2.2);
+  }
+  p.lineCap = "round";
+  for (let i = 0; i < 520; i++) {             // 닥나무 섬유
+    const x = r() * W, y = r() * H, len = 30 + r() * 120, a = r() * Math.PI * 2;
+    p.strokeStyle = `rgba(110,90,60,${0.03 + r() * 0.05})`;
+    p.lineWidth = .6 + r() * 1.1;
+    p.beginPath(); p.moveTo(x, y);
+    p.quadraticCurveTo(x + Math.cos(a + .6) * len * .5, y + Math.sin(a + .6) * len * .5, x + Math.cos(a) * len, y + Math.sin(a) * len);
+    p.stroke();
+  }
+  const g = p.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .75);
+  g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(80,60,30,0.10)");
+  p.fillStyle = g; p.fillRect(0, 0, W, H);
+  // 먹 테두리 (이중선)
+  p.strokeStyle = "rgba(30,28,26,0.55)"; p.lineWidth = 3; p.strokeRect(46, 46, W - 92, H - 92);
+  p.strokeStyle = "rgba(30,28,26,0.25)"; p.lineWidth = 1.5; p.strokeRect(60, 60, W - 120, H - 120);
+})();
+
+/* ---------- 글씨 ---------- */
+function text(str, x, y, size, color = INK, alpha = 1, opt = {}) {
+  if (alpha <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.font = `${opt.weight || 800} ${size}px ${FONT}`;
+  ctx.textAlign = opt.align || "center"; ctx.textBaseline = "middle";
+  if (opt.outline) { ctx.lineJoin = "round"; ctx.lineWidth = opt.outline; ctx.strokeStyle = INK; ctx.strokeText(str, x, y + (opt.dy || 0)); }
+  ctx.fillStyle = color; ctx.fillText(str, x, y + (opt.dy || 0));
+  ctx.restore();
+}
+/* 여러 색 조각을 한 줄로 [[글, 색, 테두리?], ...] */
+function rich(parts, cx, y, size, alpha = 1, weight = 800) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.font = `${weight} ${size}px ${FONT}`;
+  const ws = parts.map(p => ctx.measureText(p[0]).width), total = ws.reduce((a, b) => a + b, 0);
+  ctx.restore();
+  let x = cx - total / 2;
+  parts.forEach((p, i) => { text(p[0], x, y, size, p[1], alpha, { align: "left", weight, outline: p[2] || 0 }); x += ws[i]; });
+}
+/* 금색 글씨는 먹 테두리로 가독성 확보 */
+const G = (s) => [s, GOLD, 7];
+
+/* ---------- 막대 그래프 ---------- */
+const BASE_Y = 1470, CH_TOP = 640, X0 = 140, X1 = 960, SLOT = (X1 - X0) / 12;
+function bar(x, w, hPx, color, alpha) {
+  if (hPx <= 0.5 || alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha *= alpha;
+  ctx.fillStyle = color; ctx.fillRect(x, BASE_Y - hPx, w, hPx);
+  ctx.fillStyle = "rgba(255,255,255,0.16)"; ctx.fillRect(x + 4, BASE_Y - hPx + 4, w * .22, Math.max(0, hPx - 8));
+  ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.strokeRect(x, BASE_Y - hPx, w, hPx);
+  ctx.restore();
+}
+function axis(alpha, months = 12, tick = true) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha *= alpha;
+  ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(X0 - 30, BASE_Y); ctx.lineTo(X1 + 20, BASE_Y); ctx.stroke();
+  ctx.restore();
+  if (tick) for (let i = 0; i < months; i++) text(String(i + 1), X0 + SLOT * (i + .5), BASE_Y + 40, 30, INK, alpha * .65, { weight: 700 });
+}
+/* 각 달 막대: grow[i] 0~1, k = 픽셀/만원 */
+function drawBars(grow, k, alpha, hiIdx = -1, hiAmt = 0) {
+  for (let i = 0; i < 12; i++) {
+    const g = grow[i]; if (g <= 0) continue;
+    const cx = X0 + SLOT * (i + .5);
+    bar(cx - 26, 36, DEBT[i] * k * eout(g), GOLD, alpha);
+    bar(cx + 12, 16, PAID[i] * k * eout(g), JJOK, alpha);
+    if (i === hiIdx && hiAmt > 0) {
+      ctx.save(); ctx.globalAlpha = alpha * hiAmt * .5;
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 10;
+      ctx.strokeRect(cx - 34, BASE_Y - DEBT[i] * k - 8, 52, DEBT[i] * k + 8);
+      ctx.restore();
+    }
+  }
+}
+
+/* ---------- 장면별 데이터 ---------- */
+function chartState(t) {
+  const grow = new Array(12).fill(0);
+  let k = 1, alpha = 1;
+  if (t < 6) {                                 // S1 : 2초 만에 12달치 치솟기
+    k = 800 / 699;
+    for (let i = 0; i < 12; i++) grow[i] = prog(t, 3.0 + i * .1, 3.0 + i * .1 + .8);
+    alpha = 1 - prog(t, 5.65, 6.0);
+  } else if (t < 12) {                         // S2 : 1~3달째 (확대)
+    k = 4.0;
+    grow[0] = prog(t, 6.3, 7.1); grow[1] = prog(t, 8.3, 8.9); grow[2] = prog(t, 9.0, 9.9);
+  } else {                                     // S3 : 축소하며 6~12달째
+    k = lerp(4.0, 800 / 699, eio(prog(t, 12.0, 12.9)));
+    grow[0] = grow[1] = grow[2] = 1;
+    for (let i = 3; i < 6; i++) grow[i] = prog(t, 12.9 + (i - 3) * .4, 13.5 + (i - 3) * .4);
+    for (let i = 6; i < 12; i++) grow[i] = prog(t, 14.8 + (i - 6) * .15, 15.25 + (i - 6) * .15);
+    alpha = 1 - prog(t, 18.7, 19.0);
+  }
+  return { grow, k, alpha };
+}
+/* 현재 가장 최근에 자라는 달의 숫자(보간) */
+function readout(grow) {
+  let m = -1;
+  for (let i = 0; i < 12; i++) if (grow[i] > 0) m = i;
+  if (m < 0) return null;
+  const g = eout(grow[m]);
+  const pd = m ? DEBT[m - 1] : 0, pp = m ? PAID[m - 1] : 0;
+  return { month: m + 1, paid: Math.round(lerp(pp, PAID[m], g)), debt: Math.round(lerp(pd, DEBT[m], g)) };
+}
+
+/* ---------- S1 : 영수증 ---------- */
+function drawReceipt(t) {
+  const appear = 1 - prog(t, 2.6, 3.1);
+  if (appear <= 0) return;
+  const split = eback(prog(t, 1.0, 1.8));
+  const cx = 540, top = 700, w = 480, hTot = 600;
+  const hBlue = hTot * .1, hGold = hTot * .9;
+  const shrink = lerp(1, .2, eio(prog(t, 2.6, 3.1)));
+  ctx.save();
+  ctx.globalAlpha = appear;
+  ctx.translate(cx, top + hTot / 2); ctx.scale(shrink, shrink); ctx.translate(-cx, -(top + hTot / 2));
+  const fillA = prog(t, .9, 1.4);              // 흰 영수증 → 색 조각
+  const gap = split * 60, tilt = split * .05;
+  // 위 10% 조각 (쪽빛)
+  ctx.save(); ctx.translate(cx, top + hBlue / 2 - gap); ctx.rotate(-tilt);
+  paperPiece(-w / 2, -hBlue / 2, w, hBlue, JJOK, fillA, false, true);
+  if (fillA > .5) text("10만 · 낸 돈", 0, 2, 40, HANJI, (fillA - .5) * 2);
+  ctx.restore();
+  // 아래 90% 조각 (금색)
+  ctx.save(); ctx.translate(cx, top + hBlue + hGold / 2); ctx.rotate(tilt * .3);
+  paperPiece(-w / 2, -hGold / 2, w, hGold, GOLD, fillA, true, false);
+  const a1 = 1 - fillA;
+  // 영수증 내용 (흰 상태)
+  text("카드 영수증", 0, -hGold / 2 + 50, 40, INK, a1, { weight: 700 });
+  ctx.save(); ctx.globalAlpha *= a1; ctx.strokeStyle = "rgba(30,28,26,.35)"; ctx.setLineDash([10, 10]); ctx.lineWidth = 2;
+  for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-180, -60 + i * 50); ctx.lineTo(180, -60 + i * 50); ctx.stroke(); }
+  ctx.restore();
+  text("100만 원", 0, 170, 96, INK, a1);
+  text("90만 · 남은 빚", 0, 30, 56, GOLD, fillA, { outline: 7 });
+  ctx.restore();
+  ctx.restore();
+}
+function paperPiece(x, y, w, h, color, fillA, zigBottom, zigTop) {
+  ctx.beginPath();
+  const n = 12, zz = 14;
+  ctx.moveTo(x, y);
+  if (zigTop) ctx.lineTo(x + w, y); else for (let i = 1; i <= n; i++) ctx.lineTo(x + w * i / n, y + (i % 2 ? zz * .5 : 0));
+  ctx.lineTo(x + w, y + h);
+  if (zigBottom) for (let i = n - 1; i >= 0; i--) ctx.lineTo(x + w * i / n, y + h + (i % 2 ? zz : 0));
+  else for (let i = n - 1; i >= 0; i--) ctx.lineTo(x + w * i / n, y + h - (i % 2 ? zz * .5 : 0));
+  ctx.closePath();
+  ctx.fillStyle = "#FCFAF4"; ctx.fill();
+  ctx.save(); ctx.globalAlpha *= fillA; ctx.fillStyle = color; ctx.fill(); ctx.restore();
+  ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke();
+}
+
+/* ---------- 먹 화살표 (빚이 다음 달로 굴러감) ---------- */
+function carryArrows(t, k) {
+  const p = prog(t, 16.9, 17.9);
+  if (p <= 0) return;
+  ctx.save(); ctx.strokeStyle = INK; ctx.fillStyle = INK; ctx.lineWidth = 3; ctx.lineCap = "round";
+  for (let i = 0; i < 11; i++) {
+    const a = clamp(p * 11 - i);
+    if (a <= 0) continue;
+    const x1 = X0 + SLOT * (i + .5) - 8, y1 = BASE_Y - DEBT[i] * k - 10;
+    const x2 = X0 + SLOT * (i + 1.5) - 8, y2 = BASE_Y - DEBT[i + 1] * k - 10;
+    const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - 40;
+    ctx.globalAlpha = a * (1 - prog(t, 18.7, 19.0));
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(mx, my, x2, y2); ctx.stroke();
+    const ang = Math.atan2(y2 - my, x2 - mx);
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 14 * Math.cos(ang - .45), y2 - 14 * Math.sin(ang - .45));
+    ctx.lineTo(x2 - 14 * Math.cos(ang + .45), y2 - 14 * Math.sin(ang + .45)); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+/* 12달째 막대 분해 : 지난 빚(+이자) 위에 새 결제 90%가 겹쳐 쌓임 */
+function stackPulse(t, k) {
+  const p = prog(t, 17.2, 18.4);
+  if (p <= 0) return;
+  const cx = X0 + SLOT * 11.5, x = cx - 26;
+  const carried = DEBT[10] * 1.015 * .9, newPart = DEBT[11] - carried; // 이자 포함 이월분 / 새 결제분
+  const yTop = BASE_Y - DEBT[11] * k, yMid = BASE_Y - carried * k;
+  const a = (1 - prog(t, 18.7, 19.0));
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.setLineDash([12, 8]);
+  ctx.beginPath(); ctx.moveTo(x - 14, yMid); ctx.lineTo(x + 50, yMid); ctx.stroke();
+  ctx.setLineDash([]);
+  // 새로 얹히는 조각이 위에서 떨어지듯 반짝
+  const drop = eout(prog(t, 17.6, 18.2));
+  ctx.globalAlpha = a * (.35 + .35 * Math.sin(t * 9) ** 2) * drop;
+  ctx.fillStyle = "#FFF8E0"; ctx.fillRect(x, yTop, 36, newPart * k);
+  ctx.restore();
+}
+
+/* ---------- S4 : 저울 ---------- */
+function drawScale(t) {
+  const a = win(t, 19.0, 25.0, .4);
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a;
+  const px = 540, py = 900, half = 330;
+  const tiltT = prog(t, 20.3, 21.6);
+  const ang = .2 * (1 - Math.exp(-tiltT * 5) * Math.cos(tiltT * 14)) * (tiltT > 0 ? 1 : 0);
+  // 기둥과 받침
+  ctx.strokeStyle = INK; ctx.fillStyle = INK; ctx.lineCap = "round";
+  ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, 1420); ctx.stroke();
+  ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(px - 170, 1430); ctx.quadraticCurveTo(px, 1395, px + 170, 1430); ctx.stroke();
+  ctx.beginPath(); ctx.arc(px, py, 18, 0, Math.PI * 2); ctx.fill();
+  // 저울대
+  const lx = px - Math.cos(ang) * half, ly = py - Math.sin(ang) * half;
+  const rx = px + Math.cos(ang) * half, ry = py + Math.sin(ang) * half;
+  ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(rx, ry); ctx.stroke();
+  const pan = (x, y) => {
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 110, y + 240); ctx.moveTo(x, y); ctx.lineTo(x + 110, y + 240); ctx.stroke();
+    ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x - 140, y + 240); ctx.quadraticCurveTo(x, y + 290, x + 140, y + 240); ctx.stroke();
+    return y + 252;
+  };
+  const lb = pan(lx, ly), rb = pan(rx, ry);
+  const S = 58;
+  const block = (x, y, c, k) => {
+    if (k <= 0) return;
+    const yy = y - (1 - eout(k)) * 260;
+    ctx.save(); ctx.globalAlpha *= clamp(k * 3);
+    ctx.fillStyle = c; ctx.fillRect(x - S / 2, yy - S, S, S);
+    ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.strokeRect(x - S / 2, yy - S, S, S);
+    ctx.restore();
+  };
+  block(lx, lb, JJOK, prog(t, 19.5, 20.0));     // 10% : 쪽빛 1칸
+  const pos = [[-1, 0], [0, 0], [1, 0], [-1, 1], [0, 1], [1, 1], [-.5, 2], [.5, 2], [0, 3]];
+  pos.forEach(([c, r], i) => block(rx + c * (S + 4), rb - r * S, GOLD, prog(t, 19.9 + i * .08, 20.4 + i * .08)));
+  // 굴린다 : 금색 더미 둘레를 도는 먹 원 화살표
+  const rollA = prog(t, 21.6, 22.2);
+  if (rollA > 0) {
+    const cxr = rx, cyr = rb - 2 * S, R = 150, st = t * 2.4;
+    ctx.globalAlpha = a * rollA; ctx.lineWidth = 6; ctx.strokeStyle = INK;
+    ctx.beginPath(); ctx.arc(cxr, cyr, R, st, st + Math.PI * 1.55); ctx.stroke();
+    const e = st + Math.PI * 1.55, hx = cxr + R * Math.cos(e), hy = cyr + R * Math.sin(e), tg = e + Math.PI / 2;
+    ctx.beginPath(); ctx.moveTo(hx + 22 * Math.cos(tg), hy + 22 * Math.sin(tg));
+    ctx.lineTo(hx + 16 * Math.cos(tg + 2.2), hy + 16 * Math.sin(tg + 2.2));
+    ctx.lineTo(hx + 16 * Math.cos(tg - 2.2), hy + 16 * Math.sin(tg - 2.2)); ctx.closePath(); ctx.fillStyle = INK; ctx.fill();
+  }
+  ctx.restore();
+}
+
+/* ---------- S5 : 낙관 · 배지 ---------- */
+function seal(t) {
+  const p = prog(t, 29.25, 29.5);
+  if (p <= 0) return;
+  const s = lerp(1.8, 1, eout(p));
+  ctx.save(); ctx.translate(930, 1500); ctx.rotate(-.06); ctx.scale(s, s); ctx.globalAlpha = clamp(p * 2);
+  const r = rng(7);
+  ctx.fillStyle = DAN;
+  ctx.beginPath(); ctx.moveTo(-50, -60);
+  for (let i = 0; i <= 8; i++) ctx.lineTo(-50 + i * 12.5, -60 + (r() - .5) * 4);
+  for (let i = 0; i <= 8; i++) ctx.lineTo(50 + (r() - .5) * 4, -60 + i * 15);
+  for (let i = 8; i >= 0; i--) ctx.lineTo(-50 + i * 12.5, 60 + (r() - .5) * 4);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = HANJI; ctx.font = `900 40px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("묵", 0, -24); ctx.fillText("언", 0, 26);
+  for (let i = 0; i < 40; i++) { ctx.fillStyle = "rgba(246,241,230,0.55)"; ctx.fillRect(-48 + r() * 96, -58 + r() * 116, 2 + r() * 3, 2 + r() * 3); }
+  ctx.restore();
+}
+function badge(t) {
+  const a = prog(t, 29.0, 29.25);
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a;
+  const y = 1680 + (1 - eout(a)) * 30, w = 820, h = 96;
+  ctx.fillStyle = "rgba(30,28,26,0.92)";
+  roundRect(540 - w / 2, y - h / 2, w, h, 48); ctx.fill();
+  ctx.restore();
+  text("직접 풀어보기 → 고정댓글 '오분수학' 💧", 540, 1680 + (1 - eout(a)) * 30, 36, HANJI, a, { weight: 700 });
+}
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+/* 먹 번짐 원상 (S5 배경) */
+function enso(t) {
+  const p = eio(prog(t, 25.2, 26.6));
+  if (p <= 0) return;
+  ctx.save(); ctx.strokeStyle = INK; ctx.lineCap = "round";
+  const r = rng(3);
+  for (let i = 0; i < 18; i++) {
+    ctx.globalAlpha = .025 + r() * .03; ctx.lineWidth = 8 + r() * 30;
+    ctx.beginPath(); ctx.arc(540, 830, 420 + (r() - .5) * 26, -1.9, -1.9 + Math.PI * 1.82 * p * (.92 + r() * .08)); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* =========================================================
+   프레임 렌더 (시간 t 에 대해 결정적)
+   ========================================================= */
+function render(t) {
+  t = clamp(t, 0, DUR);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.drawImage(paper, 0, 0);
+
+  /* ---- S1 (0~6) : 첫 프레임부터 결론 ---- */
+  if (t < 6.05) {
+    const a = 1 - prog(t, 5.7, 6.0);
+    text("월 10만 원이라며?", 540, 250, 72, INK, a, { weight: 900 });           // T=0 즉시 표시
+    rich([["1년 뒤 빚 ", INK], G("700만 원")], 540, 370, 84, a, 900);
+    // 금색 붓 밑줄
+    ctx.save(); ctx.globalAlpha = a * .9; ctx.strokeStyle = GOLD; ctx.lineWidth = 10; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(560, 430); ctx.quadraticCurveTo(720, 444, 900, 428); ctx.stroke(); ctx.restore();
+    drawReceipt(t);
+  }
+
+  /* ---- 막대 그래프 (S1 끝 ~ S3) ---- */
+  if (t < 19.05) {
+    const st = chartState(t);
+    const axisA = t < 6 ? prog(t, 2.8, 3.2) * st.alpha : t < 12 ? prog(t, 6.0, 6.3) : st.alpha;
+    // 차트 상단 기준선 (S2 : 넘침 강조)
+    if (t >= 6 && t < 13) {
+      const over = prog(t, 9.6, 10.0);
+      const shake = over > 0 && t < 11 ? Math.sin(t * 60) * 4 * (1 - prog(t, 10, 11)) : 0;
+      ctx.save(); ctx.globalAlpha = .45 * (1 - prog(t, 12, 12.6)); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.setLineDash([16, 12]);
+      ctx.beginPath(); ctx.moveTo(X0 - 30, CH_TOP + shake); ctx.lineTo(X1 + 20, CH_TOP - shake); ctx.stroke(); ctx.restore();
+    }
+    axis(axisA);
+    const hi = t >= 15.6 && t < 16.9 ? 11 : (t >= 13.7 && t < 14.9 ? 5 : (t >= 9.8 && t < 12 ? 2 : -1));
+    drawBars(st.grow, st.k, st.alpha, hi, .5 + .5 * Math.sin(t * 7));
+    if (t >= 12) { carryArrows(t, st.k); stackPulse(t, st.k); }
+
+    // 숫자 판 (S2~S3)
+    if (t >= 6.2 && t < 16.9) {
+      const r = readout(st.grow);
+      if (r) {
+        const a = Math.min(prog(t, 6.3, 6.6), 1 - prog(t, 16.6, 16.9));
+        // 1덩어리 : 몇 달째
+        text(`${r.month}달째`, 540, 300, 96, INK, a, { weight: 900 });
+        // 2덩어리 : 낸 돈 (쪽빛)
+        rich([["낸 돈 ", INK], [`${r.paid}만`, JJOK]], 540, 1600, 68, a);
+        // 3덩어리 : 남은 빚 (금색)
+        rich([["남은 빚 ", INK], G(`${r.debt}만`)], 540, 1710, 76, a);
+        if (r.month === 12) text("거의 700만!", 540, 420, 56, GOLD, a * prog(t, 15.9, 16.2), { outline: 7 });
+      }
+    }
+    // 왜일까?
+    if (t >= 16.8) {
+      const a = Math.min(prog(t, 16.8, 17.1), 1 - prog(t, 18.7, 19.0));
+      text("왜일까?", 540, 300, 100, INK, a, { weight: 900 });
+      text("남은 빚에 이자가 붙고", 540, 1610, 60, INK, a * prog(t, 17.1, 17.4), { weight: 800 });
+      text("그 위에 새 결제가 매달 겹친다", 540, 1710, 60, INK, a * prog(t, 17.6, 17.9), { weight: 800 });
+    }
+  }
+
+  /* ---- S4 (19~25) : 핵심 한 줄 ---- */
+  if (t >= 19 && t < 25.05) {
+    const a = win(t, 19.0, 25.0, .4);
+    rich([["10%", JJOK], ["만 갚고,", INK]], 540, 290, 92, a * prog(t, 19.3, 19.7), 900);
+    rich([G("90%"), ["는 굴린다", INK]], 540, 420, 92, a * prog(t, 20.2, 20.6), 900);
+    drawScale(t);
+    text("※ 월 100만 원 · 연 18% 가정", 540, 1640, 32, INK, a * .8 * prog(t, 21.0, 21.4), { weight: 600 });
+  }
+
+  /* ---- S5 (25~30) : 참여 질문 · 예고 · 배지 · 낙관 ---- */
+  if (t >= 25) {
+    const a = prog(t, 25.1, 25.5);
+    enso(t);
+    text("당신이라면", 540, 760, 84, INK, a, { weight: 800 });
+    text("리볼빙 쓸까?", 540, 890, 112, INK, prog(t, 25.5, 25.9), { weight: 900 });
+    text("다음 편 · 리볼빙에서 빠져나오는 법", 540, 1260, 42, INK, .8 * win(t, 26.6, 29.0, .35), { weight: 700 });
+    badge(t);
+    seal(t);
+  }
+}
+
+/* =========================================================
+   배경음 : 5음계(궁·상·각·치·우) 합성 — Web Audio
+   ========================================================= */
+const PENTA = [261.63, 293.66, 329.63, 392.0, 440.0];       // 궁 상 각 치 우
+let AC = null, master, bgmGain, recDest, drone = null;
+let bgmOn = true;
+const NOTES = (function () {                                // 결정적 악보 [시간, 주파수, 세기]
+  const r = rng(1032), out = [];
+  const step = (t) => t < 6 ? 1.2 : t < 19 ? .6 : t < 25 ? 1.2 : 1.0;
+  let t = .25, idx = 0;
+  while (t < 28.6) {
+    idx = clamp(Math.round(idx + (r() * 4 - 2)), 0, 7);
+    const oct = idx >= 5 ? 2 : 1;
+    const f = PENTA[idx % 5] * oct * (t > 12 && t < 19 && r() < .3 ? .5 : 1);
+    out.push([t, f, t > 12 && t < 19 ? .9 : .7]);
+    if (r() < .25) out.push([t + .3, PENTA[(idx + 2) % 5], .45]);
+    t += step(t);
+  }
+  out.push([29.0, PENTA[0], 1], [29.0, PENTA[3], .6], [29.3, PENTA[0] * 2, .5]); // 궁으로 마무리
+  return out;
+})();
+function initAudio() {
+  if (AC) return;
+  AC = new (window.AudioContext || window.webkitAudioContext)();
+  master = AC.createGain(); master.gain.value = .55;
+  bgmGain = AC.createGain(); bgmGain.gain.value = bgmOn ? 1 : 0;
+  const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2600;
+  master.connect(lp); lp.connect(bgmGain); bgmGain.connect(AC.destination);
+  recDest = AC.createMediaStreamDestination();
+  bgmGain.connect(recDest);
+}
+function pluck(when, f, vel) {
+  const o1 = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), g2 = AC.createGain();
+  o1.type = "sine"; o1.frequency.value = f;
+  o2.type = "triangle"; o2.frequency.value = f * 2; g2.gain.value = .12;
+  g.gain.setValueAtTime(0, when);
+  g.gain.linearRampToValueAtTime(.16 * vel, when + .02);
+  g.gain.exponentialRampToValueAtTime(.0008, when + 2.2);
+  o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
+  o1.start(when); o2.start(when); o1.stop(when + 2.3); o2.stop(when + 2.3);
+  live.push(o1, o2);
+}
+let live = [], schedT = 0;
+function startDrone() {
+  stopDrone();
+  const g = AC.createGain(); g.gain.value = 0; g.connect(master);
+  const os = [130.81, 196.0].map((f, i) => { const o = AC.createOscillator(); o.type = "sine"; o.frequency.value = f; o.detune.value = i ? 3 : -3; o.connect(g); o.start(); return o; });
+  drone = { g, os };
+}
+function stopDrone() { if (!drone) return; drone.os.forEach(o => { try { o.stop(); } catch (e) {} }); drone.g.disconnect(); drone = null; }
+function stopNotes() { live.forEach(o => { try { o.stop(); } catch (e) {} }); live = []; }
+function audioTick(t) {                                     // 재생 중 주기 호출
+  if (!AC || !playing) return;
+  const now = AC.currentTime, ahead = t + .3;
+  for (const [nt, f, v] of NOTES) if (nt >= schedT && nt < ahead) pluck(now + Math.max(0, nt - t), f, v);
+  schedT = Math.max(schedT, ahead);
+  if (drone) {
+    const lvl = .05 * Math.min(prog(t, 0, 1.5) + .4, 1) * (1 - prog(t, 29.2, 30));
+    drone.g.gain.setTargetAtTime(lvl, now, .15);
+  }
+  if (live.length > 400) live = live.slice(-200);
+}
+
+/* =========================================================
+   재생 제어
+   ========================================================= */
+let T = 0, playing = false, startPerf = 0, startT = 0, recorder = null, recording = false;
+const $ = id => document.getElementById(id);
+const seek = $("seek"), timeEl = $("time"), msg = $("msg");
+
+function setTime(t) {
+  T = clamp(t, 0, DUR); render(T);
+  seek.value = T.toFixed(2); timeEl.textContent = `${T.toFixed(2)} / ${DUR.toFixed(2)}`;
+}
+function play() {
+  initAudio(); AC.resume();
+  if (T >= DUR) setTime(0);
+  playing = true; startPerf = performance.now(); startT = T; schedT = T;
+  startDrone(); audioTick(T);
+  $("btnPlay").textContent = "⏸ 일시정지";
+  requestAnimationFrame(loop);
+}
+function pause() {
+  playing = false; stopNotes(); stopDrone();
+  $("btnPlay").textContent = "▶ 재생";
+}
+function loop() {
+  if (!playing) return;
+  const t = startT + (performance.now() - startPerf) / 1000;
+  if (t >= DUR) {
+    setTime(DUR); pause();
+    if (recording) finishRecording();
+    return;
+  }
+  setTime(t); audioTick(t);
+  requestAnimationFrame(loop);
+}
+setInterval(() => { if (playing) audioTick(T); }, 50);
+
+$("btnPlay").onclick = () => { if (recording) return; playing ? pause() : play(); };
+$("btnRestart").onclick = () => { if (recording) return; const was = playing; pause(); setTime(0); if (was) play(); };
+seek.oninput = () => { if (recording) return; const was = playing; pause(); setTime(+seek.value); if (was) play(); };
+$("btnBgm").onclick = () => {
+  bgmOn = !bgmOn; $("btnBgm").textContent = bgmOn ? "♪ 배경음 ON" : "♪ 배경음 OFF";
+  if (bgmGain) bgmGain.gain.setTargetAtTime(bgmOn ? 1 : 0, AC.currentTime, .05);
+};
+const toggleUI = () => $("ui").classList.toggle("hidden");
+$("btnHide").onclick = toggleUI;
+window.addEventListener("keydown", e => {
+  if (e.key === "h" || e.key === "H" || e.key === "ㅗ") toggleUI();
+  else if (e.code === "Space") { e.preventDefault(); $("btnPlay").click(); }
+});
+
+/* =========================================================
+   MP4 저장 : captureStream(30) + MediaStreamDestination → MediaRecorder
+   ========================================================= */
+function pickMime() {
+  const mp4 = ['video/mp4;codecs="avc1.640028,mp4a.40.2"', 'video/mp4;codecs="avc1.42E01E,mp4a.40.2"',
+               "video/mp4;codecs=avc1,mp4a.40.2", "video/mp4;codecs=avc1,opus", "video/mp4;codecs=avc1", "video/mp4"];
+  for (const m of mp4) if (MediaRecorder.isTypeSupported(m)) return { mime: m, mp4: true };
+  for (const m of ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"])
+    if (MediaRecorder.isTypeSupported(m)) return { mime: m, mp4: false };
+  return null;
+}
+let chunks = [], recInfo = null;
+$("btnRec").onclick = async () => {
+  if (recording) return;
+  if (!window.MediaRecorder || !cv.captureStream) { msg.textContent = "이 브라우저는 영상 녹화를 지원하지 않습니다. 최신 Chrome/Edge에서 열어 주세요."; return; }
+  recInfo = pickMime();
+  if (!recInfo) { msg.textContent = "지원되는 녹화 형식이 없습니다."; return; }
+  msg.textContent = recInfo.mp4
+    ? `녹화 중… (${recInfo.mime}) 30초 동안 이 탭을 앞에 띄워 두세요.`
+    : "⚠ 이 브라우저는 MP4 녹화를 지원하지 않아 WebM으로 저장합니다. (MP4가 필요하면 최신 Chrome/Edge 사용) 녹화 중…";
+  pause(); initAudio(); await AC.resume(); setTime(0);
+  const vs = cv.captureStream(FPS);
+  const stream = new MediaStream([...vs.getVideoTracks(), ...recDest.stream.getAudioTracks()]);
+  chunks = [];
+  recorder = new MediaRecorder(stream, { mimeType: recInfo.mime, videoBitsPerSecond: 12_000_000, audioBitsPerSecond: 160_000 });
+  recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  recorder.onstop = () => {
+    const type = recInfo.mime.split(";")[0];
+    const blob = new Blob(chunks, { type });
+    const name = recInfo.mp4 ? FILE_NAME : FILE_NAME.replace(/\.mp4$/, ".webm");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    msg.textContent = `저장 완료: ${name} (${(blob.size / 1048576).toFixed(1)} MB)`;
+    recording = false; setButtons(false);
+    vs.getTracks().forEach(tr => tr.stop());
+  };
+  recording = true; setButtons(true);
+  recorder.onstart = () => play();               // 녹화 시작과 동시에 0.0초부터 재생
+  recorder.start(250);
+};
+function finishRecording() {
+  // 30.0초 마지막 프레임이 스트림에 실리도록 한 프레임 뒤 정지
+  setTimeout(() => { if (recorder && recorder.state !== "inactive") recorder.stop(); }, 1000 / FPS + 5);
+}
+function setButtons(dis) { ["btnPlay", "btnRestart", "btnRec"].forEach(id => $(id).disabled = dis); seek.disabled = dis; }
+
+/* ---------- 시작 : T=0 첫 프레임 즉시 표시 (?t=초 · ?ui=0 미리보기 지원) ---------- */
+(function boot() {
+  const q = new URLSearchParams(location.search);
+  if (q.get("ui") === "0") $("ui").classList.add("hidden");
+  setTime(q.has("t") ? +q.get("t") || 0 : 0);
+  document.documentElement.dataset.ready = "1";
+})();
+window.addEventListener("error", e => { document.documentElement.dataset.error = String(e.message); });
+</script>
+</body>
+</html>
