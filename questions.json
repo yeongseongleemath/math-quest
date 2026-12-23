@@ -558,7 +558,9 @@
   "sn1": {
    "type": "mc",
    "tag": "단가 비교",
+   "tag_en": "Comparing unit prices",
    "ctx": "마트에서 같은 두부를 이렇게 팝니다.",
+   "ctx_en": "A supermarket sells the same tofu two ways: ₩3,500 for a single block, or ₩9,900 for a pack of three.",
    "fig": {
     "kind": "notice",
     "title": "두부 코너",
@@ -568,22 +570,35 @@
     ]
    },
    "q": "묶음으로 사면 한 모에 얼마일까요?",
+   "q_en": "If you buy the pack, how much does each block cost?",
    "opts": [
     "3,000원",
     "3,300원",
     "3,500원",
     "9,900원"
    ],
+   "opts_en": [
+    "₩3,000",
+    "₩3,300",
+    "₩3,500",
+    "₩9,900"
+   ],
    "ans": 1,
    "hint": "9,900원을 3으로 나눠 보세요.",
+   "hint_en": "Try dividing ₩9,900 by 3.",
    "exp": "9,900 ÷ 3 = 3,300원. 낱개보다 한 모에 200원 쌉니다.",
+   "exp_en": "9,900 ÷ 3 = ₩3,300. That is ₩200 less per block than buying them singly.",
    "coach": "9,900원은 세 모 값입니다. 한 모 값은 3으로 나눕니다.",
-   "tip": "묶음 상품은 꼭 ‘한 개 값’으로 바꿔 비교해 보세요."
+   "coach_en": "₩9,900 is the price of three blocks. Divide by 3 to get the price of one.",
+   "tip": "묶음 상품은 꼭 ‘한 개 값’으로 바꿔 비교해 보세요.",
+   "tip_en": "With multi-packs, always work out the price of one item before you compare."
   },
   "sn2": {
    "type": "mc",
    "tag": "부가세",
+   "tag_en": "Value-added tax (VAT)",
    "ctx": "영수증에 합계만 보이고 공급가가 흐려졌습니다.",
+   "ctx_en": "On your restaurant receipt, only the total of ₩11,000 is readable. The price before tax and the 10% VAT have faded.",
    "fig": {
     "kind": "receipt",
     "title": "식당 영수증",
@@ -600,22 +615,35 @@
     "total": "11,000"
    },
    "q": "부가세 10%가 포함된 11,000원에서 원래 가격(공급가)은 얼마일까요?",
+   "q_en": "The ₩11,000 total includes 10% VAT. What was the price before tax?",
    "opts": [
     "9,900원",
     "10,000원",
     "10,100원",
     "1,000원"
    ],
+   "opts_en": [
+    "₩9,900",
+    "₩10,000",
+    "₩10,100",
+    "₩1,000"
+   ],
    "ans": 1,
    "hint": "공급가 × 1.1 = 11,000입니다.",
+   "hint_en": "Price before tax × 1.1 = 11,000.",
    "exp": "공급가 = 11,000 ÷ 1.1 = 10,000원, 부가세는 1,000원입니다.",
+   "exp_en": "Price before tax = 11,000 ÷ 1.1 = ₩10,000, and the VAT is ₩1,000.",
    "coach": "11,000원의 10%(1,100원)를 빼면 안 됩니다. 10%는 공급가 기준이라 1.1로 나눕니다.",
-   "tip": "영수증 합계를 1.1로 나누면 원래 가격이 나옵니다."
+   "coach_en": "Taking 10% of ₩11,000 (₩1,100) off the total won't work. The 10% is based on the price before tax, so divide by 1.1.",
+   "tip": "영수증 합계를 1.1로 나누면 원래 가격이 나옵니다.",
+   "tip_en": "Divide a receipt total by 1.1 to find the price before 10% VAT."
   },
   "sn3": {
    "type": "fill",
    "tag": "복용량",
+   "tag_en": "Medicine doses",
    "ctx": "약국에서 받은 약 봉투입니다.",
+   "ctx_en": "Here is your medicine packet from the pharmacy. It says: 3 times a day, 30 minutes after meals; 2 pills each time; 5 days' supply.",
    "fig": {
     "kind": "notice",
     "title": "약 봉투",
@@ -626,7 +654,9 @@
     ]
    },
    "q": "모두 몇 알을 받으셔야 맞을까요?",
+   "q_en": "How many pills should you have received in all?",
    "tpl": "3번 × 2알 × 5일 = □알",
+   "tpl_en": "3 times × 2 pills × 5 days = □ pills",
    "chips": [
     "10",
     "15",
@@ -637,14 +667,20 @@
     "30"
    ],
    "hint": "하루에 드시는 양부터 구해 보세요: 3번 × 2알",
+   "hint_en": "Start with the amount for one day: 3 times × 2 pills.",
    "exp": "하루 6알 × 5일 = 30알입니다.",
+   "exp_en": "6 pills a day × 5 days = 30 pills.",
    "coach": "15알은 한 번에 1알로 계산한 값입니다. 한 번에 2알씩입니다.",
-   "tip": "약 개수는 ‘하루 양 × 날수’로 확인하시면 됩니다."
+   "coach_en": "15 is what you get with 1 pill each time. The packet says 2 pills each time.",
+   "tip": "약 개수는 ‘하루 양 × 날수’로 확인하시면 됩니다.",
+   "tip_en": "To check your pill count, multiply the daily amount by the number of days."
   },
   "sn4": {
    "type": "slider",
    "tag": "인상률",
+   "tag_en": "Rate of increase",
    "ctx": "전기요금이 올라서 놀라셨지요.",
+   "ctx_en": "Your electricity bill has gone up, which may have come as a surprise. Last month it was ₩40,000, and this month it is ₩46,000.",
    "fig": {
     "kind": "table",
     "title": "전기요금 고지서",
@@ -664,6 +700,7 @@
     ]
    },
    "q": "지난달보다 대략 몇 % 올랐을까요?",
+   "q_en": "Roughly what percent did it go up from last month?",
    "range": {
     "min": 0,
     "max": 50,
@@ -673,14 +710,20 @@
    "ans": 15,
    "tol": 1,
    "hint": "오른 금액은 6,000원입니다. 이것을 지난달 금액으로 나눠 보세요.",
+   "hint_en": "The increase is ₩6,000. Divide that by last month's amount.",
    "exp": "6,000 ÷ 40,000 = 0.15, 즉 15% 올랐습니다.",
+   "exp_en": "6,000 ÷ 40,000 = 0.15, so it went up 15%.",
    "coach": "4,000원이 10%입니다. 6,000원은 그 1.5배입니다.",
-   "tip": "지난달 금액의 10%를 먼저 구해 두면 인상률이 바로 보입니다."
+   "coach_en": "₩4,000 is 10%. ₩6,000 is one and a half times that.",
+   "tip": "지난달 금액의 10%를 먼저 구해 두면 인상률이 바로 보입니다.",
+   "tip_en": "Work out 10% of last month's bill first, and the rate of increase is easy to see."
   },
   "sn5": {
    "type": "mc",
    "tag": "단위 환산",
+   "tag_en": "Converting units",
    "ctx": "안내문의 mg이 g으로 얼마인지 궁금하시지요.",
+   "ctx_en": "Medicine leaflets give amounts in mg, and you may wonder what that is in grams. This leaflet says: each pill contains 500 mg; take 2 pills at a time.",
    "fig": {
     "kind": "notice",
     "title": "복약 안내문",
@@ -690,17 +733,28 @@
     ]
    },
    "q": "한 번에 드시는 양은 몇 g일까요?",
+   "q_en": "How many grams do you take each time?",
    "opts": [
     "0.1g",
     "1g",
     "10g",
     "1,000g"
    ],
+   "opts_en": [
+    "0.1 g",
+    "1 g",
+    "10 g",
+    "1,000 g"
+   ],
    "ans": 1,
    "hint": "1g = 1,000mg입니다.",
+   "hint_en": "1 g = 1,000 mg.",
    "exp": "500mg × 2 = 1,000mg = 1g입니다.",
+   "exp_en": "500 mg × 2 = 1,000 mg = 1 g.",
    "coach": "1,000은 mg 단위 숫자입니다. g으로 바꾸려면 1,000으로 나눕니다.",
-   "tip": "mg을 g으로 바꿀 때는 1,000으로 나누시면 됩니다."
+   "coach_en": "1,000 is the number in mg. Divide by 1,000 to change it to grams.",
+   "tip": "mg을 g으로 바꿀 때는 1,000으로 나누시면 됩니다.",
+   "tip_en": "To change mg to g, divide by 1,000."
   },
   "ap0": {
    "type": "mc",
@@ -1026,7 +1080,9 @@
     "hint": "첫해에 오른 2,200원에서 다시 10%를 더해 보세요.",
     "hint_en": "Start from the first year's new price of ₩2,200 and add 10% once more.",
     "coach": "두 번째 10%는 이미 오른 2,200원 기준이라 2,400원보다 조금 더 됩니다.",
-    "coach_en": "The second 10% is based on the already higher price of ₩2,200, so the answer is a little more than ₩2,400."
+    "coach_en": "The second 10% is based on the already higher price of ₩2,200, so the answer is a little more than ₩2,400.",
+    "q": "지금 빵값은 얼마일까요?",
+    "q_en": "How much does the bread cost now?"
    }
   },
   "ac1": {
@@ -1179,6 +1235,7 @@
     "ans": 1,
     "exp": "평균은 33.5 ÷ 5 = 6.7억 원으로 한 채에 끌려갑니다. 중앙값 3.5억 원이 보통에 가깝습니다.",
     "exp_en": "The mean is 3,350 ÷ 5 = ₩670 million, pulled up by a single home. The median, ₩350 million, is closer to typical.",
+    "hint": "한 채의 큰 값이 평균을 얼마나 끌어올리는지 보세요.",
     "hint_en": "See how far one home's large value pulls up the mean."
    }
   },
@@ -1234,7 +1291,9 @@
   "e1": {
    "type": "mc",
    "tag": "기저율",
+   "tag_en": "Base rates",
    "ctx": "1,000명 중 10명이 걸리는 병이 있습니다. 검사는 병이 있으면 90%가 양성, 병이 없어도 10%는 양성이 나옵니다.",
+   "ctx_en": "A disease affects 10 out of every 1,000 people. The test comes back positive for 90% of people who have it, but also for 10% of people who don't. Out of 1,000 people, that means 9 of the 10 with the disease and 99 of the 990 without it test positive.",
    "fig": {
     "kind": "table",
     "title": "1,000명으로 세어 보기",
@@ -1257,18 +1316,29 @@
     ]
    },
    "q": "검사 결과가 양성일 때, 실제로 병이 있을 확률은 대략?",
+   "q_en": "If your result is positive, roughly how likely is it that you actually have the disease?",
    "opts": [
     "약 8%",
     "약 50%",
     "약 90%"
    ],
+   "opts_en": [
+    "About 8%",
+    "About 50%",
+    "About 90%"
+   ],
    "ans": 0,
    "hint": "양성은 모두 9 + 99 = 108명입니다. 이 중 실제 환자는 몇 명일까요?",
+   "hint_en": "There are 9 + 99 = 108 positive results in all. How many of those people are actually sick?",
    "exp": "양성 108명 중 실제 환자는 9명, 9 ÷ 108 ≈ 8.3%입니다. 드문 병일수록 오탐이 진짜를 압도합니다.",
+   "exp_en": "Only 9 of the 108 people who test positive are actually sick: 9 ÷ 108 ≈ 8.3%. The rarer the disease, the more false positives outnumber real cases.",
    "coach": "90%는 ‘환자가 양성 받을 확률’이지, ‘양성인 사람이 환자일 확률’이 아닙니다.",
+   "coach_en": "90% is the chance that a sick person tests positive, not the chance that a person who tests positive is sick.",
    "tip": "정확도 90% 검사도, 드문 병이면 양성 판정의 대부분이 오진일 수 있다.",
+   "tip_en": "Even with a 90% accurate test, most positives can be false alarms when the disease is rare.",
    "variant": {
     "ctx": "1,000명 중 20명이 걸리는 병. 검사는 병이 있으면 95% 양성, 없어도 5%는 양성이 나옵니다.",
+    "ctx_en": "A disease affects 20 out of every 1,000 people. The test comes back positive for 95% of people who have it, but also for 5% of people who don't. Out of 1,000 people, that means 19 of the 20 with the disease and 49 of the 980 without it test positive.",
     "fig": {
      "kind": "table",
      "title": "1,000명으로 세어 보기",
@@ -1295,28 +1365,49 @@
      "약 50%",
      "약 95%"
     ],
+    "opts_en": [
+     "About 28%",
+     "About 50%",
+     "About 95%"
+    ],
     "ans": 0,
     "hint": "양성은 19 + 49 = 68명입니다.",
+    "hint_en": "There are 19 + 49 = 68 positive results in all.",
     "exp": "19 ÷ 68 ≈ 27.9%. 정확도 95%여도 양성의 70% 이상이 오탐입니다.",
+    "exp_en": "19 ÷ 68 ≈ 27.9%. Even with 95% accuracy, more than 70% of the positives are false alarms.",
     "coach": "95%는 ‘환자가 양성 받을 확률’이지, ‘양성인 사람이 환자일 확률’이 아닙니다.",
-    "tip": "정확도 95% 검사도, 드문 병이면 양성 판정의 대부분이 오진일 수 있다."
+    "coach_en": "95% is the chance that a sick person tests positive, not the chance that a person who tests positive is sick.",
+    "tip": "정확도 95% 검사도, 드문 병이면 양성 판정의 대부분이 오진일 수 있다.",
+    "tip_en": "Even with a 95% accurate test, most positives can be false alarms when the disease is rare."
    }
   },
   "e2": {
    "type": "mc",
    "tag": "변화율의 기준",
+   "tag_en": "What the percentage is based on",
    "ctx": "주식이 월요일에 50% 오르고, 화요일에 50% 내렸습니다.",
+   "ctx_en": "A stock rose 50% on Monday and fell 50% on Tuesday.",
    "q": "처음 100만 원은 얼마가 됐을까요?",
+   "q_en": "If you started with ₩1,000,000, how much do you have now?",
    "opts": [
     "그대로 100만 원",
     "75만 원 (25% 손실)",
     "125만 원 (25% 이익)"
    ],
+   "opts_en": [
+    "Still ₩1,000,000",
+    "₩750,000 (a 25% loss)",
+    "₩1,250,000 (a 25% gain)"
+   ],
    "ans": 1,
    "hint": "월요일 종가 150만 원에서 50%를 빼 보세요.",
+   "hint_en": "Start from Monday's closing value of ₩1,500,000 and take off 50%.",
    "exp": "100 → 150 → 75만 원. 내릴 때의 기준이 커져서, 같은 %라도 손실이 더 큽니다.",
+   "exp_en": "₩1,000,000 → ₩1,500,000 → ₩750,000. The fall is measured from a bigger base, so the same percentage costs you more.",
    "coach": "+50%와 −50%는 기준이 달라서 서로 상쇄되지 않습니다.",
+   "coach_en": "+50% and −50% are based on different amounts, so they don't cancel out.",
    "tip": "50% 오르고 50% 내리면 원금이 아니라 25% 손해다.",
+   "tip_en": "Up 50% then down 50% doesn't bring you back to even. It leaves you with a 25% loss.",
    "post": {
     "kind": "bars",
     "title": "잔고 변화",
@@ -1337,16 +1428,44 @@
      ]
     ]
    },
+   "post_en": {
+    "kind": "bars",
+    "title": "How the balance changes",
+    "unit": " won",
+    "items": [
+     [
+      "Start",
+      1000000
+     ],
+     [
+      "Mon +50%",
+      1500000
+     ],
+     [
+      "Tue −50%",
+      750000,
+      1
+     ]
+    ]
+   },
    "variant": {
     "ctx": "코인이 하루 20% 오르고, 다음 날 20% 내렸습니다.",
+    "ctx_en": "A crypto coin rose 20% one day and fell 20% the next.",
     "opts": [
      "그대로 100만 원",
      "96만 원 (4% 손실)",
      "104만 원 (4% 이익)"
     ],
+    "opts_en": [
+     "Still ₩1,000,000",
+     "₩960,000 (a 4% loss)",
+     "₩1,040,000 (a 4% gain)"
+    ],
     "ans": 1,
     "hint": "첫날 종가 120만 원에서 20%를 빼 보세요.",
+    "hint_en": "Start from the first day's closing value of ₩1,200,000 and take off 20%.",
     "exp": "100 → 120 → 96만 원, 4% 손실입니다.",
+    "exp_en": "₩1,000,000 → ₩1,200,000 → ₩960,000, a 4% loss.",
     "post": {
      "kind": "bars",
      "title": "잔고 변화",
@@ -1367,45 +1486,93 @@
       ]
      ]
     },
+    "post_en": {
+     "kind": "bars",
+     "title": "How the balance changes",
+     "unit": " won",
+     "items": [
+      [
+       "Start",
+       1000000
+      ],
+      [
+       "+20%",
+       1200000
+      ],
+      [
+       "−20%",
+       960000,
+       1
+      ]
+     ]
+    },
     "coach": "+20%와 −20%는 기준이 달라서 서로 상쇄되지 않습니다.",
-    "tip": "20% 오르고 20% 내리면 원금이 아니라 4% 손해다."
+    "coach_en": "+20% and −20% are based on different amounts, so they don't cancel out.",
+    "tip": "20% 오르고 20% 내리면 원금이 아니라 4% 손해다.",
+    "tip_en": "Up 20% then down 20% doesn't bring you back to even. It leaves you with a 4% loss."
    }
   },
   "e3": {
    "type": "mc",
    "tag": "조합 직관",
+   "tag_en": "Intuition about pairs",
    "ctx": "회사 워크숍에 23명이 모였습니다.",
+   "ctx_en": "There are 23 people at a company workshop.",
    "q": "이 중 생일이 같은 두 사람이 있을 확률은 대략?",
+   "q_en": "Roughly how likely is it that at least two of them share a birthday?",
    "opts": [
     "약 6%",
     "약 50%",
     "약 90%"
    ],
+   "opts_en": [
+    "About 6%",
+    "About 50%",
+    "About 90%"
+   ],
    "ans": 1,
    "hint": "‘나와 같은 사람’이 아니라 ‘아무 두 사람’입니다. 23명이면 짝이 253쌍입니다.",
+   "hint_en": "It's not “someone who matches me” but “any two people”. With 23 people, there are 253 possible pairs.",
    "exp": "23명이면 가능한 짝이 253쌍이라 확률이 약 50.7%까지 올라갑니다. 생일 문제로 유명한 직관의 배신입니다.",
+   "exp_en": "With 23 people there are 253 possible pairs, which pushes the probability up to about 50.7%. This is the famous birthday problem, where intuition lets us down.",
    "coach": "6%쯤은 ‘나와 생일이 같은 사람’이 있을 확률(22/365)에 가깝습니다.",
+   "coach_en": "About 6% is closer to the chance that someone shares your own birthday (22/365).",
    "tip": "23명만 모여도 생일이 같은 두 사람이 있을 확률이 절반을 넘는다.",
+   "tip_en": "With just 23 people, there's a better-than-even chance that two share a birthday.",
    "variant": {
     "ctx": "40명이 듣는 강의실입니다.",
+    "ctx_en": "There are 40 people in a lecture room.",
     "opts": [
      "약 11%",
      "약 50%",
      "약 89%"
     ],
+    "opts_en": [
+     "About 11%",
+     "About 50%",
+     "About 89%"
+    ],
     "ans": 2,
     "hint": "40명이면 짝이 780쌍입니다.",
+    "hint_en": "With 40 people, there are 780 possible pairs.",
     "exp": "40명이면 약 89%입니다. 짝의 수가 사람 수보다 훨씬 빨리 늘어납니다.",
+    "exp_en": "With 40 people it's about 89%. The number of pairs grows much faster than the number of people.",
     "coach": "11%쯤은 ‘나와 생일이 같은 사람’이 있을 확률(39/365)입니다.",
-    "tip": "40명이 모이면 생일이 같은 두 사람이 있을 확률이 약 89%다."
+    "coach_en": "About 11% is the chance that someone shares your own birthday (39/365).",
+    "tip": "40명이 모이면 생일이 같은 두 사람이 있을 확률이 약 89%다.",
+    "tip_en": "With 40 people, there's about an 89% chance that two share a birthday."
    }
   },
   "e4": {
    "type": "fill",
    "tag": "상대 위험",
+   "tag_en": "Relative risk",
    "ctx": "‘이 음식은 질병 위험을 50% 높인다’는 기사가 났습니다. 원래 위험은 1만 명 중 2명입니다.",
+   "ctx_en": "A news article says, “This food raises your risk of disease by 50%.” The original risk is 2 in 10,000 people.",
    "q": "이 음식을 먹는 1만 명 중에서는 몇 명이 될까요?",
+   "q_en": "Out of 10,000 people who eat this food, how many would get the disease?",
    "tpl": "2명 × 1.5 = □명",
+   "tpl_en": "2 people × 1.5 = □ people",
    "chips": [
     "2",
     "3",
@@ -1416,12 +1583,18 @@
     "3"
    ],
    "hint": "‘50% 높인다’는 1.5배라는 뜻입니다.",
+   "hint_en": "“Raises by 50%” means 1.5 times as much.",
    "exp": "2명 → 3명. ‘50% 증가’는 상대 위험이라, 실제로는 1만 명 중 1명이 늘어난 것입니다.",
+   "exp_en": "2 people → 3 people. “Up 50%” is a relative risk. In real terms, it's 1 more person in 10,000.",
    "coach": "52명은 ‘50명이 늘었다’로 읽은 경우입니다. %는 원래 값 2명에 곱합니다.",
+   "coach_en": "52 comes from reading it as “50 more people”. The percentage applies to the original 2 people.",
    "tip": "‘위험 50% 증가’도 1만 명 중 2명이 3명 되는 정도일 수 있다.",
+   "tip_en": "A “50% higher risk” can simply mean going from 2 to 3 people in 10,000.",
    "variant": {
     "ctx": "‘이 습관은 위험을 30% 높인다’는 기사. 원래 위험은 1만 명 중 10명입니다.",
+    "ctx_en": "A news article says, “This habit raises your risk of disease by 30%.” The original risk is 10 in 10,000 people.",
     "tpl": "10명 × 1.3 = □명",
+    "tpl_en": "10 people × 1.3 = □ people",
     "chips": [
      "11",
      "13",
@@ -1432,41 +1605,60 @@
      "13"
     ],
     "hint": "‘30% 높인다’는 1.3배입니다.",
+    "hint_en": "“Raises by 30%” means 1.3 times as much.",
     "exp": "10명 → 13명. 1만 명 중 3명이 늘어난 것입니다.",
+    "exp_en": "10 people → 13 people. That's 3 more people in 10,000.",
     "coach": "40명은 ‘30명이 늘었다’로 읽은 경우입니다. %는 원래 값 10명에 곱합니다.",
-    "tip": "‘위험 30% 증가’도 1만 명 중 10명이 13명 되는 정도일 수 있다."
+    "coach_en": "40 comes from reading it as “30 more people”. The percentage applies to the original 10 people.",
+    "tip": "‘위험 30% 증가’도 1만 명 중 10명이 13명 되는 정도일 수 있다.",
+    "tip_en": "A “30% higher risk” can simply mean going from 10 to 13 people in 10,000.",
+    "q": "이 습관이 있는 1만 명 중에서는 몇 명이 될까요?",
+    "q_en": "Out of 10,000 people with this habit, how many would get the disease?"
    }
   },
   "e5": {
    "type": "slider",
    "tag": "기댓값",
+   "tag_en": "Expected value",
    "ctx": "1,000원짜리 복권. 1,000장 중 1장이 50만 원에 당첨되고, 나머지는 꽝입니다.",
+   "ctx_en": "A lottery ticket costs ₩1,000. One ticket in every 1,000 wins ₩500,000, and the rest win nothing.",
    "q": "한 장 살 때마다 평균적으로 돌려받는 돈은?",
+   "q_en": "On average, how much do you get back per ticket?",
    "range": {
     "min": 0,
     "max": 2000,
     "step": 50,
-    "unit": "원"
+    "unit": "원",
+    "unit_en": " won"
    },
    "ans": 500,
    "tol": 50,
    "hint": "50만 원 × 1/1,000을 계산해 보세요.",
+   "hint_en": "Work out ₩500,000 × 1/1,000.",
    "exp": "기댓값 = 500,000 × 1/1,000 = 500원. 1,000원을 내고 평균 500원을 돌려받는 셈입니다.",
+   "exp_en": "Expected value = 500,000 × 1/1,000 = ₩500. You pay ₩1,000 and get back ₩500 on average.",
    "coach": "당첨금이 커 보여도 확률을 곱하면 평균은 작습니다.",
+   "coach_en": "The prize may look big, but once you multiply by the probability, the average is small.",
    "tip": "1,000원짜리 복권의 기댓값은 500원 안팎이다.",
+   "tip_en": "The expected value of a ₩1,000 lottery ticket is only around ₩500.",
    "variant": {
     "ctx": "2,000원짜리 복권. 10,000장 중 1장이 1,000만 원에 당첨됩니다.",
+    "ctx_en": "A lottery ticket costs ₩2,000. One ticket in every 10,000 wins ₩10,000,000.",
     "range": {
      "min": 0,
      "max": 3000,
      "step": 50,
-     "unit": "원"
+     "unit": "원",
+     "unit_en": " won"
     },
     "ans": 1000,
     "tol": 100,
     "hint": "1,000만 원 × 1/10,000을 계산해 보세요.",
+    "hint_en": "Work out ₩10,000,000 × 1/10,000.",
     "exp": "10,000,000 × 1/10,000 = 1,000원. 2,000원을 내고 평균 1,000원을 돌려받습니다.",
-    "tip": "2,000원짜리 복권의 기댓값은 1,000원 안팎이다."
+    "exp_en": "10,000,000 × 1/10,000 = ₩1,000. You pay ₩2,000 and get back ₩1,000 on average.",
+    "tip": "2,000원짜리 복권의 기댓값은 1,000원 안팎이다.",
+    "tip_en": "The expected value of a ₩2,000 lottery ticket is only around ₩1,000."
    }
   },
   "w1": {
@@ -2007,8 +2199,11 @@
   "b1": {
    "type": "mc",
    "tag": "분수",
+   "tag_en": "Fractions",
    "ctx": "피자 한 판(8조각) 중 내가 3조각을 먹었어.",
+   "ctx_en": "A pizza is cut into 8 slices, and you ate 3 of them.",
    "q": "남은 피자는 전체의 얼마일까?",
+   "q_en": "What fraction of the pizza is left?",
    "opts": [
     "3/8",
     "5/8",
@@ -2017,14 +2212,20 @@
    ],
    "ans": 1,
    "hint": "전체 8조각 중 몇 조각이 남았는지 세어 봐.",
+   "hint_en": "Count how many of the 8 slices are left.",
    "exp": "남은 5조각 ÷ 전체 8조각 = 5/8",
-   "coach": "3/5는 먹은 것 ÷ 남은 것이야. 분모에는 언제나 전체!"
+   "exp_en": "5 slices left ÷ 8 slices in all = 5/8",
+   "coach": "3/5는 먹은 것 ÷ 남은 것이야. 분모에는 언제나 전체!",
+   "coach_en": "3/5 is the part you ate ÷ the part that's left. The whole always goes on the bottom!"
   },
   "b2": {
    "type": "fill",
    "tag": "소수와 분수",
+   "tag_en": "Decimals and fractions",
    "ctx": "생수병에 0.75L라고 적혀 있어.",
+   "ctx_en": "The label on a water bottle says 0.75 L.",
    "q": "0.75를 분수로 바꾸면?",
+   "q_en": "How do you write 0.75 as a fraction?",
    "tpl": "0.75 = □/4",
    "chips": [
     "1",
@@ -2036,14 +2237,20 @@
     "3"
    ],
    "hint": "0.25가 1/4이야. 0.75에는 0.25가 몇 번 들어갈까?",
+   "hint_en": "0.25 is 1/4. How many times does 0.25 fit into 0.75?",
    "exp": "0.25 = 1/4이니까 0.75 = 3/4",
-   "coach": "1/4 = 0.25를 블록 하나로 생각해 봐."
+   "exp_en": "0.25 = 1/4, so 0.75 = 3/4",
+   "coach": "1/4 = 0.25를 블록 하나로 생각해 봐.",
+   "coach_en": "Think of 1/4 = 0.25 as one building block."
   },
   "b3": {
    "type": "slider",
    "tag": "어림셈",
+   "tag_en": "Estimating",
    "ctx": "머릿속으로 빠르게 계산해 보자.",
+   "ctx_en": "Let's do some quick math in your head.",
    "q": "49 × 21은 대략 얼마쯤일까?",
+   "q_en": "About how much is 49 × 21?",
    "range": {
     "min": 0,
     "max": 2000,
@@ -2053,13 +2260,18 @@
    "ans": 1029,
    "tol": 80,
    "hint": "49는 50으로, 21은 20으로 바꿔서 곱해 봐.",
+   "hint_en": "Change 49 to 50 and 21 to 20, then multiply.",
    "exp": "50 × 20 = 1,000. 정확한 값 1,029와 거의 같아!",
-   "coach": "끝자리를 0으로 맞추면 암산이 쉬워져."
+   "exp_en": "50 × 20 = 1,000. That's really close to the exact answer, 1,029!",
+   "coach": "끝자리를 0으로 맞추면 암산이 쉬워져.",
+   "coach_en": "Rounding to numbers that end in 0 makes mental math easier."
   },
   "b4": {
    "type": "mc",
    "tag": "거스름돈",
+   "tag_en": "Making change",
    "ctx": "문구점에서 2만 원을 냈어.",
+   "ctx_en": "At the stationery store, you paid with ₩20,000. Your receipt says: 2 colored pencil sets ₩9,000, sketchbook ₩3,200, total ₩12,200.",
    "fig": {
     "kind": "receipt",
     "title": "문구점 영수증",
@@ -2076,23 +2288,37 @@
     "total": "12,200"
    },
    "q": "거스름돈은 얼마일까?",
+   "q_en": "How much change should you get?",
    "opts": [
     "7,200원",
     "7,800원",
     "8,800원",
     "12,200원"
    ],
+   "opts_en": [
+    "₩7,200",
+    "₩7,800",
+    "₩8,800",
+    "₩12,200"
+   ],
    "ans": 1,
    "hint": "20,000원에서 12,200원을 빼 봐.",
+   "hint_en": "Take ₩12,200 away from ₩20,000.",
    "exp": "20,000 − 12,200 = 7,800원. 더해서 20,000원이면 정답!",
-   "coach": "거스름돈 + 합계 = 낸 돈인지 확인해 봐."
+   "exp_en": "20,000 − 12,200 = ₩7,800. If your change and the total add up to ₩20,000, you've got it!",
+   "coach": "거스름돈 + 합계 = 낸 돈인지 확인해 봐.",
+   "coach_en": "Check that change + total = the money you paid."
   },
   "b5": {
    "type": "fill",
    "tag": "퍼센트",
+   "tag_en": "Percentages",
    "ctx": "60,000원짜리 운동화를 15% 할인한대.",
+   "ctx_en": "A pair of ₩60,000 sneakers is 15% off.",
    "q": "15%를 10%와 5%로 쪼개서 구해 볼까?",
+   "q_en": "Can you find 15% by splitting it into 10% and 5%?",
    "tpl": "60,000원의 15% = 6,000 + □",
+   "tpl_en": "15% of ₩60,000 = 6,000 + □",
    "chips": [
     "600",
     "1,500",
@@ -2103,8 +2329,11 @@
     "3,000"
    ],
    "hint": "10%는 6,000원. 5%는 그 절반이야.",
+   "hint_en": "10% is ₩6,000. 5% is half of that.",
    "exp": "10% = 6,000원, 5% = 3,000원 → 할인 9,000원",
-   "coach": "9,000은 할인 전체야. 빈칸은 5%만큼!"
+   "exp_en": "10% = ₩6,000 and 5% = ₩3,000 → ₩9,000 off",
+   "coach": "9,000은 할인 전체야. 빈칸은 5%만큼!",
+   "coach_en": "9,000 is the whole discount. The blank is just the 5% part!"
   },
   "m1": {
    "type": "fill",
@@ -2342,8 +2571,11 @@
   "h1": {
    "type": "mc",
    "tag": "다항식",
+   "tag_en": "Polynomials",
    "ctx": "인수분해 공식을 떠올려 보세요.",
+   "ctx_en": "Think back to the factoring formulas.",
    "q": "x³ − 1을 x − 1로 나눈 몫은?",
+   "q_en": "What is the quotient when x³ − 1 is divided by x − 1?",
    "opts": [
     "x² + x + 1",
     "x² − x + 1",
@@ -2352,30 +2584,48 @@
    ],
    "ans": 0,
    "hint": "a³ − b³ = (a − b)(a² + ab + b²)",
+   "hint_en": "a³ − b³ = (a − b)(a² + ab + b²)",
    "exp": "x³ − 1 = (x − 1)(x² + x + 1)",
-   "coach": "가운데 항의 부호는 +입니다."
+   "exp_en": "x³ − 1 = (x − 1)(x² + x + 1)",
+   "coach": "가운데 항의 부호는 +입니다.",
+   "coach_en": "The sign of the middle term is +."
   },
   "h2": {
    "type": "mc",
    "tag": "방정식과 부등식",
+   "tag_en": "Equations and inequalities",
    "ctx": "이차부등식을 풉니다.",
+   "ctx_en": "Let's solve a quadratic inequality.",
    "q": "x² − 4 < 0의 해는?",
+   "q_en": "What is the solution of x² − 4 < 0?",
    "opts": [
     "−2 < x < 2",
     "x < −2 또는 x > 2",
     "x < 2",
     "x > −2"
    ],
+   "opts_en": [
+    "−2 < x < 2",
+    "x < −2 or x > 2",
+    "x < 2",
+    "x > −2"
+   ],
    "ans": 0,
    "hint": "(x − 2)(x + 2) < 0",
+   "hint_en": "(x − 2)(x + 2) < 0",
    "exp": "두 근 −2와 2 사이에서 음수 → −2 < x < 2",
-   "coach": "부등호가 <이면 두 근의 ‘사이’입니다."
+   "exp_en": "The expression is negative between the roots −2 and 2 → −2 < x < 2",
+   "coach": "부등호가 <이면 두 근의 ‘사이’입니다.",
+   "coach_en": "When the sign is <, the solution lies between the two roots."
   },
   "h3": {
    "type": "mc",
    "tag": "경우의 수",
+   "tag_en": "Counting outcomes",
    "ctx": "5명 중 대표 1명, 부대표 1명을 뽑습니다.",
+   "ctx_en": "From a group of 5 people, you choose 1 president and 1 vice president.",
    "q": "뽑는 방법의 수는?",
+   "q_en": "How many ways are there to choose them?",
    "opts": [
     "10",
     "20",
@@ -2384,14 +2634,20 @@
    ],
    "ans": 1,
    "hint": "대표를 먼저 5가지로 뽑고, 부대표는 남은 4명 중에서.",
+   "hint_en": "There are 5 choices for president, then 4 people left to choose from for vice president.",
    "exp": "5 × 4 = 20 (순서가 있는 뽑기, ₅P₂)",
-   "coach": "10은 역할 구분 없이 2명 뽑는 조합(₅C₂)입니다."
+   "exp_en": "5 × 4 = 20 (order matters here: ₅P₂)",
+   "coach": "10은 역할 구분 없이 2명 뽑는 조합(₅C₂)입니다.",
+   "coach_en": "10 is the number of ways to pick 2 people without assigning roles (₅C₂)."
   },
   "h4": {
    "type": "fill",
    "tag": "지수와 로그",
+   "tag_en": "Exponents and logarithms",
    "ctx": "로그의 뜻을 떠올려 보세요.",
+   "ctx_en": "Think back to what a logarithm means.",
    "q": "값을 구하세요.",
+   "q_en": "Find the value.",
    "tpl": "log₂ 32 = □",
    "chips": [
     "4",
@@ -2403,14 +2659,20 @@
     "5"
    ],
    "hint": "2를 몇 번 곱하면 32가 될까요?",
+   "hint_en": "How many times do you multiply 2 to get 32?",
    "exp": "2⁵ = 32이므로 log₂ 32 = 5",
-   "coach": "16 = 2⁴입니다."
+   "exp_en": "2⁵ = 32, so log₂ 32 = 5",
+   "coach": "16 = 2⁴입니다.",
+   "coach_en": "16 = 2⁴."
   },
   "h5": {
    "type": "mc",
    "tag": "수열",
+   "tag_en": "Sequences",
    "ctx": "등차수열 3, 7, 11, …이 있습니다.",
+   "ctx_en": "Here is an arithmetic sequence: 3, 7, 11, …",
    "q": "10번째 항은?",
+   "q_en": "What is the 10th term?",
    "opts": [
     "39",
     "40",
@@ -2419,14 +2681,20 @@
    ],
    "ans": 0,
    "hint": "n번째 항 = 첫째항 + (n − 1) × 공차",
+   "hint_en": "nth term = first term + (n − 1) × common difference",
    "exp": "3 + 9 × 4 = 39",
-   "coach": "43은 n × 4로 계산한 값입니다. 공차는 n − 1번 더합니다."
+   "exp_en": "3 + 9 × 4 = 39",
+   "coach": "43은 n × 4로 계산한 값입니다. 공차는 n − 1번 더합니다.",
+   "coach_en": "43 comes from adding the common difference n times. It should be added only n − 1 times."
   },
   "h6": {
    "type": "mc",
    "tag": "확률과 통계",
+   "tag_en": "Probability and statistics",
    "ctx": "주머니에 빨간 공 3개, 파란 공 2개가 있습니다.",
+   "ctx_en": "A bag contains 3 red balls and 2 blue balls.",
    "q": "하나를 꺼낼 때 빨간 공일 확률은?",
+   "q_en": "If you draw one ball, what is the probability that it is red?",
    "opts": [
     "2/5",
     "3/5",
@@ -2435,30 +2703,48 @@
    ],
    "ans": 1,
    "hint": "전체 공은 5개입니다.",
+   "hint_en": "There are 5 balls in total.",
    "exp": "3 ÷ 5 = 3/5",
-   "coach": "1/2은 빨강·파랑 두 경우로 센 것입니다. 공 개수로 세세요."
+   "exp_en": "3 ÷ 5 = 3/5",
+   "coach": "1/2은 빨강·파랑 두 경우로 센 것입니다. 공 개수로 세세요.",
+   "coach_en": "1/2 comes from counting just two cases, red and blue. Count the balls instead."
   },
   "K3a": {
    "type": "mc",
    "tag": "방향 찾기",
+   "tag_en": "Finding directions",
    "ctx": "보물 지도에 ‘오른쪽으로 3칸, 위로 2칸’이라고 적혀 있어. 지금 오른쪽으로 1칸 왔어.",
+   "ctx_en": "The treasure map says “3 squares right, 2 squares up.” You've already gone 1 square right.",
    "q": "오른쪽으로 몇 칸 더 가야 할까?",
+   "q_en": "How many more squares to the right do you need to go?",
    "opts": [
     "1칸",
     "2칸",
     "3칸",
     "5칸"
    ],
+   "opts_en": [
+    "1 square",
+    "2 squares",
+    "3 squares",
+    "5 squares"
+   ],
    "ans": 1,
    "hint": "오른쪽으로 모두 3칸 가야 해. 이미 1칸 왔지?",
+   "hint_en": "You need to go 3 squares right in all. You've done 1 already!",
    "exp": "3 − 1 = 2, 오른쪽으로 2칸 더!",
-   "coach": "위로 가는 2칸은 아직 생각하지 않아도 돼."
+   "exp_en": "3 − 1 = 2, so go 2 more squares right!",
+   "coach": "위로 가는 2칸은 아직 생각하지 않아도 돼.",
+   "coach_en": "Don't worry about the 2 squares up just yet."
   },
   "K3b": {
    "type": "fill",
    "tag": "뛰어 세기",
+   "tag_en": "Skip counting",
    "ctx": "해적 선장은 한 걸음에 2칸씩 가. 보물은 10칸 떨어져 있어.",
+   "ctx_en": "The pirate captain moves 2 squares with every step. The treasure is 10 squares away!",
    "q": "몇 걸음이면 도착할까?",
+   "q_en": "How many steps will it take to get there?",
    "tpl": "10 ÷ 2 = □",
    "chips": [
     "4",
@@ -2470,14 +2756,20 @@
     "5"
    ],
    "hint": "2, 4, 6… 2씩 뛰어 세면서 10이 될 때까지 몇 번인지 세어 봐.",
+   "hint_en": "2, 4, 6… Skip count by 2s and see how many jumps it takes to reach 10.",
    "exp": "2씩 5번이면 10칸!",
-   "coach": "한 걸음에 2칸이니까 2씩 묶어서 세어 봐."
+   "exp_en": "5 jumps of 2 make 10 squares!",
+   "coach": "한 걸음에 2칸이니까 2씩 묶어서 세어 봐.",
+   "coach_en": "Each step is 2 squares, so count in groups of 2."
   },
   "K3c": {
    "type": "mc",
    "tag": "좌표",
+   "tag_en": "Coordinates",
    "ctx": "지도 칸에 (가로, 세로)로 이름을 붙였어. 보물 상자는 가로 4번째, 세로 3번째 칸에 있어.",
+   "ctx_en": "Every square on the map has a name: (across, up). The treasure chest is 4 across and 3 up.",
    "q": "보물 상자 칸의 이름은?",
+   "q_en": "What is the name of the treasure chest's square?",
    "opts": [
     "(3, 4)",
     "(4, 3)",
@@ -2486,24 +2778,39 @@
    ],
    "ans": 1,
    "hint": "앞에는 가로, 뒤에는 세로를 써.",
+   "hint_en": "Write the across number first, then the up number.",
    "exp": "(가로, 세로) = (4, 3)",
-   "coach": "순서가 바뀌면 전혀 다른 칸이 돼."
+   "exp_en": "(across, up) = (4, 3)",
+   "coach": "순서가 바뀌면 전혀 다른 칸이 돼.",
+   "coach_en": "Swap the order and you'll end up at a totally different square."
   },
   "K3d": {
    "type": "mc",
    "tag": "거꾸로 생각하기",
+   "tag_en": "Thinking backwards",
    "ctx": "보물을 찾으러 오는 길에 동쪽으로 5칸, 북쪽으로 2칸 왔어.",
+   "ctx_en": "To find the treasure, you went 5 squares east and 2 squares north.",
    "q": "출발점으로 돌아가려면?",
+   "q_en": "How do you get back to where you started?",
    "opts": [
     "동쪽 5칸, 북쪽 2칸",
     "서쪽 5칸, 남쪽 2칸",
     "서쪽 2칸, 남쪽 5칸",
     "동쪽 2칸, 남쪽 5칸"
    ],
+   "opts_en": [
+    "5 squares east, 2 squares north",
+    "5 squares west, 2 squares south",
+    "2 squares west, 5 squares south",
+    "2 squares east, 5 squares south"
+   ],
    "ans": 1,
    "hint": "왔던 길을 반대 방향으로 되돌아가면 돼. 동쪽의 반대는?",
+   "hint_en": "Go back the way you came, in the opposite directions. What's the opposite of east?",
    "exp": "동쪽↔서쪽, 북쪽↔남쪽. 서쪽 5칸, 남쪽 2칸!",
-   "coach": "칸 수는 그대로, 방향만 반대로 바꿔."
+   "exp_en": "East↔west, north↔south. Go 5 squares west and 2 squares south!",
+   "coach": "칸 수는 그대로, 방향만 반대로 바꿔.",
+   "coach_en": "Keep the number of squares the same. Just flip the directions."
   },
   "K4a": {
    "type": "mc",
@@ -2969,8 +3276,11 @@
   "T3a": {
    "type": "mc",
    "tag": "거듭제곱",
+   "tag_en": "Powers",
    "ctx": "컴퓨터에서 1KB는 2¹⁰바이트입니다.",
+   "ctx_en": "In computing, 1 KB is 2¹⁰ bytes.",
    "q": "2¹⁰은 얼마일까요?",
+   "q_en": "What is 2¹⁰?",
    "opts": [
     "100",
     "512",
@@ -2979,14 +3289,20 @@
    ],
    "ans": 3,
    "hint": "2⁵ = 32입니다. 2¹⁰ = 32 × 32.",
+   "hint_en": "2⁵ = 32, and 2¹⁰ = 32 × 32.",
    "exp": "32 × 32 = 1,024.",
-   "coach": "1,000에 가깝지만 정확히는 1,024입니다."
+   "exp_en": "32 × 32 = 1,024.",
+   "coach": "1,000에 가깝지만 정확히는 1,024입니다.",
+   "coach_en": "It's close to 1,000, but the exact value is 1,024."
   },
   "T3b": {
    "type": "fill",
    "tag": "분배법칙",
+   "tag_en": "Distributive property",
    "ctx": "괄호를 풀어 식을 정리합니다.",
+   "ctx_en": "Expand the brackets and simplify.",
    "q": "빈칸에 알맞은 수는?",
+   "q_en": "What number goes in the blank?",
    "tpl": "3(2x − 5) = 6x − □",
    "chips": [
     "2",
@@ -2998,14 +3314,20 @@
     "15"
    ],
    "hint": "3을 괄호 안의 두 항에 모두 곱합니다.",
+   "hint_en": "Multiply both terms inside the brackets by 3.",
    "exp": "3 × 2x = 6x, 3 × 5 = 15 → 6x − 15.",
-   "coach": "뒤 항에도 3을 곱해야 합니다."
+   "exp_en": "3 × 2x = 6x and 3 × 5 = 15 → 6x − 15.",
+   "coach": "뒤 항에도 3을 곱해야 합니다.",
+   "coach_en": "The second term has to be multiplied by 3 too."
   },
   "T3c": {
    "type": "mc",
    "tag": "정수 계산",
+   "tag_en": "Working with integers",
    "ctx": "기온이 −3℃에서 8℃ 올랐다가 다시 10℃ 내려갔습니다.",
+   "ctx_en": "The temperature was −3℃. It rose by 8℃, then fell by 10℃.",
    "q": "지금 기온은?",
+   "q_en": "What is the temperature now?",
    "opts": [
     "−5℃",
     "−1℃",
@@ -3014,14 +3336,20 @@
    ],
    "ans": 0,
    "hint": "−3 + 8을 먼저, 그다음 10을 빼세요.",
+   "hint_en": "Do −3 + 8 first, then subtract 10.",
    "exp": "−3 + 8 = 5, 5 − 10 = −5℃.",
-   "coach": "0을 지나 음수로 내려갑니다."
+   "exp_en": "−3 + 8 = 5, 5 − 10 = −5℃.",
+   "coach": "0을 지나 음수로 내려갑니다.",
+   "coach_en": "It drops past 0 into negative numbers."
   },
   "T3d": {
    "type": "mc",
    "tag": "소인수분해",
+   "tag_en": "Prime factorization",
    "ctx": "84를 소수들의 곱으로 나타냅니다.",
+   "ctx_en": "Write 84 as a product of prime numbers.",
    "q": "84의 소인수분해는?",
+   "q_en": "What is the prime factorization of 84?",
    "opts": [
     "2² × 3 × 7",
     "2 × 6 × 7",
@@ -3030,8 +3358,11 @@
    ],
    "ans": 0,
    "hint": "84를 2로 계속 나눠 보세요: 84 → 42 → 21.",
+   "hint_en": "Keep dividing 84 by 2: 84 → 42 → 21.",
    "exp": "84 = 2 × 2 × 3 × 7 = 2² × 3 × 7.",
-   "coach": "6, 4, 21은 소수가 아닙니다."
+   "exp_en": "84 = 2 × 2 × 3 × 7 = 2² × 3 × 7.",
+   "coach": "6, 4, 21은 소수가 아닙니다.",
+   "coach_en": "6, 4 and 21 are not prime numbers."
   },
   "T4a": {
    "type": "mc",
@@ -3498,55 +3829,93 @@
   "A3a": {
    "type": "mc",
    "tag": "대출 이자",
+   "tag_en": "Loan interest",
    "ctx": "1억 원을 연 4.8%로 빌려 매달 이자만 냅니다.",
+   "ctx_en": "You borrow ₩100 million at 4.8% a year and pay only the interest each month.",
    "q": "한 달 이자는 얼마일까요?",
+   "q_en": "How much interest do you pay per month?",
    "opts": [
     "4만 원",
     "40만 원",
     "48만 원",
     "480만 원"
    ],
+   "opts_en": [
+    "₩40,000",
+    "₩400,000",
+    "₩480,000",
+    "₩4,800,000"
+   ],
    "ans": 1,
    "hint": "1년 치 이자를 먼저 구한 뒤 12로 나누세요.",
+   "hint_en": "Work out a full year's interest first, then divide by 12.",
    "exp": "1억 × 4.8% = 480만 원, ÷ 12 = 40만 원.",
-   "coach": "연 이율을 그대로 쓰면 1년 치 이자가 됩니다. 한 달은 그 12분의 1입니다."
+   "exp_en": "₩100 million × 4.8% = ₩4,800,000, and ÷ 12 = ₩400,000.",
+   "coach": "연 이율을 그대로 쓰면 1년 치 이자가 됩니다. 한 달은 그 12분의 1입니다.",
+   "coach_en": "Using the annual rate as it is gives you a full year's interest. One month is a twelfth of that."
   },
   "A3b": {
    "type": "mc",
    "tag": "복리",
+   "tag_en": "Compound interest",
    "ctx": "1,000만 원을 연 5% 복리로 2년 맡깁니다.",
+   "ctx_en": "You deposit ₩10,000,000 for 2 years at 5% a year, compounded annually.",
    "q": "2년 뒤 금액은(세전)?",
+   "q_en": "How much will you have after 2 years, before tax?",
    "opts": [
     "1,100만 원",
     "1,102만 5천 원",
     "1,105만 원"
    ],
+   "opts_en": [
+    "₩11,000,000",
+    "₩11,025,000",
+    "₩11,050,000"
+   ],
    "ans": 1,
    "hint": "1년 뒤 1,050만 원. 2년째 이자는 1,050만 원의 5%입니다.",
+   "hint_en": "After 1 year you have ₩10,500,000. The second year's interest is 5% of ₩10,500,000.",
    "exp": "1,050만 × 1.05 = 1,102만 5천 원.",
-   "coach": "1,100만 원은 단리입니다. 복리는 이자에도 이자가 붙습니다."
+   "exp_en": "10,500,000 × 1.05 = ₩11,025,000.",
+   "coach": "1,100만 원은 단리입니다. 복리는 이자에도 이자가 붙습니다.",
+   "coach_en": "₩11,000,000 is simple interest. With compound interest, your interest earns interest too."
   },
   "A3c": {
    "type": "mc",
    "tag": "72의 법칙",
+   "tag_en": "Rule of 72",
    "ctx": "연 6% 복리로 굴리는 자금이 있습니다.",
+   "ctx_en": "You have money growing at 6% a year, compounded.",
    "q": "원금이 두 배가 되는 데 대략 몇 년 걸릴까요?",
+   "q_en": "Roughly how many years will it take to double?",
    "opts": [
     "약 6년",
     "약 12년",
     "약 17년",
     "약 20년"
    ],
+   "opts_en": [
+    "About 6 years",
+    "About 12 years",
+    "About 17 years",
+    "About 20 years"
+   ],
    "ans": 1,
    "hint": "72 ÷ 연이율(%)이 두 배가 되는 대략의 햇수입니다.",
+   "hint_en": "72 ÷ annual rate (%) gives the approximate number of years to double.",
    "exp": "72 ÷ 6 = 12년 (실제 약 11.9년).",
-   "coach": "100 ÷ 6 ≈ 17년은 단리일 때의 계산입니다."
+   "exp_en": "72 ÷ 6 = 12 years (about 11.9 in reality).",
+   "coach": "100 ÷ 6 ≈ 17년은 단리일 때의 계산입니다.",
+   "coach_en": "100 ÷ 6 ≈ 17 years is the answer for simple interest."
   },
   "A3d": {
    "type": "mc",
    "tag": "%와 %p",
+   "tag_en": "Percent vs. percentage points",
    "ctx": "적금 기본금리 3%에, 자동이체를 걸면 ‘+1%p 우대’를 준답니다.",
+   "ctx_en": "A savings plan has a base rate of 3%, and setting up automatic transfers earns you a bonus of 1 percentage point.",
    "q": "자동이체를 걸면 금리는?",
+   "q_en": "What is your rate with automatic transfers?",
    "opts": [
     "3.03%",
     "4%",
@@ -3554,68 +3923,115 @@
    ],
    "ans": 1,
    "hint": "%p(퍼센트포인트)는 그냥 더하는 단위입니다.",
+   "hint_en": "Percentage points are simply added on.",
    "exp": "3% + 1%p = 4%.",
-   "coach": "3.03%는 3%를 1% ‘늘린’ 값입니다. %와 %p는 다릅니다."
+   "exp_en": "3% + 1 percentage point = 4%.",
+   "coach": "3.03%는 3%를 1% ‘늘린’ 값입니다. %와 %p는 다릅니다.",
+   "coach_en": "3.03% is what you get by increasing 3% by 1%. Percent and percentage points are different things."
   },
   "A4a": {
    "type": "mc",
    "tag": "연속 변화",
+   "tag_en": "Back-to-back changes",
    "ctx": "10만 원짜리 상품 가격을 20% 올렸다가, 다시 20% 내렸습니다.",
+   "ctx_en": "The price of a ₩100,000 item was raised by 20%, then cut by 20%.",
    "q": "최종 가격은?",
+   "q_en": "What is the final price?",
    "opts": [
     "10만 원",
     "9만 6천 원",
     "10만 4천 원"
    ],
+   "opts_en": [
+    "₩100,000",
+    "₩96,000",
+    "₩104,000"
+   ],
    "ans": 1,
    "hint": "올린 가격 12만 원에서 20%를 빼 보세요.",
+   "hint_en": "Start from the raised price of ₩120,000 and take off 20%.",
    "exp": "12만 × 0.8 = 9만 6천 원.",
-   "coach": "같은 20%라도 기준 가격이 달라 제자리로 돌아오지 않습니다."
+   "exp_en": "120,000 × 0.8 = ₩96,000.",
+   "coach": "같은 20%라도 기준 가격이 달라 제자리로 돌아오지 않습니다.",
+   "coach_en": "Both changes are 20%, but they're based on different prices, so you don't end up back where you started."
   },
   "A4b": {
    "type": "mc",
    "tag": "단가 비교",
+   "tag_en": "Comparing unit prices",
    "ctx": "세제 A는 2L에 12,000원, B는 3L에 16,500원입니다.",
+   "ctx_en": "Detergent A costs ₩12,000 for 2 L, and detergent B costs ₩16,500 for 3 L.",
    "q": "1L당 더 싼 것은?",
+   "q_en": "Which is cheaper per liter?",
    "opts": [
     "A (1L당 6,000원)",
     "B (1L당 5,500원)",
     "같다"
    ],
+   "opts_en": [
+    "A (₩6,000 per liter)",
+    "B (₩5,500 per liter)",
+    "They're the same"
+   ],
    "ans": 1,
    "hint": "각각 가격을 L 수로 나누세요.",
+   "hint_en": "Divide each price by the number of liters.",
    "exp": "A 6,000원, B 5,500원 → B가 1L당 500원 쌉니다.",
-   "coach": "총액이 아니라 단위 가격으로 비교합니다."
+   "exp_en": "A is ₩6,000 and B is ₩5,500 → B is ₩500 cheaper per liter.",
+   "coach": "총액이 아니라 단위 가격으로 비교합니다.",
+   "coach_en": "Compare the unit price, not the total."
   },
   "A4c": {
    "type": "mc",
    "tag": "손익 판단",
+   "tag_en": "Weighing up the cost",
    "ctx": "27,000원짜리 상품을 담았습니다. 배송비 3,000원, 3만 원 이상이면 무료배송입니다. 4,000원짜리 양말을 함께 사면 무료배송이 됩니다.",
+   "ctx_en": "You have a ₩27,000 item in your cart. Shipping is ₩3,000, but it's free on orders of ₩30,000 or more. Adding a ₩4,000 pair of socks would get you free shipping.",
    "q": "양말을 추가할 때 실제로 더 내는 돈은?",
+   "q_en": "How much more do you actually pay if you add the socks?",
    "opts": [
     "0원",
     "1,000원",
     "4,000원"
    ],
+   "opts_en": [
+    "₩0",
+    "₩1,000",
+    "₩4,000"
+   ],
    "ans": 1,
    "hint": "추가 전 총 결제액과 추가 후 총 결제액을 비교하세요.",
+   "hint_en": "Compare the total you'd pay before and after adding them.",
    "exp": "추가 전 27,000 + 3,000 = 30,000원, 추가 후 31,000원 → 차이 1,000원.",
-   "coach": "배송비가 빠지는 것까지 함께 계산하세요."
+   "exp_en": "Before: 27,000 + 3,000 = ₩30,000. After: ₩31,000 → a difference of ₩1,000.",
+   "coach": "배송비가 빠지는 것까지 함께 계산하세요.",
+   "coach_en": "Remember to count the shipping fee you no longer pay."
   },
   "A4d": {
    "type": "mc",
    "tag": "실질 할인율",
+   "tag_en": "Real discount rate",
    "ctx": "10만 원 결제 시 ‘10% 즉시 할인’과 ‘10% 포인트 적립(다음 구매 때 사용)’ 중 고를 수 있습니다.",
+   "ctx_en": "On a ₩100,000 purchase, you can choose either 10% off right away or 10% back in points to use on your next purchase.",
    "q": "실질 할인율이 더 큰 것은?",
+   "q_en": "Which gives you the bigger real discount?",
    "opts": [
     "즉시 할인",
     "포인트 적립",
     "같다"
    ],
+   "opts_en": [
+    "10% off right away",
+    "10% back in points",
+    "They're the same"
+   ],
    "ans": 0,
    "hint": "포인트를 다 쓰면 결국 몇 원어치를 사고 얼마를 낸 셈일까요?",
+   "hint_en": "Once you've used up the points, how much have you bought in total, and how much have you paid?",
    "exp": "포인트는 11만 원어치에 10만 원을 낸 셈이라 약 9.1% 할인입니다.",
-   "coach": "포인트는 다음 구매까지 해야 가치가 생기고, 할인율도 조금 낮습니다."
+   "exp_en": "With points, you pay ₩100,000 for ₩110,000 worth of goods, which is a discount of about 9.1%.",
+   "coach": "포인트는 다음 구매까지 해야 가치가 생기고, 할인율도 조금 낮습니다.",
+   "coach_en": "Points are only worth something if you buy again, and the discount rate is slightly lower too."
   },
   "A5a": {
    "type": "mc",
@@ -3989,39 +4405,65 @@
   "P3a": {
    "type": "mc",
    "tag": "예금 이자",
+   "tag_en": "Deposit interest",
    "ctx": "100만 원을 연 3% 정기예금에 1년 넣으셨습니다.",
+   "ctx_en": "You put ₩1,000,000 into a fixed deposit at 3% a year for one year.",
    "q": "1년 뒤 이자는 얼마일까요? (세금 빼기 전)",
+   "q_en": "How much interest will you earn after one year, before tax?",
    "opts": [
     "3,000원",
     "3만 원",
     "30만 원"
    ],
+   "opts_en": [
+    "₩3,000",
+    "₩30,000",
+    "₩300,000"
+   ],
    "ans": 1,
    "hint": "100만 원의 1%는 1만 원입니다.",
+   "hint_en": "1% of ₩1,000,000 is ₩10,000.",
    "exp": "1만 원 × 3 = 3만 원.",
-   "coach": "3%는 100만 원의 100분의 3입니다."
+   "exp_en": "₩10,000 × 3 = ₩30,000.",
+   "coach": "3%는 100만 원의 100분의 3입니다.",
+   "coach_en": "3% means 3 hundredths of ₩1,000,000."
   },
   "P3b": {
    "type": "mc",
    "tag": "이자 세금",
+   "tag_en": "Tax on interest",
    "ctx": "이자 3만 원에서 세금 15.4%가 떼입니다.",
+   "ctx_en": "You earned ₩30,000 in interest, and 15.4% tax is taken off.",
    "q": "실제로 받으시는 이자는 대략?",
+   "q_en": "Roughly how much interest do you actually receive?",
    "opts": [
     "약 2만 5천 원",
     "약 2만 8천 원",
     "3만 원"
    ],
+   "opts_en": [
+    "About ₩25,000",
+    "About ₩28,000",
+    "₩30,000"
+   ],
    "ans": 0,
    "hint": "3만 원의 15%는 4,500원쯤입니다.",
+   "hint_en": "15% of ₩30,000 is about ₩4,500.",
    "exp": "3만 − 약 4,600원 ≈ 2만 5천 원.",
-   "coach": "통장에 찍히는 이자는 세금을 뺀 금액입니다."
+   "exp_en": "₩30,000 − about ₩4,600 ≈ ₩25,000.",
+   "coach": "통장에 찍히는 이자는 세금을 뺀 금액입니다.",
+   "coach_en": "The interest shown in your bankbook is the amount after tax."
   },
   "P3c": {
    "type": "fill",
    "tag": "연금 계산",
+   "tag_en": "Working out your pension",
    "ctx": "매달 연금 65만 원을 받으십니다.",
+   "ctx_en": "You receive a pension of ₩650,000 every month.",
    "q": "1년이면 모두 얼마일까요?",
+   "q_en": "How much does that come to in a year? (Count in units of ₩10,000, so ₩650,000 is 65.)",
    "tpl": "65만 × 12 = □만 원",
+   "tpl_en": "65 × 12 = □ (× ₩10,000)",
    "chips": [
     "650",
     "720",
@@ -4032,83 +4474,141 @@
     "780"
    ],
    "hint": "65 × 10 = 650, 65 × 2 = 130을 더해 보세요.",
+   "hint_en": "Try adding 65 × 10 = 650 and 65 × 2 = 130.",
    "exp": "650 + 130 = 780만 원.",
-   "coach": "12달을 10달과 2달로 나누면 쉽습니다."
+   "exp_en": "650 + 130 = 780, which is ₩7,800,000.",
+   "coach": "12달을 10달과 2달로 나누면 쉽습니다.",
+   "coach_en": "It is easier if you split 12 months into 10 months and 2 months."
   },
   "P3d": {
    "type": "mc",
    "tag": "수수료",
+   "tag_en": "Fees",
    "ctx": "200만 원을 보내는데 수수료가 0.5%라고 합니다.",
+   "ctx_en": "You are sending ₩2,000,000, and the transfer fee is 0.5%.",
    "q": "수수료는 얼마일까요?",
+   "q_en": "How much is the fee?",
    "opts": [
     "1,000원",
     "1만 원",
     "10만 원"
    ],
+   "opts_en": [
+    "₩1,000",
+    "₩10,000",
+    "₩100,000"
+   ],
    "ans": 1,
    "hint": "200만 원의 1%는 2만 원입니다. 0.5%는 그 절반입니다.",
+   "hint_en": "1% of ₩2,000,000 is ₩20,000. 0.5% is half of that.",
    "exp": "2만 원의 절반 = 1만 원.",
-   "coach": "0.5%는 1%의 절반입니다."
+   "exp_en": "Half of ₩20,000 = ₩10,000.",
+   "coach": "0.5%는 1%의 절반입니다.",
+   "coach_en": "0.5% is half of 1%."
   },
   "P4a": {
    "type": "mc",
    "tag": "복용 시간",
+   "tag_en": "Medicine times",
    "ctx": "8시간마다 드시는 약을 아침 7시에 처음 드셨습니다.",
+   "ctx_en": "You take a medicine every 8 hours, and you had the first dose at 7 in the morning.",
    "q": "다음 두 번은 몇 시일까요?",
+   "q_en": "What times are the next two doses?",
    "opts": [
     "오후 2시, 밤 10시",
     "오후 3시, 밤 11시",
     "오후 4시, 자정"
    ],
+   "opts_en": [
+    "2 PM and 10 PM",
+    "3 PM and 11 PM",
+    "4 PM and midnight"
+   ],
    "ans": 1,
    "hint": "7시에 8시간을 더하면 15시, 곧 오후 3시입니다.",
+   "hint_en": "Add 8 hours to 7:00 and you get 15:00, which is 3 PM.",
    "exp": "아침 7시 → 오후 3시 → 밤 11시.",
-   "coach": "12시가 넘으면 12를 빼서 오후 시각으로 읽으세요."
+   "exp_en": "7 AM → 3 PM → 11 PM.",
+   "coach": "12시가 넘으면 12를 빼서 오후 시각으로 읽으세요.",
+   "coach_en": "When the hour goes past 12, subtract 12 to read it as a PM time."
   },
   "P4b": {
    "type": "mc",
    "tag": "복용량",
+   "tag_en": "Medicine doses",
    "ctx": "하루 3번, 한 번에 1알씩 드시는 약이 42알 있습니다.",
+   "ctx_en": "You have 42 pills, and you take 1 pill 3 times a day.",
    "q": "며칠 드실 수 있을까요?",
+   "q_en": "How many days will they last?",
    "opts": [
     "12일",
     "14일",
     "21일"
    ],
+   "opts_en": [
+    "12 days",
+    "14 days",
+    "21 days"
+   ],
    "ans": 1,
    "hint": "하루에 몇 알 드시는지 먼저 생각해 보세요.",
+   "hint_en": "First, think about how many pills you take in a day.",
    "exp": "하루 3알, 42 ÷ 3 = 14일.",
-   "coach": "21일은 하루 2알씩 드실 때입니다."
+   "exp_en": "3 pills a day, so 42 ÷ 3 = 14 days.",
+   "coach": "21일은 하루 2알씩 드실 때입니다.",
+   "coach_en": "21 days would be right if you took 2 pills a day."
   },
   "P4c": {
    "type": "mc",
    "tag": "시각 계산",
+   "tag_en": "Working out the time",
    "ctx": "점심을 12시 40분에 다 드셨습니다. 약은 식후 30분에 드십니다.",
+   "ctx_en": "You finished lunch at 12:40 PM. You take your medicine 30 minutes after a meal.",
    "q": "약은 몇 시에 드시면 될까요?",
+   "q_en": "What time should you take it?",
    "opts": [
     "12시 70분",
     "1시 10분",
     "1시 30분"
    ],
+   "opts_en": [
+    "12:70 PM",
+    "1:10 PM",
+    "1:30 PM"
+   ],
    "ans": 1,
    "hint": "40분에 20분을 더하면 1시 정각입니다. 10분을 더 더하세요.",
+   "hint_en": "Add 20 minutes to 12:40 and it is exactly 1:00. Then add 10 more minutes.",
    "exp": "12시 40분 + 30분 = 1시 10분.",
-   "coach": "60분이 되면 다음 시로 넘어갑니다."
+   "exp_en": "12:40 + 30 minutes = 1:10 PM.",
+   "coach": "60분이 되면 다음 시로 넘어갑니다.",
+   "coach_en": "When the minutes reach 60, move on to the next hour."
   },
   "P4d": {
    "type": "mc",
    "tag": "단위 환산",
+   "tag_en": "Converting units",
    "ctx": "시럽을 한 번에 7.5mL 드셔야 하는데, 계량컵에는 5mL 눈금만 있습니다.",
+   "ctx_en": "You need to take 7.5 mL of syrup, but your measuring cup only has a 5 mL mark.",
    "q": "어떻게 재면 될까요?",
+   "q_en": "How can you measure it?",
    "opts": [
     "5mL 한 번",
     "5mL 한 번과 그 절반",
     "5mL 두 번"
    ],
+   "opts_en": [
+    "One 5 mL measure",
+    "One 5 mL measure plus half of another",
+    "Two 5 mL measures"
+   ],
    "ans": 1,
    "hint": "7.5는 5와 2.5로 나눌 수 있습니다.",
+   "hint_en": "7.5 can be split into 5 and 2.5.",
    "exp": "5 + 2.5(5의 절반) = 7.5mL.",
-   "coach": "5mL 두 번(10mL)은 너무 많습니다."
+   "exp_en": "5 + 2.5 (half of 5) = 7.5 mL.",
+   "coach": "5mL 두 번(10mL)은 너무 많습니다.",
+   "coach_en": "Two 5 mL measures (10 mL) would be too much."
   },
   "P5a": {
    "type": "mc",
