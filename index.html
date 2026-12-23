@@ -2034,15 +2034,15 @@ function fig(f,post){
       s+='<path d="M'+x+' 10h20l-2.5 26a3 3 0 0 1-3 2.6h-9a3 3 0 0 1-3-2.6z" fill="'+(fr?'var(--accent)':'none')+'" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><path d="M'+(x+20)+' 15h3a3.5 3.5 0 0 1 0 7h-3.6" fill="none" stroke="var(--ink)" stroke-width="1.6"/>';
       s+='<text x="'+(x+10)+'" y="56" text-anchor="middle" font-size="10" fill="'+(fr?'var(--accent)':'var(--muted)')+'" font-weight="'+(fr?700:400)+'">'+(fr?'무료':(i+1))+'</text>'; }
     return '<figure class="'+cls+'">'+cap+s+'</svg><p style="font-size:14px;color:var(--muted);margin-top:6px">'+esc(f.cap)+'</p></figure>'; }
-  if(f.kind==='stairs'){ const L=52,cw=19,H=40;
-    let s='<svg class="figsvg" viewBox="0 0 '+(L+12*cw+4)+' 128" role="img" aria-label="예금은 12개월 내내, 적금은 넣은 달부터 남은 개월만 이자가 붙음">';
-    s+='<text x="0" y="30" font-size="12" font-weight="700" fill="var(--ink)">예금</text><text x="0" y="88" font-size="12" font-weight="700" fill="var(--ink)">적금</text>';
+  if(f.kind==='stairs'){ const L=52,cw=19,H=40,en=LANG==='en';
+    let s='<svg class="figsvg" viewBox="0 0 '+(L+12*cw+4)+' 128" role="img" aria-label="'+(en?'The deposit earns interest for all 12 months; each installment earns only for the months left':'예금은 12개월 내내, 적금은 넣은 달부터 남은 개월만 이자가 붙음')+'">';
+    s+='<text x="0" y="30" font-size="12" font-weight="700" fill="var(--ink)">'+(en?'Deposit':'예금')+'</text><text x="0" y="88" font-size="12" font-weight="700" fill="var(--ink)">'+(en?'Monthly':'적금')+'</text>';
     for(let i=0;i<12;i++){ const x=L+i*cw;
       s+='<rect x="'+x+'" y="'+(42-H)+'" width="'+(cw-3)+'" height="'+H+'" fill="var(--accent)"/>';
       const h=H*(12-i)/12; s+='<rect x="'+x+'" y="'+(100-h)+'" width="'+(cw-3)+'" height="'+h+'" fill="var(--muted)" opacity=".55"/>';
-      if(i%3===0||i===11) s+='<text x="'+(x+(cw-3)/2)+'" y="116" text-anchor="middle" font-size="10" fill="var(--muted)">'+(i+1)+'월</text>'; }
+      if(i%3===0||i===11) s+='<text x="'+(x+(cw-3)/2)+'" y="116" text-anchor="middle" font-size="10" fill="var(--muted)">'+(en?'M'+(i+1):(i+1)+'월')+'</text>'; }
     s+='<line x1="'+L+'" x2="'+(L+12*cw)+'" y1="42.5" y2="42.5" stroke="var(--ink)"/><line x1="'+L+'" x2="'+(L+12*cw)+'" y1="100.5" y2="100.5" stroke="var(--ink)"/>';
-    return '<figure class="'+cls+'">'+cap+s+'</svg><p style="font-size:14px;color:var(--muted);margin-top:6px">막대 높이 = 이자가 붙는 개월 수. 적금은 평균 6.5개월로 예금의 절반 남짓입니다.</p></figure>'; }
+    return '<figure class="'+cls+'">'+cap+s+'</svg><p style="font-size:14px;color:var(--muted);margin-top:6px">'+(en?'Bar height = months of interest earned. Installments average 6.5 months, a little over half of the deposit.':'막대 높이 = 이자가 붙는 개월 수. 적금은 평균 6.5개월로 예금의 절반 남짓입니다.')+'</p></figure>'; }
   if(f.kind==='axis'){ const span=f.max-f.min, ticks=[]; for(let v=f.max;v>=f.min;v-=2) ticks.push(v);
     return '<figure class="'+cls+'">'+cap+'<div class="plot"><div class="ax">'+ticks.map(v=>'<span>'+v+'</span>').join('')+'</div>'+f.bars.map((b,i)=>'<div class="c"><div class="b'+(i?' hl':'')+'" style="height:'+((b[1]-f.min)/span*100)+'%">'+b[1]+'</div></div>').join('')+'</div><div class="labs">'+f.bars.map(b=>'<span>'+esc(b[0])+'</span>').join('')+'</div><div class="warnline">'+esc(f.note)+'</div></figure>'; }
   return '';
@@ -2795,12 +2795,12 @@ function weekSection(p){
   const mine=Object.entries(myWeek(p)).filter(x=>Q[x[0]]).sort((a,b)=>b[1]-a[1]), sh=shared(S.aud), pool=poolIds(p);
   const best=sh.list.filter(x=>pool.has(x[0])).slice(0,5);
   let h='<section class="sec"><p class="eyebrow">'+_t('wks_e',weekOf(today()).slice(5).replace('-','/'))+'</p>';
-  h+=mine.length?'<ul class="list">'+mine.map(x=>'<li class="wt"><span style="color:var(--ink);font-weight:500">'+esc(_q(Q[x[0]],'q'))+'<small>'+esc(Q[x[0]].tag)+'</small></span><span>'+_t('times',x[1])+'</span></li>').join('')+'</ul>':'<p class="fine">'+_t('wks_none')+'</p>';
+  h+=mine.length?'<ul class="list">'+mine.map(x=>'<li class="wt"><span style="color:var(--ink);font-weight:500">'+esc(_q(Q[x[0]],'q'))+'<small>'+esc(_q(Q[x[0]],'tag'))+'</small></span><span>'+_t('times',x[1])+'</span></li>').join('')+'</ul>':'<p class="fine">'+_t('wks_none')+'</p>';
   h+='</section><section class="sec"><p class="eyebrow">'+_t('wks_all')+'</p>';
   if(sh.off) h+='<p class="fine">'+_t('wks_off')+'</p>';
   else if(!sh.ready) h+='<p class="fine">'+_t('loading')+'</p>';
   else if(sh.late||sh.err) h+='<p class="fine">'+_t('wks_err')+'</p>';
-  else h+=best.length?'<ul class="list">'+best.map((x,i)=>'<li class="wt"><span style="color:var(--ink);font-weight:500">'+(i+1)+'. '+esc(_q(Q[x[0]],'q'))+'<small>'+esc(Q[x[0]].tag)+'</small></span><span>'+_t('people',x[2])+'</span></li>').join('')+'</ul>':'<p class="fine">'+_t('wks_empty',AUD[S.aud].name)+'</p>';
+  else h+=best.length?'<ul class="list">'+best.map((x,i)=>'<li class="wt"><span style="color:var(--ink);font-weight:500">'+(i+1)+'. '+esc(_q(Q[x[0]],'q'))+'<small>'+esc(_q(Q[x[0]],'tag'))+'</small></span><span>'+_t('people',x[2])+'</span></li>').join('')+'</ul>':'<p class="fine">'+_t('wks_empty',AUD[S.aud].name)+'</p>';
   return h+'<p class="fine" style="margin-top:10px">'+_t('wks_priv')+'</p></section>';
 }
 function vReview(){
@@ -2808,8 +2808,8 @@ function vReview(){
   return top()+'<main class="wrap page"><section class="sec"><h1 class="h1">'+_t('tab_review')+'</h1><p class="lead">'+_t('rv_p')+'</p>'+
    '<div style="margin-top:20px"><button class="btn" data-act="review" '+(p.wrong.length?'':'disabled')+'>'+_t('rv_btn')+(p.wrong.length?_t('rv_cnt',Math.min(3,p.wrong.length)):'')+'</button></div></section>'+
    weekSection(p)+
-   '<section class="sec"><p class="eyebrow">'+_t('weak')+'</p>'+(tags.length?'<ul class="list">'+tags.map(t=>'<li class="wt"><b>'+esc(t[0])+'</b><span>'+_t('weak_n',t[1])+'</span></li>').join('')+'</ul>':'<p class="fine">'+_t('weak_none')+'</p>')+'</section>'+
-   '<section class="sec"><p class="eyebrow">'+_t('notebook')+'</p>'+(p.wrong.length?'<ul class="list">'+p.wrong.slice().reverse().map(id=>'<li><small>'+esc(Q[id].tag)+'</small>'+esc(_q(Q[id],'q'))+'</li>').join('')+'</ul>':'<p class="fine">'+_t('nb_none')+'</p>')+'</section></main>'+tabs();
+   '<section class="sec"><p class="eyebrow">'+_t('weak')+'</p>'+(tags.length?'<ul class="list">'+tags.map(t=>'<li class="wt"><b>'+esc(tagName(t[0]))+'</b><span>'+_t('weak_n',t[1])+'</span></li>').join('')+'</ul>':'<p class="fine">'+_t('weak_none')+'</p>')+'</section>'+
+   '<section class="sec"><p class="eyebrow">'+_t('notebook')+'</p>'+(p.wrong.length?'<ul class="list">'+p.wrong.slice().reverse().map(id=>'<li><small>'+esc(_q(Q[id],'tag'))+'</small>'+esc(_q(Q[id],'q'))+'</li>').join('')+'</ul>':'<p class="fine">'+_t('nb_none')+'</p>')+'</section></main>'+tabs();
 }
 /* ── 기록 */
 function vRecord(){
@@ -2859,22 +2859,24 @@ function isRight(q){
   if(q.type==='fill'){ let a=L.fill.map(i=>q.chips[i]),b=q.ans.slice(); if(q.any){a.sort();b.sort();} return a.join('|')===b.join('|'); }
   return Math.abs(L.val-q.ans)<=q.tol;
 }
-const ansText=q=>q.type==='mc'?_q(q,'opts')[q.ans]:q.type==='fill'?q.ans.join(', '):fmt(q.ans)+q.range.unit;
+/* 기록에는 한국어 tag를 그대로 저장하고, 보여 줄 때만 같은 tag를 쓰는 문항의 tag_en으로 바꾼다 */
+const tagName=t=>{ const q=LANG==='en'&&Object.values(Q).find(x=>x.tag===t&&x.tag_en); return q?q.tag_en:t; };
+const ansText=q=>q.type==='mc'?_q(q,'opts')[q.ans]:q.type==='fill'?q.ans.join(', '):fmt(q.ans)+_q(q.range,'unit');
 function answerUI(q){
   const ph=L.phase, lock=ph!=='answer', show=ph==='reveal'||ph==='right';
   if(q.type==='mc'){ const ks=theme()==='classic'?['①','②','③','④']:['1','2','3','4'];
     return '<div class="opts" role="radiogroup" aria-label="'+_t('opts_aria')+'">'+_q(q,'opts').map((o,i)=>{ let c='';
       if(show&&i===q.ans&&(ph==='reveal'||i===L.sel)) c='ok'; else if((ph==='reveal'||ph==='wrong')&&i===L.sel) c='no';
       return '<button class="opt '+c+'" role="radio" aria-checked="'+(i===L.sel&&!c)+'" data-act="opt" data-i="'+i+'" '+(lock?'disabled':'')+'><span class="k">'+ks[i]+'</span><span>'+esc(o)+'</span></button>'; }).join('')+'</div>'; }
-  if(q.type==='fill'){ const parts=q.tpl.split('□'); let h='';
+  if(q.type==='fill'){ const parts=_q(q,'tpl').split('□'); let h='';
     parts.forEach((pt,i)=>{ if(i<parts.length-1){ const ci=L.fill[i]; let v=ci==null?'':q.chips[ci], c=ci==null?'':'f';
         if(ph==='right') c='ok'; if(ph==='wrong') c='no'; if(ph==='reveal'){ v=q.ans[i]; c='ok'; }
         h+='<span class="g">'+esc(pt)+'<button class="blank '+c+'" data-act="blank" data-i="'+i+'" aria-label="'+_t('blank_aria',(i+1))+'" '+(lock?'disabled':'')+'>'+esc(v)+'</button></span>​';
       } else if(pt) h=h.replace(/<\/span>​$/,esc(pt)+'</span>'); });
     return '<div class="eq">'+h+'</div><div class="chipset">'+q.chips.map((c,i)=>'<button class="tok" data-act="tok" data-i="'+i+'" '+(lock||L.fill.includes(i)?'disabled':'')+'>'+esc(c)+'</button>').join('')+'</div>'; }
-  const r=q.range, pc=(L.val-r.min)/(r.max-r.min)*100;
-  return '<div class="est"><output id="sv">'+fmt(L.val)+'<small>'+r.unit+'</small></output><input class="range" id="rg" type="range" min="'+r.min+'" max="'+r.max+'" step="'+r.step+'" value="'+L.val+'" style="--p:'+pc+'%" aria-label="'+_t('est_aria')+'" '+(lock?'disabled':'')+'><div class="ends"><span>'+fmt(r.min)+r.unit+'</span><span>'+fmt(r.max)+r.unit+'</span></div>'+
-    (show?'<div class="truth">'+_t('truth',fmt(q.ans)+r.unit,q.tol)+'</div>':'')+'</div>';
+  const r=q.range, u=_q(r,'unit'), pc=(L.val-r.min)/(r.max-r.min)*100;
+  return '<div class="est"><output id="sv">'+fmt(L.val)+'<small>'+u+'</small></output><input class="range" id="rg" type="range" min="'+r.min+'" max="'+r.max+'" step="'+r.step+'" value="'+L.val+'" style="--p:'+pc+'%" aria-label="'+_t('est_aria')+'" '+(lock?'disabled':'')+'><div class="ends"><span>'+fmt(r.min)+u+'</span><span>'+fmt(r.max)+u+'</span></div>'+
+    (show?'<div class="truth">'+_t('truth',fmt(q.ans)+u,q.tol)+'</div>':'')+'</div>';
 }
 function head(){
   const n=L.qs.length, done=L.results.length;
@@ -2937,14 +2939,14 @@ function armHint(){
   },left);
 }
 function openHint(via){ L.hint=true; L.bubble=false; L.hintFresh=true; render(); L.hintFresh=false; track('hint_open',{age_group:S.aud,question_id:L.qs[L.idx].id,via}); }
-const koOnly=q=>LANG==='en'&&/[가-힣]/.test(JSON.stringify([_q(q,'ctx'),_q(q,'q'),_q(q,'opts'),q.tpl,q.chips])); // 아직 영어로 옮기지 않은 문항
+const koOnly=q=>LANG==='en'&&/[가-힣]/.test(JSON.stringify([_q(q,'ctx'),_q(q,'q'),_q(q,'opts'),_q(q,'tpl'),q.chips])); // 아직 영어로 옮기지 않은 문항
 function vLesson(){
   const q=L.qs[L.idx], label={taste:'맛보기',check:'수준 테스트',ep:L.code||'',review:'오답 변형 복습',recover:'연속 기록 복구',weekly:'일요 복습'}[L.mode] /* _n()이 언어에 맞춰 보여 준다 */;
   return head()+'<main class="wrap lbody"><p class="kick">'+esc(_n(label))+' · '+_t('q_no',L.idx+1)+(q.isVar?_t('is_var'):'')+'</p>'+
     (koOnly(q)?'<p class="ennote" lang="en">English translation coming soon · Showing original Korean question</p>':'')+
     '<p class="ctx">'+esc(_q(q,'ctx'))+'</p>'+fig(q.fig)+'<h2 class="qt">'+esc(_q(q,'q'))+'</h2>'+answerUI(q)+
     pudArea(q)+
-    (L.phase==='right'||L.phase==='reveal'?fig(q.post,true):'')+'</main>'+foot(q);
+    (L.phase==='right'||L.phase==='reveal'?fig(_q(q,'post'),true):'')+'</main>'+foot(q);
 }
 /* 해설 패널(.lfoot)은 화면 아래에 고정된다. 실제 높이만큼 본문 아래를 비우고,
    답한 뒤에는 그래프가 머리줄과 패널 사이에 통째로 보이도록 스크롤한다. */
@@ -3010,7 +3012,7 @@ function shareText(){
   return head+'\n'+lines.map(l=>'· '+l).join('\n')+'\n\n'+_t('share_t',R.code?[R.code,R.title].map(_n).join(' '):_t('share_q'),R.after);
 }
 function feedbackText(){
-  const p=P(), wr=R.qs.filter((q,i)=>!R.results[i]).map(q=>q.id+'('+q.tag+')');
+  const p=P(), wr=R.qs.filter((q,i)=>!R.results[i]).map(q=>q.id+'('+_q(q,'tag')+')');
   return _t('fb',AUD[S.aud].name,theme(),{ep:_n(R.code||'')+' '+_n(R.title||''),weekly:_t('weekly'),taste:_t('taste'),check:_t('level_test'),review:_t('rv_var'),recover:_t('rec_mode')}[R.mode],
     R.ok+'/'+R.n,wr.join(', ')||_t('none'),R.after,p.freezes,today(),innerWidth+'×'+innerHeight,navigator.userAgent);
 }
@@ -3205,7 +3207,7 @@ function vResult(){
     '<section class="sec"><div class="stack"><button class="btn" data-act="'+ctaAct+'">'+cta+'</button>'+(r.mode==='ep'?'<button class="btn sub" data-act="cardOpen">'+_t('r_card')+'</button>':'')+'<button class="btn sub" data-act="copyShare">'+I.copy+shareLabel+'</button><button class="btn sub" data-act="copyFb">'+I.copy+_t('r_fb')+'</button></div></section>'+
     (r.mode==='ep'||r.mode==='weekly'?(AU?'<section class="sec">'+acctLine('result')+'</section>':'')+soloInvite():'')+ // 기록 저장·그룹 권유는 한 편을 마친 뒤에만
     (r.told&&r.told.length?'<section class="sec"><p class="fine" style="color:var(--ink)">'+_t('told',esc(r.told.join('·')))+'</p></section>':'')+
-    (r.wrongTags.length?'<section class="sec"><p class="eyebrow">'+_t('r_weak')+'</p><ul class="list">'+r.wrongTags.map(t=>'<li class="wt"><b>'+esc(t)+'</b><span>'+_t('r_added')+'</span></li>').join('')+'</ul></section>':'')+
+    (r.wrongTags.length?'<section class="sec"><p class="eyebrow">'+_t('r_weak')+'</p><ul class="list">'+r.wrongTags.map(t=>'<li class="wt"><b>'+esc(tagName(t))+'</b><span>'+_t('r_added')+'</span></li>').join('')+'</ul></section>':'')+
     (tips.length?'<section class="sec"><p class="eyebrow">'+(S.aud==='adult'?_t('r_small'):_t('r_tip'))+'</p><ul class="list">'+tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></section>':'')+
     '</main>';
 }
@@ -3554,7 +3556,7 @@ document.addEventListener('input',e=>{
   if(e.target.id==='sname'){ ob.sname=e.target.value; return; }
   if(e.target.id==='rg'&&L){ const r=L.qs[L.idx].range; L.val=+e.target.value;
     e.target.style.setProperty('--p',((L.val-r.min)/(r.max-r.min)*100)+'%');
-    document.getElementById('sv').innerHTML=fmt(L.val)+'<small>'+r.unit+'</small>';
+    document.getElementById('sv').innerHTML=fmt(L.val)+'<small>'+_q(r,'unit')+'</small>';
     if(!L.touched){ L.touched=true; const b=document.querySelector('[data-act=checkA]'); if(b) b.disabled=false; } }
 });
 function saveNick(){

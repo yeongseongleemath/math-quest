@@ -128,7 +128,9 @@
       ]
      ]
     },
+    "coach": "30%라는 숫자가 커 보이지만, 1+1은 사실상 반값(50%)입니다.",
     "coach_en": "30% may look like a big number, but buy one, get one free is really half price (50% off).",
+    "tip": "단, 혼자 1잔만 드실 거라면 30% 할인(3,500원)이 총지출은 적습니다.",
     "tip_en": "If you are having just one cup on your own, though, 30% off (₩3,500) means spending less overall."
    }
   },
@@ -282,6 +284,7 @@
      ]
     },
     "ctx_en": "A shop sells the same coffee beans in two sizes. Bag A is 300 g for ₩7,500, and Bag B is 1 kg for ₩24,000.",
+    "coach": "봉지 가격만 보면 A가 싸 보이지만, B의 양이 3배가 넘으니 100g당 값으로 비교해야 합니다.",
     "coach_en": "Going by the price on the bag, A looks cheaper. But B holds more than 3 times as much, so please compare the price per 100 g."
    }
   },
@@ -415,8 +418,11 @@
     "ans": 0,
     "exp": "예금은 600만 × 5% = 30만 원, 적금은 50만 × 0.05 × 6.5 = 16만 2,500원입니다.",
     "exp_en": "The fixed deposit earns 6,000,000 × 5% = ₩300,000. The installment plan earns 500,000 × 0.05 × 6.5 = ₩162,500.",
+    "hint": "적금에서 마지막 달에 넣은 50만 원은 은행에 몇 달 있었을까요?",
     "hint_en": "In the installment plan, how many months does the last ₩500,000 stay in the bank?",
+    "coach": "‘연 5%’는 1년 내내 맡긴 돈에 붙는 비율입니다. 적금은 돈이 나눠 들어가 평균 6.5개월만 맡긴 셈입니다.",
     "coach_en": "“5% a year” applies to money left in for the whole year. With installments the money goes in bit by bit, so on average it is in the bank for only 6.5 months.",
+    "tip": "같은 ‘연 5%’라도 적금 이자는 예금의 절반 남짓이라고 기억해 두세요.",
     "tip_en": "Even at the same “5% a year”, please remember that installment savings earn only a little over half the interest of a fixed deposit."
    }
   },
@@ -739,7 +745,9 @@
     "ans": 1,
     "exp": "13 ÷ 20 = 0.65 → 65%",
     "exp_en": "13 ÷ 20 = 0.65 → 65%",
+    "hint": "13 ÷ 20을 계산해 보세요. 65/100와 같습니다.",
     "hint_en": "Work out 13 ÷ 20. It's the same as 65/100.",
+    "coach": "비율 = 부분 ÷ 전체. 13을 20으로 나눕니다.",
     "coach_en": "Share = part ÷ whole. Divide 13 by 20."
    }
   },
@@ -786,6 +794,7 @@
     "hint_en": "(1 + r)² = 1.44",
     "exp": "(1 + r)² = 1.44 → 1 + r = 1.2, 연 20%입니다.",
     "exp_en": "(1 + r)² = 1.44 → 1 + r = 1.2, or 20% a year.",
+    "coach": "성장은 곱해지며 쌓입니다. 2년 합계 44%를 2로 나누면 과대 계산이 됩니다.",
     "coach_en": "Growth builds by multiplying. Splitting the 2-year total of 44% in half overstates the rate."
    }
   },
@@ -830,7 +839,9 @@
     "ans": 0,
     "exp": "10,000 − 8,400 = 1,600원입니다.",
     "exp_en": "10,000 − 8,400 = ₩1,600.",
+    "hint": "8,400원에 얼마를 더하면 10,000원이 될지 생각해 보세요.",
     "hint_en": "Think about how much you would add to ₩8,400 to reach ₩10,000.",
+    "coach": "8,400 + 1,600 = 10,000원으로 확인하실 수 있습니다.",
     "coach_en": "You can check it this way: 8,400 + 1,600 = ₩10,000."
    }
   },
@@ -875,6 +886,7 @@
     "ans": 1,
     "exp": "20%는 6,000원이니 24,000원입니다.",
     "exp_en": "20% is ₩6,000, so the price is ₩24,000.",
+    "hint": "30,000원의 10%는 3,000원입니다. 20%는 그 2배입니다.",
     "hint_en": "10% of ₩30,000 is ₩3,000. 20% is 2 times that."
    }
   },
@@ -919,6 +931,7 @@
     "ans": 1,
     "exp": "1,500 ÷ 250 = 6잔입니다.",
     "exp_en": "1,500 ÷ 250 = 6 cups.",
+    "coach": "1.5L를 1,500mL로 바꾸면 쉽게 나눌 수 있습니다.",
     "coach_en": "Change 1.5 L into 1,500 mL, and the division becomes easy."
    }
   },
@@ -963,7 +976,9 @@
     "ans": 1,
     "exp": "하루 3알 × 14일 = 42알입니다.",
     "exp_en": "3 tablets a day × 14 days = 42 tablets.",
+    "hint": "하루에 드시는 양부터: 3번 × 1알",
     "hint_en": "Start with the amount for one day: 3 times × 1 tablet.",
+    "coach": "14알은 하루 1번으로 계산한 값입니다.",
     "coach_en": "14 tablets would be right for taking it only once a day."
    }
   },
@@ -1008,7 +1023,9 @@
     "ans": 1,
     "exp": "2,000 → 2,200 → 2,420원입니다.",
     "exp_en": "₩2,000 → ₩2,200 → ₩2,420.",
+    "hint": "첫해에 오른 2,200원에서 다시 10%를 더해 보세요.",
     "hint_en": "Start from the first year's new price of ₩2,200 and add 10% once more.",
+    "coach": "두 번째 10%는 이미 오른 2,200원 기준이라 2,400원보다 조금 더 됩니다.",
     "coach_en": "The second 10% is based on the already higher price of ₩2,200, so the answer is a little more than ₩2,400."
    }
   },
@@ -1055,6 +1072,7 @@
     "hint_en": "Take 20% off the first discounted price, ₩600,000.",
     "exp": "80만 × 0.75 = 60만 원, × 0.8 = 48만 원.",
     "exp_en": "800,000 × 0.75 = ₩600,000, then × 0.8 = ₩480,000.",
+    "coach": "25% + 20% = 45%로 더하면 44만 원이지만, 두 번째 20%는 60만 원 기준입니다.",
     "coach_en": "Adding 25% + 20% = 45% gives ₩440,000, but the second 20% is based on ₩600,000."
    }
   },
@@ -1279,7 +1297,9 @@
     ],
     "ans": 0,
     "hint": "양성은 19 + 49 = 68명입니다.",
-    "exp": "19 ÷ 68 ≈ 27.9%. 정확도 95%여도 양성의 70% 이상이 오탐입니다."
+    "exp": "19 ÷ 68 ≈ 27.9%. 정확도 95%여도 양성의 70% 이상이 오탐입니다.",
+    "coach": "95%는 ‘환자가 양성 받을 확률’이지, ‘양성인 사람이 환자일 확률’이 아닙니다.",
+    "tip": "정확도 95% 검사도, 드문 병이면 양성 판정의 대부분이 오진일 수 있다."
    }
   },
   "e2": {
@@ -1346,7 +1366,9 @@
        1
       ]
      ]
-    }
+    },
+    "coach": "+20%와 −20%는 기준이 달라서 서로 상쇄되지 않습니다.",
+    "tip": "20% 오르고 20% 내리면 원금이 아니라 4% 손해다."
    }
   },
   "e3": {
@@ -1374,7 +1396,8 @@
     "ans": 2,
     "hint": "40명이면 짝이 780쌍입니다.",
     "exp": "40명이면 약 89%입니다. 짝의 수가 사람 수보다 훨씬 빨리 늘어납니다.",
-    "coach": "11%쯤은 ‘나와 생일이 같은 사람’이 있을 확률(39/365)입니다."
+    "coach": "11%쯤은 ‘나와 생일이 같은 사람’이 있을 확률(39/365)입니다.",
+    "tip": "40명이 모이면 생일이 같은 두 사람이 있을 확률이 약 89%다."
    }
   },
   "e4": {
@@ -1409,7 +1432,9 @@
      "13"
     ],
     "hint": "‘30% 높인다’는 1.3배입니다.",
-    "exp": "10명 → 13명. 1만 명 중 3명이 늘어난 것입니다."
+    "exp": "10명 → 13명. 1만 명 중 3명이 늘어난 것입니다.",
+    "coach": "40명은 ‘30명이 늘었다’로 읽은 경우입니다. %는 원래 값 10명에 곱합니다.",
+    "tip": "‘위험 30% 증가’도 1만 명 중 10명이 13명 되는 정도일 수 있다."
    }
   },
   "e5": {
@@ -1440,7 +1465,8 @@
     "ans": 1000,
     "tol": 100,
     "hint": "1,000만 원 × 1/10,000을 계산해 보세요.",
-    "exp": "10,000,000 × 1/10,000 = 1,000원. 2,000원을 내고 평균 1,000원을 돌려받습니다."
+    "exp": "10,000,000 × 1/10,000 = 1,000원. 2,000원을 내고 평균 1,000원을 돌려받습니다.",
+    "tip": "2,000원짜리 복권의 기댓값은 1,000원 안팎이다."
    }
   },
   "w1": {
@@ -1537,6 +1563,7 @@
    "q": "몇 개를 팔아야 본전일까요?",
    "q_en": "How many items do you need to sell to break even?",
    "tpl": "3,000,000 ÷ 5,000 = □개",
+   "tpl_en": "3,000,000 ÷ 5,000 = □ items",
    "chips": [
     "60",
     "600",
@@ -1567,7 +1594,8 @@
     "min": 0,
     "max": 100,
     "step": 1,
-    "unit": "만 원"
+    "unit": "만 원",
+    "unit_en": " × ₩10,000"
    },
    "ans": 40,
    "tol": 3,
