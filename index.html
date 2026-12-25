@@ -217,6 +217,32 @@ const I18N={
     sd_6:'6×6 · 도전',
     sd_rule:'가로줄, 세로줄, 굵은 선 상자마다 1~{0}을 한 번씩 넣어요.',
     sd_time:'시간',
+    sd_day:'오늘의 공통 스도쿠',
+    sd_new_free:'새 퍼즐 (자유 연습)',
+    sd_tom:'오늘의 공통 스도쿠는 내일 새로 바뀌어요.',
+    rk_rule:'힌트 없이 완성해야 랭킹에 올라가요',
+    rk_hinted:'이번 판은 힌트를 사용해서 랭킹에서 빠져요.',
+    rk_range:'{0}부터 {1}까지의 기록만 랭킹에 올릴 수 있어요.',
+    rk_h:'오늘의 TOP 10 · {0}×{0}',
+    rk_no:'순위',
+    rk_nick:'닉네임',
+    rk_time:'걸린 시간',
+    rk_me:'내 기록',
+    rk_anon:'익명',
+    rk_load:'랭킹을 불러오는 중이에요…',
+    rk_none:'아직 기록이 없어요. 첫 기록을 남겨 보세요!',
+    rk_local:'지금은 온라인 랭킹에 연결할 수 없어서 이 기기의 기록만 보여 드려요.',
+    rk_ask:'랭킹에 올릴 닉네임',
+    rk_tip:'1~12자. 순위·닉네임·시간이 모두에게 보여요. 실명이나 연락처는 쓰지 마세요.',
+    rk_go:'랭킹에 올리기',
+    rk_busy:'올리는 중…',
+    rk_retry:'온라인 랭킹에 다시 올리기',
+    rk_e_len:'닉네임을 1~12자로 써 주세요.',
+    rk_e_bad:'다른 닉네임을 써 주세요. 거친 말은 쓸 수 없어요.',
+    rk_e_pii:'이메일이나 전화번호처럼 보이는 닉네임은 쓸 수 없어요.',
+    rk_ok:'랭킹에 기록을 올렸어요.',
+    rk_kept:'이 계정으로 올린 더 빠르거나 같은 기록이 있어서 그 기록을 그대로 두었어요.',
+    rk_saved:'온라인 랭킹에 연결하지 못해서 이 기기에만 저장했어요.',
     sd_del:'지우기',
     sd_memo:'메모',
     sd_hint:'힌트 1회',
@@ -842,6 +868,32 @@ const I18N={
     sd_6:'6×6 · Hard',
     sd_rule:'Fill each row, column and outlined box with 1 to {0}, once each.',
     sd_time:'Time',
+    sd_day:'Today\'s puzzle',
+    sd_new_free:'New puzzle (free practice)',
+    sd_tom:'Today\'s puzzle changes tomorrow.',
+    rk_rule:'Finish without a hint to get on the ranking',
+    rk_hinted:'You used a hint, so this game isn\'t ranked.',
+    rk_range:'Only times from {0} to {1} can be ranked.',
+    rk_h:'Today\'s top 10 · {0}×{0}',
+    rk_no:'Rank',
+    rk_nick:'Nickname',
+    rk_time:'Time',
+    rk_me:'You',
+    rk_anon:'Anonymous',
+    rk_load:'Loading the ranking…',
+    rk_none:'No times yet. Be the first!',
+    rk_local:'The online ranking isn\'t available right now, so only times from this device are shown.',
+    rk_ask:'Nickname for the ranking',
+    rk_tip:'1–12 characters. Everyone can see your rank, nickname and time. Don\'t use your real name or contact details.',
+    rk_go:'Add to ranking',
+    rk_busy:'Adding…',
+    rk_retry:'Try the online ranking again',
+    rk_e_len:'Enter a nickname of 1–12 characters.',
+    rk_e_bad:'Please choose another nickname without offensive words.',
+    rk_e_pii:'Nicknames can\'t look like an email or phone number.',
+    rk_ok:'Your time is on the ranking.',
+    rk_kept:'This account already has an equal or faster time, so that one was kept.',
+    rk_saved:'Couldn\'t reach the online ranking, so your time was saved on this device only.',
     sd_del:'Erase',
     sd_memo:'Notes',
     sd_hint:'1 hint',
@@ -1954,7 +2006,7 @@ body[data-t=kids] .gkey{background:var(--surface);border-width:2px;border-bottom
 .bbt td{padding:8px 4px;border-top:1px solid var(--line)}.bbt td:first-child{color:var(--muted)}.bbt b{letter-spacing:.18em;font-size:1.1em}
 .gres{padding:18px 0}.gres h2{font-size:22px}.gres .btn{margin-top:16px}
 .gans{font-size:40px;font-weight:700;letter-spacing:.14em;margin:8px 0}.gans small{font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted);margin-right:12px}
-.sdg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:min(100%,max(252px,calc(100dvh - 396px)));max-width:440px;margin:12px auto 0;border:2px solid var(--ink)}
+.sdg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:min(100%,max(252px,calc(100dvh - 468px)));max-width:440px;margin:12px auto 0;border:2px solid var(--ink)}
 .sdg button{aspect-ratio:1;display:grid;place-items:center;text-align:center;font-size:26px;line-height:1;font-weight:500;color:var(--accent);border-right:1px solid var(--line);border-bottom:1px solid var(--line);touch-action:manipulation}
 .sdg.n4 button{font-size:34px}.sdg .br{border-right:2px solid var(--ink)}.sdg .bb{border-bottom:2px solid var(--ink)}
 .sdg.n4 button:nth-child(4n),.sdg.n6 button:nth-child(6n){border-right:0}.sdg.n4 button:nth-child(n+13),.sdg.n6 button:nth-child(n+31){border-bottom:0}
@@ -1966,6 +2018,12 @@ body[data-t=kids] .sdg .gv{background:#F1F5EC}
 .gtools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
 .gtools button{min-height:48px;text-align:center;font-size:14px;font-weight:500;line-height:1.25}
 .gtools button[aria-pressed=true]{color:var(--accent);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}.gtools button[disabled]{color:var(--muted);opacity:.6}
+.gtools.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gres .field{margin-top:18px}.gres .field small.err{color:var(--bad);font-weight:700}.gres .field small.err:empty{display:none}.gres .btn+.btn{margin-top:8px}
+.rank{margin-top:20px;padding:20px 0 0;border-top:1px solid var(--line)}.rank h2{font-size:18px;margin:0 0 6px}
+.rkt th:nth-child(2),.rkt td:nth-child(2){text-align:left;overflow-wrap:anywhere}.rkt th:first-child{width:3.6em}.rkt th:last-child{width:6em}
+.rkt .me td{background:var(--sel-bg);color:var(--ink);font-weight:700}.rkt small{margin-left:6px;font-size:12px;font-weight:500;color:var(--accent)}
+body[data-t=classic] .rank h2{font-size:21px}body[data-t=classic] .rkt td{font-size:18px}body[data-t=classic] .rkt th,body[data-t=classic] .rkt small{font-size:15px}
 body[data-t=classic] .gseg button,body[data-t=classic] .gtools button{font-size:16px}body[data-t=classic] .gleft{font-size:18px}body[data-t=classic] .gkey{min-height:56px;font-size:27px}
 @media(min-width:700px){body{--pad:40px}.lbody{padding-top:24px}}
 </style>
@@ -2654,7 +2712,7 @@ async function firebaseDB(){
       // 숫자는 increment()로, 안쪽 객체(byAge)는 필드별 increment로 합쳐 쓴다
       inc:(delta,extra)=>{ const tr=o=>{ const r={}; Object.keys(o).forEach(k=>{ r[k]=typeof o[k]==='number'?fsM.increment(o[k]):tr(o[k]); }); return r; };
         return fsM.setDoc(fsM.doc(fs,path),Object.assign(tr(delta),extra||{}),{merge:true}); }}),
-    collection:path=>queryOps(st=>fsM.getDocs(q(path,st)).then(sn=>wrapSnap(sn.docs.map(conv))),
+    collection:path=>queryOps(st=>fsM.getDocs(q(path,st)).then(sn=>Object.assign(wrapSnap(sn.docs.map(conv)),{cached:sn.metadata.fromCache})),
       (st,cb,err)=>fsM.onSnapshot(q(path,st),sn=>cb(wrapSnap(sn.docs.map(conv))),e=>err&&err(e)))};
 }
 function localDB(){ // 같은 브라우저 안(여러 탭 포함)에서 가족판·알림·집계를 그대로 쓰게 한다
@@ -2769,7 +2827,7 @@ async function pickDB(){
   return localDB();
 }
 try{ const rn=sessionStorage.getItem('obsuhak.restored'); if(rn){ sessionStorage.removeItem('obsuhak.restored'); setTimeout(()=>toast(_t('restored')),600); } }catch(e){}
-pickDB().catch(()=>localDB()).then(db=>{ DB=db||localDB(); if(DB){ if(S.aud) pushMine(S.aud); publishFamily(); subscribeFamily(); watchJoinReq(); if(view!=='lesson'&&(document.activeElement||{}).id!=='sname') render(); /* 닉네임을 쓰는 중이면 입력칸을 다시 그리지 않는다 */ inviteFill(); } }).catch(()=>{});
+pickDB().catch(()=>localDB()).then(db=>{ DB=db||localDB(); if(DB){ if(S.aud) pushMine(S.aud); publishFamily(); subscribeFamily(); watchJoinReq(); if(view!=='lesson'&&!['sname','sdnick'].includes((document.activeElement||{}).id)) render(); /* 닉네임을 쓰는 중이면 입력칸을 다시 그리지 않는다 */ inviteFill(); } }).catch(()=>{});
 /* ════════════ 오늘 모두의 물통: dailyStats/{한국 날짜} ════════════
    1문제 = 10mL. totalDrops · totalProblems · participants(기기당 하루 1번) · byAge(연령대별 문제 수) */
 const POUR_ML=10;
@@ -3382,10 +3440,10 @@ function vResult(){
 }
 
 /* ════════════ 쉬어가기: 숫자야구 · 미니 스도쿠 (오늘의 문제·출석·물통과 별개) ════════════ */
-const BK='obsuhak.break.v1'; // 이 기기에만 두는 '오늘의 공통 숫자' 진행: {학습자:{date, 3:[낸 숫자…], 4:[…]}}
+const BK='obsuhak.break.v1'; // 이 기기에만 두는 진행. 숫자야구 {학습자:{date, 3:[낸 숫자…], 4:[…]}} · 스도쿠 {_sd:{nick:{학습자:닉네임}, days:{날짜:{play:{학습자:{크기:판}}, best:{크기:{학습자:{nick,sec}}}}}}}
 const BB_MAX=10;
-let G={page:'hub',mode:'day',len:3,size:4,bb:{},sd:{}};
-function brkOpen(page){ const k=PK(); if(G.pk!==k) G={pk:k,mode:'day',len:3,size:4,bb:{},sd:{}}; G.page=page; view='break'; closeSheet(); render(); scrollTo(0,0); }
+let G={page:'hub',mode:'day',len:3,sm:'day',size:4,bb:{},sd:{}};
+function brkOpen(page){ const k=PK(); if(G.pk!==k) G={pk:k,mode:'day',len:3,sm:'day',size:4,bb:{},sd:{}}; G.page=page; sdRoll(); view='break'; closeSheet(); render(); scrollTo(0,0); }
 const shuffle=(a,rnd=Math.random)=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 function seeded(text){ // 같은 글자열이면 어느 기기에서나 같은 난수열
   let h=2166136261; for(const c of text) h=Math.imul(h^c.charCodeAt(0),16777619);
@@ -3418,20 +3476,40 @@ function bbNew(){ G.mode='free'; G.bb['free'+G.len]=null; render(); scrollTo(0,0
 /* 스도쿠: 완성판을 만들고 칸을 하나씩 비우되, 답이 하나뿐일 때만 비운 채로 둔다 → 모든 퍼즐이 유일해 */
 const sdBox=(n,i)=>{ const h=2, w=n/2, r=Math.floor(i/n), c=i%n; return Math.floor(r/h)*h+Math.floor(c/w); }; // 4×4는 2×2, 6×6은 2행×3열 상자
 const SD_PEERS={}; const sdPeers=n=>SD_PEERS[n]||(SD_PEERS[n]=[...Array(n*n).keys()].map(i=>[...Array(n*n).keys()].filter(j=>j!==i&&(Math.floor(i/n)===Math.floor(j/n)||i%n===j%n||sdBox(n,i)===sdBox(n,j)))));
-function sdSolve(n,v,limit,out){ // 후보가 가장 적은 칸부터 채우며 답을 limit개까지 센다. out에는 첫 답을 담는다
+function sdSolve(n,v,limit,out,rnd){ // 후보가 가장 적은 칸부터 채우며 답을 limit개까지 센다. out에는 첫 답을 담는다
   const pe=sdPeers(n); let best=-1, opts=null;
   for(let i=0;i<v.length;i++) if(!v[i]){ const used=new Set(pe[i].map(j=>v[j])), o=[]; for(let k=1;k<=n;k++) if(!used.has(k)) o.push(k); if(!opts||o.length<opts.length){ best=i; opts=o; if(o.length<2) break; } }
   if(best<0){ if(out&&!out.length) out.push(...v); return 1; }
-  let cnt=0; for(const k of shuffle(opts)){ v[best]=k; cnt+=sdSolve(n,v,limit-cnt,out); if(cnt>=limit) break; }
+  let cnt=0; for(const k of shuffle(opts,rnd)){ v[best]=k; cnt+=sdSolve(n,v,limit-cnt,out,rnd); if(cnt>=limit) break; }
   v[best]=0; return cnt;
 }
-function sdMake(n){
-  const sol=[]; sdSolve(n,Array(n*n).fill(0),1,sol);
+function sdMake(n,rnd){ // rnd를 주면 같은 난수열에서 늘 같은 퍼즐이 나온다 (유일해 검사는 순서와 상관없이 결과가 같다)
+  const sol=[]; sdSolve(n,Array(n*n).fill(0),1,sol,rnd);
   const v=sol.slice(), goal=n===4?6:15; let left=n*n;
-  for(const i of shuffle([...v.keys()])){ if(left<=goal) break; const k=v[i]; v[i]=0; if(sdSolve(n,v.slice(),2)===1) left--; else v[i]=k; }
+  for(const i of shuffle([...v.keys()],rnd)){ if(left<=goal) break; const k=v[i]; v[i]=0; if(sdSolve(n,v.slice(),2)===1) left--; else v[i]=k; }
   return {n,sol,v,given:v.map(Boolean),notes:v.map(()=>[]),sel:v.indexOf(0),memo:false,hint:false,sec:0,over:false};
 }
-const sdGame=()=>G.sd[G.size]||(G.sd[G.size]=sdMake(G.size));
+const sdMoved=g=>g.hint||g.v.some((x,i)=>x&&!g.given[i])||g.notes.some(x=>x.length);
+function sdGame(){
+  const k=G.sm+G.size, t=today(); let g=G.sd[k];
+  if(G.sm!=='day') return g||(G.sd[k]=sdMake(G.size));
+  if(!g||(g.date!==t&&!g.over&&!sdMoved(g))){ // 자정을 넘겨도 하던 판은 끝까지 둔다
+    g=G.sd[k]=Object.assign(sdMake(G.size,seeded('obun-sudoku|'+t+'|'+G.size)),{date:t,pk:G.pk}); sdRestore(g); }
+  return g;
+}
+function sdRoll(){ Object.keys(G.sd).forEach(k=>{ const g=G.sd[k]; if(g&&g.date&&g.date!==today()&&g.over) delete G.sd[k]; }); } // 지난 날짜의 끝난 판은 다시 들어올 때 치운다
+/* 오늘의 공통 스도쿠는 새로고침해도 시간·힌트가 이어진다 (다시 열어 기록을 줄이지 못하게) */
+function sdStore(){ const s=bkLoad()._sd; return s&&s.days&&s.nick?s:{nick:{},days:{}}; }
+function sdWrite(date,fn){ const all=bkLoad(), s=all._sd=sdStore(), d=s.days[date]=s.days[date]||{play:{},best:{}}; fn(d,s);
+  Object.keys(s.days).filter(k=>k!==date).sort().slice(0,-1).forEach(k=>delete s.days[k]); // 이틀치만 남긴다
+  try{ localStorage.setItem(BK,JSON.stringify(all)); }catch(e){} }
+function sdSave(g){ if(!g.date) return; sdWrite(g.date,d=>{ const me=d.play[g.pk]=d.play[g.pk]||{}, old=me[g.n]; if(old&&old.over&&!g.over) return;
+  me[g.n]={v:g.v,notes:g.notes,sec:g.sec,hint:g.hint,hi:g.hi,over:g.over,sent:g.sent,nick:g.nick}; }); }
+function sdRestore(g){ const o=((sdStore().days[g.date]||{play:{}}).play[g.pk]||{})[g.n], ok=x=>Array.isArray(x)&&x.length===g.v.length; if(!o||!ok(o.v)||!ok(o.notes)) return;
+  g.v=g.v.map((x,i)=>g.given[i]?x:+o.v[i]||0); g.notes=o.notes.map(x=>Array.isArray(x)?x.map(Number):[]); g.sec=Math.max(0,Math.floor(+o.sec))||0;
+  g.hint=!!o.hint; if(g.hint&&o.hi>=0) { g.hi=o.hi; g.given[o.hi]=true; } g.over=!!o.over; g.sent=o.sent; g.nick=o.nick; }
+const sdKeep=()=>Object.values(G.sd).forEach(g=>{ if(g&&g.date&&!g.over) sdSave(g); });
+addEventListener('pagehide',sdKeep); document.addEventListener('visibilitychange',()=>{ if(document.hidden) sdKeep(); });
 const sdClash=g=>new Set([...g.v.keys()].filter(i=>g.v[i]&&sdPeers(g.n)[i].some(j=>g.v[j]===g.v[i])));
 const sdCheck=g=>{ if(g.v.every(Boolean)&&!sdClash(g).size){ g.over=true; g.memo=false; plink(4.2,.8); } };
 function sdKey(k){
@@ -3439,17 +3517,73 @@ function sdKey(k){
   if(!k){ g.v[i]=0; g.notes[i]=[]; }
   else if(g.memo){ if(!g.v[i]) g.notes[i]=g.notes[i].includes(k)?g.notes[i].filter(x=>x!==k):g.notes[i].concat(k); }
   else { g.v[i]=g.v[i]===k?0:k; sdCheck(g); }
-  render();
+  sdSave(g); render();
 }
 function sdHint(){ // 고른 칸(이미 맞았으면 첫 빈칸이나 틀린 칸)에 정답을 넣어 준다
   const g=sdGame(); if(g.over||g.hint) return;
   const need=i=>g.v[i]!==g.sol[i], i=need(g.sel)?g.sel:[...g.v.keys()].find(need); if(i===undefined) return;
-  g.v[i]=g.sol[i]; g.given[i]=true; g.notes[i]=[]; g.sel=i; g.hint=true; sdCheck(g); render();
+  g.v[i]=g.sol[i]; g.given[i]=true; g.notes[i]=[]; g.sel=i; g.hint=true; g.hi=i; sdCheck(g); sdSave(g); render();
 }
 const sdClock=s=>Math.floor(s/60)+':'+pad(s%60);
 setInterval(()=>{ // 스도쿠 화면을 보고 있을 때만 시간이 흐른다
-  if(view!=='break'||G.page!=='sd'||document.hidden||sheet.innerHTML) return; const g=G.sd[G.size]; if(!g||g.over) return;
+  if(view!=='break'||G.page!=='sd'||document.hidden||sheet.innerHTML) return; const g=G.sd[G.sm+G.size]; if(!g||g.over) return;
   g.sec++; const el=document.getElementById('sdt'); if(el) el.textContent=sdClock(g.sec); },1000);
+
+/* ════════════ 오늘의 공통 스도쿠 랭킹: sudoku_rankings/{날짜}_{크기}/entries/{기록 번호} ════════════
+   누구나 읽는 문서라 닉네임과 초(sec)만 담는다. 문서 번호도 UID 그대로가 아니라 SHA-256(UID|날짜_크기)이라 계정을 알아볼 수 없다.
+   규칙이 닫혀 있거나 오프라인이면 이 기기 기록(BK)으로 대신한다. */
+const RK_MIN={4:3,6:8}, RK_MAX=3600, RK_TOP=10, RK_LEN=12, RK={}; // RK: 날짜_크기 → 불러온 순위
+const rkSecOk=(n,s)=>Number.isInteger(s)&&s>=RK_MIN[n]&&s<=RK_MAX;
+const rkOk=g=>!!(g.date&&g.over&&!g.hint&&rkSecOk(g.n,g.sec));
+const rkClean=s=>String(s==null?'':s).normalize('NFC').replace(/\p{C}/gu,'').replace(/\s+/g,' ').trim();
+const RK_BAD=/시발|씨발|씨팔|시팔|쉬발|ㅅㅂ|ㅆㅂ|병신|븅신|ㅂㅅ|지랄|ㅈㄹ|개새|이새끼|새끼야|썅|좆|존나|ㅈㄴ|닥쳐|꺼져|느금|니애미|니에미|엠창|창녀|보지|자지|섹스|야동|강간|fuck|shit|bitch|cunt|nigg|fag|pussy|dick|penis|vagina|asshole|whore|slut|sex|porn/;
+const rkBad=s=>{ const t=s.toLowerCase(), l=t.replace(/[013457$@!]/g,c=>({0:'o',1:'i',3:'e',4:'a',5:'s',7:'t',$:'s','@':'a','!':'i'}[c])), only=x=>x.replace(/[^a-zㄱ-ㅎㅏ-ㅣ가-힣]/g,''); return RK_BAD.test(only(t))||RK_BAD.test(only(l)); };
+const rkNickErr=s=>!s||s.length>RK_LEN?'rk_e_len':/@|\d{7}/.test(s.replace(/[\s.-]/g,''))?'rk_e_pii':rkBad(s)?'rk_e_bad':'';
+const rkWait=p=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),6000))]);
+async function rkCol(key){ // 온라인 랭킹을 쓸 수 없으면 오류를 던지고, 부른 쪽이 이 기기 기록으로 바꾼다
+  for(let i=0;i<30&&!DB;i++) await new Promise(r=>setTimeout(r,400));
+  if(!DB||DB.kind!=='firebase'||navigator.onLine===false||S.dayOffset) throw new Error('offline'); // 날짜를 옮긴 테스트 기록은 올리지 않는다
+  return 'sudoku_rankings/'+key+'/entries'; }
+async function rkId(key){ const u=AU&&AU.a.currentUser; if(!u) return '';
+  return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u.uid+'|'+key)))].map(b=>b.toString(16).padStart(2,'0')).join(''); }
+function rkLocal(date,n,pk){ const b=(sdStore().days[date]||{best:{}}).best[n]||{}; return Object.keys(b).map(k=>rkRow(b[k],n,k===pk)).filter(Boolean).sort((a,c)=>a.sec-c.sec).slice(0,RK_TOP); }
+function rkRow(d,n,me){ if(!d||!rkSecOk(n,d.sec)) return null; const k=rkClean(d.nick); return {nick:rkNickErr(k)?'':k,sec:d.sec,me}; } // 받은 값도 다시 거른다
+async function rkLoad(date,n){
+  const key=date+'_'+n, c=RK[key]=RK[key]||{st:'load',rows:[],seq:0}, seq=++c.seq; c.at=Date.now(); let rows=null;
+  try{ const path=await rkCol(key), sn=await rkWait(DB.collection(path).orderBy('sec','asc').limit(RK_TOP).get()); if(sn.cached) throw new Error('offline');
+    const mine=await rkId(key).catch(()=>''); rows=sn.docs.map(d=>rkRow(d.data(),n,d.id===mine)).filter(Boolean); }catch(e){}
+  if(seq!==c.seq) return; c.st=rows?'cloud':'local'; c.rows=rows||[];
+  const el=document.getElementById('sdrank'); if(el&&el.dataset.k===key) el.innerHTML=rkHtml(sdGame());
+}
+async function rkPush(g){ // 'cloud' 새로 올림 · 'kept' 더 빠르거나 같은 기록이 이미 있음
+  const key=g.date+'_'+g.n, path=await rkCol(key), id=await rkId(key); if(!id) throw new Error('no-auth');
+  const doc=DB.doc(path+'/'+id), old=await rkWait(doc.get()), o=old.exists?old.data():null;
+  if(o&&o.sec<=g.sec) return o.sec===g.sec&&o.nick===g.nick?'cloud':'kept';
+  await rkWait(doc.set({nick:g.nick,sec:g.sec})); return 'cloud';
+}
+async function rkSubmit(){
+  const g=sdGame(); if(!rkOk(g)||g.busy||(g.sent&&g.sent!=='local')) return;
+  const el=document.getElementById('sdnick');
+  if(el){ const nick=rkClean(el.value), err=rkNickErr(nick); if(err){ document.getElementById('sdnickerr').textContent=_t(err); el.setAttribute('aria-invalid','true'); el.focus(); return; } g.nick=nick; }
+  if(!g.nick) return;
+  sdWrite(g.date,(d,s)=>{ s.nick[g.pk]=g.nick; const b=d.best[g.n]=d.best[g.n]||{}, o=b[g.pk]; if(!o||!(o.sec<=g.sec)) b[g.pk]={nick:g.nick,sec:g.sec}; });
+  g.busy=true; render();
+  try{ g.sent=await rkPush(g); }catch(e){ g.sent='local'; }
+  g.busy=false; sdSave(g); rkLoad(g.date,g.n);
+  if(view==='break'&&G.page==='sd'&&G.sd[G.sm+G.size]===g) render();
+}
+function rkHtml(g){
+  const c=RK[g.date+'_'+g.n]||{st:'load'}, rows=c.st==='local'?rkLocal(g.date,g.n,g.pk):c.rows||[];
+  return '<h2>'+_t('rk_h',g.n)+'</h2>'+(c.st==='local'?'<p class="fine" id="rklocal">'+_t('rk_local')+'</p>':'')+
+    (c.st==='load'?'<p class="fine">'+_t('rk_load')+'</p>':!rows.length?'<p class="fine">'+_t('rk_none')+'</p>':
+    '<table class="bbt rkt num"><thead><tr><th>'+_t('rk_no')+'</th><th>'+_t('rk_nick')+'</th><th>'+_t('rk_time')+'</th></tr></thead><tbody>'+
+    rows.map(r=>'<tr'+(r.me?' class="me"':'')+'><td>'+(rows.findIndex(x=>x.sec===r.sec)+1)+'</td><td>'+esc(r.nick||_t('rk_anon'))+(r.me?'<small>'+_t('rk_me')+'</small>':'')+'</td><td>'+sdClock(r.sec)+'</td></tr>').join('')+'</tbody></table>'); }
+function rkForm(g){ // 완성 뒤: 등록 칸 또는 등록 결과
+  if(g.hint) return '<p class="fine" id="rkout">'+_t('rk_hinted')+' '+_t('rk_rule')+'</p>';
+  if(!rkOk(g)) return '<p class="fine" id="rkout">'+_t('rk_range',sdClock(RK_MIN[g.n]),sdClock(RK_MAX))+'</p>';
+  const btn=k=>'<button class="btn" data-act="rkGo"'+(g.busy?' disabled':'')+'>'+_t(g.busy?'rk_busy':k)+'</button>';
+  if(g.sent) return '<p class="fine" id="rksent">'+_t({cloud:'rk_ok',kept:'rk_kept'}[g.sent]||'rk_saved')+'</p>'+(g.sent==='local'?btn('rk_retry'):'');
+  return '<div class="field"><label for="sdnick">'+_t('rk_ask')+'</label><input id="sdnick" data-k="'+g.date+'_'+g.n+'" maxlength="'+RK_LEN+'" autocomplete="off" aria-describedby="sdnickerr sdnicktip" value="'+esc(g.nick||sdStore().nick[g.pk]||'')+'"'+(g.busy?' disabled':'')+'><small class="err" id="sdnickerr" role="alert"></small><small id="sdnicktip">'+_t('rk_tip')+'</small></div>'+btn('rk_go'); }
 
 const gSeg=(act,label,items,cur)=>'<div class="seg gseg" role="radiogroup" aria-label="'+label+'">'+items.map(x=>'<button role="radio" data-act="'+act+'" data-v="'+x[0]+'" aria-checked="'+(x[0]===cur)+'">'+x[1]+'</button>').join('')+'</div>';
 const gBack=(act,label)=>'<button class="textbtn gback" data-act="'+act+'"'+(act==='brk'?' data-v="hub"':'')+'>'+I.back+label+'</button>';
@@ -3470,17 +3604,20 @@ function vBaseball(){
       '<div class="gpad p5">'+['1','2','3','4','5','6','7','8','9','0'].map(digit).join('')+'</div><div class="gacts"><button class="btn sub" data-act="bbKey" data-v="del"'+(g.cur?'':' disabled')+'>'+_t('bb_del')+'</button><button class="btn" data-act="bbKey" data-v="ok"'+(g.cur.length<n?' disabled':'')+'>'+_t('bb_ok')+'</button></div></div>')+'</main>';
 }
 function vSudoku(){
-  const g=sdGame(), n=g.n, bad=sdClash(g), w=n/2;
+  const g=sdGame(), n=g.n, bad=sdClash(g), w=n/2, day=G.sm==='day', rk=day&&RK[g.date+'_'+n];
+  if(day&&(!rk||Date.now()-rk.at>18e4)) rkLoad(g.date,n); // 순위는 3분에 한 번까지만 새로 읽는다
   const cell=i=>{ const r=Math.floor(i/n), c=i%n, v=g.v[i], cls=[g.given[i]?'gv':'',bad.has(i)?'bad':'',i===g.sel&&!g.over?'sel':'',c%w===w-1&&c<n-1?'br':'',r%2===1&&r<n-1?'bb':''].filter(Boolean).join(' ');
     return '<button class="'+cls+'" data-act="sdCell" data-v="'+i+'" aria-label="'+_t('sd_cell',r+1,c+1,v?(g.given[i]?_t('sd_given',v):v)+(bad.has(i)?_t('sd_bad'):''):_t('sd_empty'))+'"'+(g.over?' disabled':'')+'>'+(v||(g.notes[i].length?'<small>'+g.notes[i].slice().sort().join(' ')+'</small>':''))+'</button>'; };
   return top()+'<main class="wrap game"><div class="ghead">'+gBack('brk',_t('brk'))+'<b class="gleft num">'+_t('sd_time')+' <span id="sdt">'+sdClock(g.sec)+'</span></b></div><h1 class="gtitle">'+_t('sd')+'</h1>'+
-    gSeg('sdSize',_t('sd_size'),[[4,_t('sd_4')],[6,_t('sd_6')]],n)+
+    gSeg('sdMode',_t('bb_mode'),[['day',_t('sd_day')],['free',_t('bb_free')]],G.sm)+gSeg('sdSize',_t('sd_size'),[[4,_t('sd_4')],[6,_t('sd_6')]],n)+
     '<div class="sdg n'+n+' num'+(g.over?' ok':'')+'" style="--n:'+n+'">'+g.v.map((_,i)=>cell(i)).join('')+'</div>'+
-    (g.over?'<section class="gres" role="status"><h2>'+_t('sd_win')+'</h2><p class="lead">'+_t('sd_win_p',sdClock(g.sec))+'</p><button class="btn" data-act="sdNew">'+_t('sd_new')+'</button></section>':
-      '<p class="fine grule" role="status">'+(bad.size?'<b>'+_t('sd_clash')+'</b>':_t('sd_rule',n))+'</p><div class="gpad" style="--k:'+n+'">'+[...Array(n).keys()].map(k=>'<button class="gkey" data-act="sdKey" data-v="'+(k+1)+'">'+(k+1)+'</button>').join('')+'</div>'+
-      '<div class="gtools"><button data-act="sdKey" data-v="0">'+_t('sd_del')+'</button><button data-act="sdMemo" aria-pressed="'+g.memo+'">'+_t('sd_memo')+'</button><button data-act="sdHint"'+(g.hint?' disabled':'')+'>'+_t(g.hint?'sd_hint0':'sd_hint')+'</button><button data-act="sdNew">'+_t('sd_new')+'</button></div>')+'</main>';
+    (g.over?'<section class="gres" role="status"><h2>'+_t('sd_win')+'</h2><p class="lead">'+_t('sd_win_p',sdClock(g.sec))+'</p>'+(day?rkForm(g)+'<p class="fine" style="margin-top:16px">'+_t('sd_tom')+'</p>':'')+'<button class="btn'+(day?' sub':'')+'" data-act="sdNew">'+_t(day?'sd_new_free':'sd_new')+'</button></section>':
+      '<p class="fine grule" role="status">'+(bad.size?'<b>'+_t('sd_clash')+'</b>':_t('sd_rule',n))+(day?'<br><span id="rkrule">'+_t('rk_rule')+'</span>':'')+'</p><div class="gpad" style="--k:'+n+'">'+[...Array(n).keys()].map(k=>'<button class="gkey" data-act="sdKey" data-v="'+(k+1)+'">'+(k+1)+'</button>').join('')+'</div>'+
+      '<div class="gtools'+(day?' g3':'')+'"><button data-act="sdKey" data-v="0">'+_t('sd_del')+'</button><button data-act="sdMemo" aria-pressed="'+g.memo+'">'+_t('sd_memo')+'</button><button data-act="sdHint"'+(g.hint?' disabled':'')+'>'+_t(g.hint?'sd_hint0':'sd_hint')+'</button>'+(day?'':'<button data-act="sdNew">'+_t('sd_new')+'</button>')+'</div>')+
+    (day?'<section class="rank" id="sdrank" data-k="'+g.date+'_'+n+'">'+rkHtml(g)+'</section>':'')+'</main>';
 }
 document.addEventListener('keydown',e=>{ // PC 키보드 입력
+  if(e.target.id==='sdnick'){ if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){ e.preventDefault(); rkSubmit(); } return; }
   if(view!=='break'||sheet.innerHTML||e.ctrlKey||e.metaKey||e.altKey) return;
   const del=e.key==='Backspace'||e.key==='Delete', num=/^\d$/.test(e.key);
   if(G.page==='bb'){ if(num) bbKey(e.key); else if(del) bbKey('del'); else if(e.key==='Enter'&&!e.target.closest('button')) bbKey('ok'); }
@@ -3653,7 +3790,9 @@ function render(){
   else h=tab==='review'?vReview():tab==='record'?vRecord():tab==='family'?vFamily():vHome();
   const kf=view==='break'&&app.contains(document.activeElement)&&document.activeElement.matches(':focus-visible')?document.activeElement.dataset:null; // 키보드로 쓸 때 초점을 잃지 않게
   const kfSel=kf&&kf.act?'[data-act="'+kf.act+'"]'+(kf.v!==undefined?'[data-v="'+kf.v+'"]':''):'';
-  app.innerHTML=h; if(kfSel){ const b=app.querySelector(kfSel); if(b) b.focus({preventScroll:true}); }
+  const ni=view==='break'&&document.getElementById('sdnick'), nk=ni&&{k:ni.dataset.k,v:ni.value,f:document.activeElement===ni,a:ni.selectionStart,b:ni.selectionEnd}; // 적던 닉네임은 배경에서 다시 그려도 지키기
+  app.innerHTML=h; if(nk){ const i=document.getElementById('sdnick'); if(i&&i.dataset.k===nk.k){ i.value=nk.v; if(nk.f&&!i.disabled){ i.focus({preventScroll:true}); i.setSelectionRange(nk.a,nk.b); } } }
+  if(kfSel){ const b=app.querySelector(kfSel); if(b) b.focus({preventScroll:true}); }
   app.dataset.fc=view==='famcode'&&S.family?S.family.code:''; armHint(); fitFoot();
   if(view==='famcode') requestAnimationFrame(()=>piPlay());
   if(view==='home'&&tab==='family'&&S.family){ const r=S.family.read=S.family.read||{}; let ch=0; myInbox().forEach(e=>{ if(!r[e.id]){ r[e.id]=1; ch=1; } }); if(ch){ save(); const b=document.querySelector('.tb'); if(b) b.remove(); } }
@@ -3797,12 +3936,14 @@ document.addEventListener('click',e=>{
     case 'gLen': G.len=+d.v; render(); break;
     case 'bbKey': bbKey(d.v); break;
     case 'bbNew': bbNew(); break;
-    case 'sdSize': G.size=+d.v; render(); break;
+    case 'sdMode': G.sm=d.v; sdRoll(); render(); break;
+    case 'sdSize': G.size=+d.v; sdRoll(); render(); break;
+    case 'rkGo': rkSubmit(); break;
     case 'sdCell': sdGame().sel=+d.v; render(); break;
     case 'sdKey': sdKey(+d.v); break;
     case 'sdMemo': { const g=sdGame(); g.memo=!g.memo; render(); break; }
     case 'sdHint': sdHint(); break;
-    case 'sdNew': G.sd[G.size]=null; render(); scrollTo(0,0); break;
+    case 'sdNew': G.sm='free'; G.sd['free'+G.size]=null; render(); scrollTo(0,0); break;
     case 'review': if(p.wrong.length) start('review',p.wrong.slice(-3),{code:'오답 변형 복습'}); break;
     case 'recover': { let id=p.wrong[p.wrong.length-1]; if(!id){ const eps=episodes(p), done=eps.filter(x=>p.completions[x.id]).pop(); id=done?done.qs[done.qs.length-1]:episodes(p)[0].qs[0]; } start('recover',[id],{code:'연속 기록 복구'}); break; }
     case 'opt': L.sel=+d.i; render(); break;
