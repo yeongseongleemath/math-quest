@@ -1,4 +1,4 @@
-"""예비 고1 미리보기(H1a~H7e) 35문항 검산. 사용: python scripts/verify_prehs1.py  (pip install sympy)
+"""예비 고1 미리보기(H1a~H14j) 75문항 검산. 사용: python scripts/verify_prehs1.py  (pip install sympy)
 
 정답을 questions.json에서 읽지 않고 문제 조건에서 SymPy로 따로 구한 뒤,
 화면에 보이는 보기·칩 글자를 수식으로 바꿔 비교한다. 정답은 정확히 하나만 맞아야 한다.
@@ -111,6 +111,99 @@ CHECK = {
  'H7e': lambda q: one(q, lambda o: eq(rem(gen, x + 3), gen.subs(x, 3)) if 'f(3)' in o else eq(*map(val, o.split('=')))),
 }
 
+# ── 2주차(H8a~H14j): 식·행렬·범위를 화면에 보이는 지문에서 읽어 와 푼다
+R = sp.S.Reals
+
+
+def polys(q, en=False):
+    """지문과 질문에 나온 x의 식들 (차례대로)"""
+    s = ' '.join(q[f + ('_en' if en else '')] for f in ('ctx', 'q'))
+    return [P(m.strip()) for m in re.findall(r'(?:(?<![a-z])−?\d*k?x[²³]|−\(x − \d+\)²)(?: [+−] (?:\d*[a-z]+(?![a-z(])|\d+))*', s)]
+
+
+def poly(q): return polys(q)[0]
+def roots(f): return sorted(sp.roots(sp.Poly(f, x), multiple=True), key=sp.default_sort_key)
+def disc(f): return sp.discriminant(sp.Poly(f, x))
+def lst(s): return [P(p) for p in re.sub('[()]', '', s).split(',')]
+
+
+def region(s, v):
+    """'k < 0 또는 0 < k < 4' 같은 글자를 실수의 집합으로"""
+    if s == '해가 없다': return sp.S.EmptySet
+    if s == '모든 실수': return R
+    out = sp.S.EmptySet
+    for part in s.split(' 또는 '):
+        t_ = re.split(' (<|>|≤|≥|=) ', part); cur = R
+        for l, op, rr in zip(t_[::2], t_[1::2], t_[2::2]):
+            rel = {'<': sp.Lt, '>': sp.Gt, '≤': sp.Le, '≥': sp.Ge, '=': sp.Eq}[op](P(l), P(rr))
+            cur = cur & (sp.FiniteSet(P(rr)) if op == '=' else rel.as_set())
+        out |= cur
+    return out
+
+
+def regions(q, target): return one(q, lambda o: region(o, None) == target)
+def sol(rel, v): return sp.solveset(rel, v, R)
+
+
+def span(q):
+    """지문의 '0 ≤ x ≤ 3'"""
+    m = re.search(r'(−?\d+) ≤ x ≤ (−?\d+)', q['ctx']); return sp.Interval(P(m[1]), P(m[2]))
+
+
+def ext(q, fn, dom=R): return fn(poly(q), x, dom)
+def rows(txt): return sp.Matrix([lst(m) for m in re.findall(r'제\d행은? (\([^)]*\))', txt)])
+def mats(q):
+    u, v = re.split(r'B는', q['ctx']); return rows(u), rows(v)
+
+
+def abfill(q):
+    """일반 Q(x) 대신 상수 c를 두고 f(1), f(3) 조건을 확인"""
+    return fills(q, lambda u, v: all(eq(((x - 1)*(x - 3)*c + u*x + v).subs(x, n), m) for n, m in ((1, 4), (3, 10))))
+
+
+CHECK.update({
+ 'H8a': lambda q: fills(q, lambda u, v: v != 0 and u >= 0 and {sp.simplify((3 + e*sp.sqrt(u))/v) for e in (1, -1)} == set(map(sp.simplify, roots(poly(q))))),
+ 'H8b': lambda q: expr(q, disc(poly(q))),
+ 'H8c': lambda q: one(q, lambda o: all(not z.is_real for z in roots(P(o.split('=')[0])))),
+ 'H8d': lambda q: regions(q, sol(disc(poly(q)) > 0, k)),
+ 'H8e': lambda q: regions(q, sol(disc(poly(q)) > 0, k) - sp.FiniteSet(0)),
+ 'H9a': lambda q: one(q, lambda o: set(lst(o)) == set(roots(poly(q)))),
+ 'H9b': lambda q: fills(q, lambda u, v: eq(u, sum(roots(poly(q)))) and eq(v, sp.prod(roots(poly(q))))),
+ 'H9c': lambda q: expr(q, sum(roots(poly(q)))),
+ 'H9d': lambda q: expr(q, sum(z**2 for z in roots(poly(q)))),
+ 'H9e': lambda q: one(q, lambda o: set(roots(P(o.split('=')[0]))) == {-2, 5} and sp.LC(P(o.split('=')[0]), x) == 1),
+ 'H10a': lambda q: one(q, lambda o: eq(P(o.split('=')[1]), poly(q).subs(x, x - 3) - 1)),
+ 'H10b': lambda q: one(q, lambda o: set(lst(o)) == set(roots(poly(q)))),
+ 'H10c': lambda q: fills(q, lambda u, v: [u, v] == [len(sol(sp.Eq(f, 0), x)) for f in polys(q)]),
+ 'H10d': lambda q: one(q, lambda o: val(o) in sp.solve(disc(poly(q) - (2*x + k)), k)),
+ 'H10e': lambda q: regions(q, sol(disc(poly(q)) >= 0, k)),
+ 'H11a': lambda q: one(q, lambda o: lst(o) == [sp.solve(sp.diff(poly(q), x), x)[0], ext(q, sp.minimum)]),
+ 'H11b': lambda q: fills(q, lambda u, v: v == ext(q, sp.maximum) == poly(q).subs(x, u)),
+ 'H11c': lambda q: expr(q, sp.minimum(polys(q)[-1], x, R)),
+ 'H11d': lambda q: expr(q, ext(q, sp.maximum, span(q)) + ext(q, sp.minimum, span(q))),
+ 'H11e': lambda q: expr(q, ext(q, sp.minimum, span(q))),
+ 'H12a': lambda q: one(q, lambda o: set(lst(o)) == set(roots(poly(q)))),
+ 'H12b': lambda q: regions(q, sol(poly(q) < 0, x)),
+ 'H12c': lambda q: fills(q, lambda u, v: sp.Interval(-sp.oo, u) | sp.Interval(v, sp.oo) == sol(poly(q) >= 0, x)),
+ 'H12d': lambda q: one(q, lambda o: sol(x**2 + pair(o)[0]*x + pair(o)[1] < 0, x) == sp.Interval.open(-1, 3)),
+ 'H12e': lambda q: regions(q, sol(poly(q) <= 0, x)),
+ 'H13a': lambda q: expr(q, sp.Integer(sorted(map(int, re.search(r'수가 ([\d, ]+)', q['ctx'])[1].split(',')))[2])),
+ 'H13b': lambda q: expr(q, rows(q['ctx'])[1, 0]),
+ 'H13c': lambda q: fills(q, lambda u, v: sp.Matrix([[6, u], [3, v]]) == mats(q)[0] + mats(q)[1]),
+ 'H13d': lambda q: expr(q, (mats(q)[0]*mats(q)[1])[0, 1]),
+ 'H13e': lambda q: expr(q, (mats(q)[0]*mats(q)[1] - mats(q)[1]*mats(q)[0])[0, 0]),
+ 'H14a': lambda q: one(q, lambda o: all(eq(u**2 + v**2, val(o)) for u, v in sp.solve([x - y - 3, x*y - 2], [x, y]))),
+ 'H14b': abfill,
+ 'H14c': lambda q: factored(q, x**3 - 7*x + 6),
+ 'H14d': lambda q: expr(q, sp.expand((2 + 3*I)*(2 - 3*I))),
+ 'H14e': lambda q: one(q, lambda o: val(o) > 0 and val(o) in sp.solve(disc(poly(q)), k)),
+ 'H14f': lambda q: expr(q, sp.simplify(sum(1/z for z in roots(poly(q))))),
+ 'H14g': lambda q: one(q, lambda o: set(lst(o)) == set(roots(poly(q) - (x - 2)))),
+ 'H14h': lambda q: expr(q, ext(q, sp.minimum, span(q))),
+ 'H14i': lambda q: expr(q, sp.Integer(len(sol(poly(q) <= 0, x) & sp.S.Integers))),
+ 'H14j': lambda q: fills(q, lambda u, v: [u, v] == list((mats(q)[0]*mats(q)[1]).row(0))),
+})
+
 errs, types = [], {'mc': 0, 'fill': 0}
 
 
@@ -119,15 +212,18 @@ def need(cond, qid, msg):
 
 
 ids = [i for _, qs in DAYS for i in qs]
-need(ids == [f'H{d}{s}' for d in range(1, 8) for s in 'abcde'], 'EPX', 'ID 순서·개수')
+need(ids == [f'H{d}{s}' for d in range(1, 15) for s in ('abcdefghij' if d == 14 else 'abcde')], 'EPX', 'ID 순서·개수')
 need(set(CHECK) == set(ids), 'CHECK', '검산식 누락')
-need(sorted(i for i in Q if re.fullmatch(r'H\d+[a-e]', i)) == sorted(ids), 'Q', '목록 밖의 H 문항')
+need(sorted(i for i in Q if re.fullmatch(r'H\d+[a-j]', i)) == sorted(ids), 'Q', '목록 밖의 H 문항')
 for qid in ids:
     q = Q[qid]; types[q['type']] += 1
     for f in ('tag', 'ctx', 'q', 'hint', 'exp', 'coach'):
         need(q.get(f) and q.get(f + '_en'), qid, f'{f}/{f}_en 없음')
         need(not re.search('[가-힣]', q.get(f + '_en', '')), qid, f'{f}_en에 한글')
     need(not re.search('선생|교사|학원|수강|강의|유료|결제|등록', json.dumps(q, ensure_ascii=False)), qid, '금지 표현')
+    if int(re.search(r'\d+', qid)[0]) >= 8:
+        need(polys(q) == polys(q, True), qid, '한·영 지문의 식이 다름')
+        need(sorted(re.findall(r'\d+', ''.join(q['opts']))) == sorted(re.findall(r'\d+', ''.join(q.get('opts_en', q['opts'])))) if q['type'] == 'mc' else True, qid, '한·영 보기의 수가 다름')
     got = CHECK[qid](q)
     if q['type'] == 'mc':
         need(len(q['opts']) == 4 and len(set(q['opts'])) == 4, qid, '보기 4개·중복')
@@ -137,7 +233,7 @@ for qid in ids:
         need(got == [q['ans']], qid, f'정답 불일치/복수 정답: 검산 {got}, 데이터 {q["ans"]}')
         shown = f'{q["ans"] + 1}번 {q["opts"][q["ans"]]}'
         # 오답끼리도 값이 같은 보기가 없어야 한다
-        try: vs = [H3B[o] if qid == 'H3b' else val(o) for o in q['opts']]
+        try: vs = [H3B[o] if qid == 'H3b' else val(o) for o in q['opts']]; vs = vs if all(isinstance(v, sp.Expr) for v in vs) else None
         except Exception: vs = None
         if vs: need(all(not eq(u, v) for u, v in itertools.combinations(vs, 2)) or qid == 'H5e', qid, '값이 같은 보기')
     else:
@@ -148,7 +244,7 @@ for qid in ids:
     print(('OK  ' if not any(e.startswith(qid) for e in errs) else 'FAIL'), qid, q['type'].ljust(4), shown)
 for n, (title, qs) in enumerate(DAYS, 1):
     m = sum(Q[i]['type'] == 'mc' for i in qs)
-    need(m in (3, 4), f'Day {n}', f'mc {m}개')
+    need(m == 8 if n == 14 else m in (3, 4), f'Day {n}', f'mc {m}개')
 print(f'\n문항 {len(ids)}개 (mc {types["mc"]} · fill {types["fill"]}), 정답 위치 {[sum(Q[i].get("ans") == n for i in ids) for n in range(4)]}, 오류 {len(errs)}건')
 for e in errs: print('ERROR', e)
 sys.exit(bool(errs))
