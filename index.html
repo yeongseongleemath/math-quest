@@ -743,11 +743,15 @@ const I18N={
     pre_s:'공통수학1 · 하루 5문제 · 무료',
     pre_go:'Day 1 풀기',
     pre_kick:'예비 고1 · Day {0} · {1}',
-    pre_days:'1주차 날짜 고르기',
+    pre_days:'날짜 고르기',
     pre_day_done:'Day {0} (완료)',
     pre_done:'Day {0} 완료',
     pre_next_p:'다음은 Day {0} · {1}입니다.',
-    pre_wk1:'1주차 일곱 편의 마지막 날입니다. 헷갈린 날은 아래에서 다시 풀 수 있습니다.',
+    pre_end:'2주 미리보기의 최종 진단을 마쳤습니다.',
+    pre_top:'약한 단원 TOP 3',
+    pre_top_p:'날마다 마지막으로 푼 기록에서 틀린 문제를 단원별로 모았습니다.',
+    pre_top_n:'틀린 문제 {0}개',
+    pre_top_0:'지금까지 푼 기록에 틀린 문제가 없습니다.',
     pre_next:'Day {0} 이어서 풀기',
     pre_again:'Day {0} 다시 풀기',
     pre_weak:'다시 볼 개념',
@@ -809,6 +813,7 @@ const I18N={
     /* 회차·단원 이름: 한국어 이름을 그대로 키로 쓴다 (저장값·집계 값은 바뀌지 않는다). 여기 없으면 한국어 그대로 보인다 */
     names:{
       '곱셈공식':'Expansion Formulas','항등식':'Identities','나머지정리':'Remainder Theorem','인수정리':'Factor Theorem','고차식 인수분해':'Factoring Higher Degrees','복소수':'Complex Numbers','1주차 함정 총복습':'Week 1 Trap Review',
+      '판별식':'Discriminant','근과 계수의 관계':'Roots and Coefficients','이차함수와 이차방정식':'Quadratic Functions and Equations','이차함수의 최대·최소':'Maximum and Minimum','이차부등식':'Quadratic Inequalities','행렬 맛보기':'A Taste of Matrices','최종 진단':'Final Check',
       '변형 복습':'Variation review',
       '맛보기':'Warm-up','수준 테스트':'Level test','감각 체크':'Level test','오답 변형 복습':'Mistake review','연속 기록 복구':'Streak recovery','일요 복습':'Sunday review',
       '다항식':'Polynomials','방정식과 부등식':'Equations & Inequalities','경우의 수':'Counting','지수와 로그':'Exponents & Logs','수열':'Sequences','확률과 통계':'Probability & Statistics',
@@ -1409,11 +1414,15 @@ const I18N={
     pre_s:'Common Math 1 · 5 questions a day · Free',
     pre_go:'Start Day 1',
     pre_kick:'Pre-High School · Day {0} · {1}',
-    pre_days:'Choose a day in week 1',
+    pre_days:'Choose a day',
     pre_day_done:'Day {0} (done)',
     pre_done:'Day {0} complete',
     pre_next_p:'Next up is Day {0} · {1}.',
-    pre_wk1:'This is the last day of week 1. You can go back to any day below.',
+    pre_end:'You have finished the final check of the 2-week preview.',
+    pre_top:'Your top 3 weak topics',
+    pre_top_p:'Missed questions by topic, from your latest try at each day.',
+    pre_top_n:'Missed: {0}',
+    pre_top_0:'No missed questions in your record so far.',
     pre_next:'Continue to Day {0}',
     pre_again:'Redo Day {0}',
     pre_weak:'Worth another look',
@@ -1657,6 +1666,13 @@ body[data-t=classic] .btn.big{min-height:78px;font-size:23px}
 .predays button{min-height:44px;text-align:center;border:1px solid var(--line);border-radius:var(--r);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 .predays button.done{color:var(--good);border-color:var(--good)}
 .predays button[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pretop{padding:18px 16px 6px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.pretop h2{margin:0;font-size:19px;line-height:1.4}.pretop>p{margin:4px 0 10px;font-size:14px;color:var(--muted)}
+.pretop ol{list-style:none;margin:0;padding:0}
+.pretop li{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.pretop .rk{flex:none;width:20px;font-size:18px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}
+.pretop .nm{flex:1 1 90px;min-width:0}.pretop .nm b{display:block}.pretop .nm small{display:block;font-size:13px;color:var(--muted)}
+.pretop li button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--accent);border-radius:var(--r);font-size:14px;font-weight:700;color:var(--accent)}
 .homemore{border-top:1px solid var(--line)}
 .homemore summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;list-style:none}
 .homemore summary::-webkit-details-marker{display:none}
@@ -3343,9 +3359,9 @@ function finish(){
   L=null; view='result'; render(); scrollTo(0,0);
 }
 
-/* ── 예비 고1 2주 미리보기 (?mode=prehs1&day=1~7)
-   회원·코스와 별개인 가벼운 풀이. S(obsuhak.v3)·출석·오답 노트·물통에는 아무것도 적지 않고, 마친 날만 PRE_KEY에 따로 둔다 */
-const PRE=EPX.prehs1||[], PRE_KEY='obsuhak.prehs1.v1'; // {done:{날짜번호:맞힌 개수}}
+/* ── 예비 고1 2주 미리보기 (?mode=prehs1&day=1~14)
+   회원·코스와 별개인 가벼운 풀이. S(obsuhak.v3)·출석·오답 노트·물통에는 아무것도 적지 않고, 마친 날과 틀린 단원만 PRE_KEY에 따로 둔다 */
+const PRE=EPX.prehs1||[], PRE_KEY='obsuhak.prehs1.v1'; // {done:{날짜번호:맞힌 개수}, miss:{날짜번호:[틀린 문항의 tag]}}
 let PRE_BACK='';
 function preOn(){ return view==='preres'||(view==='lesson'&&!!L&&L.mode==='pre'); }
 function preLoad(){ try{ const o=JSON.parse(localStorage.getItem(PRE_KEY)||'null'); return o&&o.done?o:{done:{}}; }catch(e){ return {done:{}}; } }
@@ -3360,6 +3376,17 @@ function preBanner(){ return PRE.length?'<button class="prebn" data-act="preGo" 
 function preDays(cur){ const done=preLoad().done;
   return '<nav class="predays" aria-label="'+_t('pre_days')+'">'+PRE.map((e,i)=>{ const n=i+1, ok=done[n]!==undefined;
     return '<button data-act="preGo" data-v="'+n+'" class="'+(ok?'done':'')+'"'+(n===cur?' aria-current="true"':'')+' aria-label="'+(ok?_t('pre_day_done',n):'Day '+n)+'">'+n+'</button>'; }).join('')+'</nav>'; }
+function preHome(tag){ // 단원을 다시 풀 날: 최종 진단을 뺀 날 가운데 그 tag의 문항이 가장 많은 날 (같으면 앞선 날)
+  let day=0, max=0; PRE.slice(0,-1).forEach((e,i)=>{ const c=e[1].filter(id=>Q[id].tag===tag).length; if(c>max){ max=c; day=i+1; } }); return day; }
+function preTop(miss){ // 많이 틀린 단원 3개. 개수가 같으면 최종 진단에서 틀린 단원, 그다음 앞선 날 순서
+  const cnt={}, last=miss[PRE.length]||[];
+  Object.values(miss).forEach(ts=>ts.forEach(t=>{ cnt[t]=(cnt[t]||0)+1; }));
+  return Object.keys(cnt).map(tag=>({tag,n:cnt[tag],day:preHome(tag),fin:last.includes(tag)?1:0})).filter(w=>w.day)
+    .sort((a,b)=>b.n-a.n||b.fin-a.fin||a.day-b.day).slice(0,3); }
+function preTopCard(top3){
+  return '<section class="sec"><div class="pretop"><h2>'+_t('pre_top')+'</h2><p>'+_t(top3.length?'pre_top_p':'pre_top_0')+'</p>'+(top3.length?'<ol>'+top3.map((w,i)=>
+    '<li><span class="rk" aria-hidden="true">'+(i+1)+'</span><span class="nm"><b>'+esc(tagName(w.tag))+'</b><small>'+_t('pre_top_n',w.n)+'</small></span>'+
+    '<button data-act="preGo" data-v="'+w.day+'">'+_t('pre_again',w.day)+'</button></li>').join('')+'</ol>':'')+'</div></section>'; }
 function preStart(day){
   const e=PRE[day-1]; if(!e) return;
   if(!preOn()) PRE_BACK=view;
@@ -3373,8 +3400,9 @@ function preSettle(ok){
 }
 function preFinish(){
   const ok=L.results.filter(Boolean).length, n=L.results.length, o=preLoad(); o.done[L.day]=ok;
+  o.miss=Object.assign({},o.miss); o.miss[L.day]=L.wrongTags.slice(); // 다시 풀면 그날 기록을 새로 쓴다
   try{ localStorage.setItem(PRE_KEY,JSON.stringify(o)); }catch(e){}
-  R={mode:'pre',day:L.day,ok,n,wrongTags:[...new Set(L.wrongTags)]};
+  R={mode:'pre',day:L.day,ok,n,wrongTags:[...new Set(L.wrongTags)],top3:L.day===PRE.length?preTop(o.miss):null};
   track('session_complete',{age_group:'teen',category:'prehs1',episode:'Day '+L.day,score:ok,total:n});
   L=null; view='preres'; render(); scrollTo(0,0);
 }
@@ -3382,10 +3410,10 @@ function preExit(){ L=null; preUrl(0); view=PRE_BACK||(S.family?'who':'famsetup'
 function vPreResult(){
   const r=R, nx=PRE[r.day];
   return top(false)+'<main class="wrap page"><section class="res"><p class="eyebrow">'+_t('pre_name')+'</p><h1 class="h1">'+_t('pre_done',r.day)+'</h1>'+
-    '<div class="score num">'+r.ok+'<small> / '+r.n+'</small></div><p class="unlock">'+(nx?_t('pre_next_p',r.day+1,_n(nx[0])):_t('pre_wk1'))+'</p></section>'+
+    '<div class="score num">'+r.ok+'<small> / '+r.n+'</small></div><p class="unlock">'+(nx?_t('pre_next_p',r.day+1,_n(nx[0])):_t('pre_end'))+'</p></section>'+(r.top3?preTopCard(r.top3):'')+
     '<section class="sec"><div class="stack">'+(nx?'<button class="btn" data-act="preGo" data-v="'+(r.day+1)+'">'+_t('pre_next',r.day+1)+'</button>':'')+
       '<button class="btn sub" data-act="preGo" data-v="'+r.day+'">'+_t('pre_again',r.day)+'</button><button class="btn sub" data-act="preExit">'+_t('pre_exit')+'</button></div></section>'+
-    (r.wrongTags.length?'<section class="sec"><p class="eyebrow">'+_t('pre_weak')+'</p><ul class="list">'+r.wrongTags.map(t=>'<li><b>'+esc(tagName(t))+'</b></li>').join('')+'</ul></section>':'')+
+    (!r.top3&&r.wrongTags.length?'<section class="sec"><p class="eyebrow">'+_t('pre_weak')+'</p><ul class="list">'+r.wrongTags.map(t=>'<li><b>'+esc(tagName(t))+'</b></li>').join('')+'</ul></section>':'')+
     '<section class="sec"><p class="eyebrow">'+_t('pre_days')+'</p>'+preDays(r.day)+'</section></main>';
 }
 
