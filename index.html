@@ -739,6 +739,20 @@ const I18N={
     est_aria:'어림값',
     taste:'맛보기',
     card_course:' 과정',
+    pre_name:'예비 고1 2주 미리보기',
+    pre_s:'공통수학1 · 하루 5문제 · 무료',
+    pre_go:'Day 1 풀기',
+    pre_kick:'예비 고1 · Day {0} · {1}',
+    pre_days:'1주차 날짜 고르기',
+    pre_day_done:'Day {0} (완료)',
+    pre_done:'Day {0} 완료',
+    pre_next_p:'다음은 Day {0} · {1}입니다.',
+    pre_wk1:'1주차 일곱 편의 마지막 날입니다. 헷갈린 날은 아래에서 다시 풀 수 있습니다.',
+    pre_next:'Day {0} 이어서 풀기',
+    pre_again:'Day {0} 다시 풀기',
+    pre_weak:'다시 볼 개념',
+    pre_exit:'처음 화면으로',
+    pre_exit_p:'지금 나가면 오늘 푼 문제는 저장되지 않습니다.',
     r_home:'홈으로',
     lv_low:'입문',
     lv_mid:'기본',
@@ -794,6 +808,7 @@ const I18N={
     months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
     /* 회차·단원 이름: 한국어 이름을 그대로 키로 쓴다 (저장값·집계 값은 바뀌지 않는다). 여기 없으면 한국어 그대로 보인다 */
     names:{
+      '곱셈공식':'Expansion Formulas','항등식':'Identities','나머지정리':'Remainder Theorem','인수정리':'Factor Theorem','고차식 인수분해':'Factoring Higher Degrees','복소수':'Complex Numbers','1주차 함정 총복습':'Week 1 Trap Review',
       '변형 복습':'Variation review',
       '맛보기':'Warm-up','수준 테스트':'Level test','감각 체크':'Level test','오답 변형 복습':'Mistake review','연속 기록 복구':'Streak recovery','일요 복습':'Sunday review',
       '다항식':'Polynomials','방정식과 부등식':'Equations & Inequalities','경우의 수':'Counting','지수와 로그':'Exponents & Logs','수열':'Sequences','확률과 통계':'Probability & Statistics',
@@ -1390,6 +1405,20 @@ const I18N={
     est_aria:'Estimate',
     taste:'Warm-up',
     card_course:' course',
+    pre_name:'Pre-High School: 2-Week Preview',
+    pre_s:'Common Math 1 · 5 questions a day · Free',
+    pre_go:'Start Day 1',
+    pre_kick:'Pre-High School · Day {0} · {1}',
+    pre_days:'Choose a day in week 1',
+    pre_day_done:'Day {0} (done)',
+    pre_done:'Day {0} complete',
+    pre_next_p:'Next up is Day {0} · {1}.',
+    pre_wk1:'This is the last day of week 1. You can go back to any day below.',
+    pre_next:'Continue to Day {0}',
+    pre_again:'Redo Day {0}',
+    pre_weak:'Worth another look',
+    pre_exit:'Back to the start screen',
+    pre_exit_p:"If you leave now, today's answers won't be saved.",
     r_home:'Home',
     lv_low:'Starter',
     lv_mid:'Core',
@@ -1621,6 +1650,13 @@ body[data-t=kids] .btn.big{font-size:21px}
 body[data-t=classic] .btn.big{min-height:78px;font-size:23px}
 .pwains{text-align:center;margin:0}
 .pwasteps{margin:0 0 16px;padding-left:22px;line-height:1.9}
+.prebn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;margin:18px 0 0;padding:12px 16px;border:1px solid var(--accent);border-radius:var(--r);background:var(--sel-bg);text-align:left}
+.prebn b{display:block;font-size:16px}.prebn small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.prebn .go{display:flex;align-items:center;gap:2px;flex:none;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap}
+.predays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 0 20px}
+.predays button{min-height:44px;text-align:center;border:1px solid var(--line);border-radius:var(--r);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.predays button.done{color:var(--good);border-color:var(--good)}
+.predays button[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .homemore{border-top:1px solid var(--line)}
 .homemore summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;list-style:none}
 .homemore summary::-webkit-details-marker{display:none}
@@ -2183,7 +2219,7 @@ function enterCourse(st){ // 있으면 이어서, 없으면 새로 만든다
   else raw.courses[k].setup=Object.assign(raw.courses[k].setup,st);
   raw.cur=k; raw.onboarded=true; save(); return had;
 }
-const theme=()=>S.aud?AUD[S.aud].theme:'minimal';
+const theme=()=>preOn()?'minimal':S.aud?AUD[S.aud].theme:'minimal';
 const T=k=>I18N[LANG].tone[theme()][k];
 const fmt=n=>Number(n).toLocaleString('ko-KR');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2511,7 +2547,7 @@ function vStart(){
 function vSolo(){
   const aud=ob.maud||'adult', back=ob.wait||S.joinReq;
   return top(false)+'<main class="wrap"><section class="intro solo">'+(back?'<button class="textbtn" data-act="startBack" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;margin-left:-6px">'+I.back+_t('back')+'</button>':'')+
-    '<h1 class="h1">'+_t('who_h')+'</h1><p class="lead">'+_t('who_p')+'</p>'+
+    '<h1 class="h1">'+_t('who_h')+'</h1><p class="lead">'+_t('who_p')+'</p>'+(back?'':preBanner())+
     '<ul class="rows" role="radiogroup" aria-label="'+_t('who_aria')+'">'+Object.keys(AUD).map(k=>{ const a=AUD[k];
       return '<li><button role="radio" aria-checked="'+(aud===k)+'" data-act="soloAud" data-v="'+k+'"><span class="sw '+a.theme+'" aria-hidden="true">'+a.sw+'</span><span><b>'+a.name+'</b><small>'+a.desc+'</small></span><span class="dot" aria-hidden="true"></span></button></li>'; }).join('')+'</ul>'+
     '<div class="field"><label for="sname">'+_t('nick_opt')+'</label><input id="sname" maxlength="10" autocomplete="nickname" placeholder="'+_t('nick_ph')+'" value="'+esc(ob.sname||'')+'"></div>'+
@@ -3072,7 +3108,7 @@ function vHome(){
   return top()+'<main class="wrap page">'+
    '<section class="sec greet">'+(tone==='kids'?'<div class="row">'+mascot()+'<h1 class="h1" style="font-size:24px">'+greet+'</h1></div>':'<h1 class="h1">'+greet+'</h1>')+
    (nb?'':sw)+'</section>'+
-   '<section class="sec today">'+((!nb&&sundayBlock(p))||homeToday(p,nb))+'</section>'+
+   '<section class="sec today">'+((!nb&&sundayBlock(p))||homeToday(p,nb))+(S.aud==='teen'?preBanner():'')+'</section>'+
    (rec?'<section class="sec recover"><h3>'+(tone==='classic'?_t('rec_c'):_t('rec'))+'</h3><p>'+_t('rec_p',p.streak)+(p.freezes?_t('rec_f'):'')+'</p><button class="btn '+(tone==='kids'?'warm':'sub')+'" data-act="recover">'+_t('rec_btn')+'</button></section>':'')+
    famBanner()+(nb?'<details class="homemore" id="homemore"'+(HOME_MORE?' open':'')+'><summary>'+_t('more')+I.chev+'</summary>'+sw:weekPreview(p))+
    '<section class="sec poolsec">'+poolBadge()+'</section>'+'<section class="sec" style="padding-top:12px"><div class="streak"><div class="wd">'+waterScene(attDays(p))+'<div><p class="eyebrow">'+_t('streak')+'</p><div class="n num">'+p.streak+'<small>'+_t('day_unit',p.streak)+'</small></div><small class="wn">'+stageLine(p)+'</small></div></div>'+
@@ -3150,8 +3186,8 @@ function start(mode,ids,meta={}){
   L=Object.assign({mode,qs,idx:0,results:[],wrongTags:[]},meta); resetQ(); view='lesson'; render(); scrollTo(0,0);
   track('quiz_start',{age_group:S.aud,category:mode,episode:meta.code||'',course:courseKey(S.aud,P().setup||{}),question_count:qs.length});
 }
-function resetQ(){ const q=L.qs[L.idx], p=P();
-  const auto=(isGrown()&&p.level==='low')||(S.aud==='teen'&&p.setup.diff==='low');
+function resetQ(){ const q=L.qs[L.idx], pre=L.mode==='pre', p=pre?null:P();
+  const auto=!pre&&((isGrown()&&p.level==='low')||(S.aud==='teen'&&p.setup.diff==='low'));
   Object.assign(L,{phase:'answer',tries:0,hint:auto,qStart:Date.now(),bubble:false,hintFresh:false,sel:null,fill:q.type==='fill'?q.ans.map(()=>null):[],touched:false,val:q.type==='slider'?Math.round((q.range.min+q.range.max)/2/q.range.step)*q.range.step:0}); }
 function ready(q){ return q.type==='mc'?L.sel!==null:q.type==='fill'?L.fill.every(v=>v!==null):L.touched; }
 function isRight(q){
@@ -3203,7 +3239,7 @@ function foot(q){
   if(ph==='wrong') return '<footer class="lfoot fb bad" role="alert"><div class="wrap"><h3>'+T('wrong1')+'</h3><div class="fbt"><p>'+esc(_q(q,'coach'))+'</p></div><div class="btns"><button class="btn sub" data-act="giveup">'+T('reveal')+'</button><button class="btn bad" data-act="retry">'+T('retry')+'</button></div></div></footer>';
   return '<footer class="lfoot fb bad" role="alert"><div class="wrap"><h3>'+T('revealHead')+'</h3><div class="fbt"><p>'+_t('answer_is',esc(ansText(q)))+esc(_q(q,'exp'))+'</p>'+(q.tip?'<p class="tip">'+esc(_q(q,'tip'))+'</p>':'')+pourLine()+'</div><div class="btns"><button class="btn" data-act="next">'+T('next')+'</button></div></div></footer>';
 }
-function pourLine(){ const {ml}=poolNums(), c=POOL.crossed; return '<p class="pour"><svg viewBox="0 0 12 14" aria-hidden="true">'+drop(6,8.4,3.9,{w:.8})+'</svg>'+(c?_t('pour_c',c.lv,fmt(c.goal),fmt(c.next)):_t('pour',POUR_ML,fmt(ml)))+'</p>'; }
+function pourLine(){ if(preOn()) return ''; const {ml}=poolNums(), c=POOL.crossed; return '<p class="pour"><svg viewBox="0 0 12 14" aria-hidden="true">'+drop(6,8.4,3.9,{w:.8})+'</svg>'+(c?_t('pour_c',c.lv,fmt(c.goal),fmt(c.next)):_t('pour',POUR_ML,fmt(ml)))+'</p>'; }
 /* 문제 화면 아래 작은 물 웅덩이: 힌트의 유일한 입구.
    문제를 열면 물방울이 떨어지며 웅덩이가 HINT_WAIT 동안 차오르고(진행감), 가득 차면 말풍선이 올라온다.
    누르면 힌트 카드가 웅덩이 위로 펼쳐진다. 힌트는 문제마다 1번(한 번 열면 그 문제 동안 계속 열려 있음).
@@ -3235,14 +3271,14 @@ function armHint(){
     L.bubble=true; const b=document.getElementById('pudask'), c=document.getElementById('pudcap');
     if(b){ b.classList.add('on'); b.removeAttribute('tabindex'); b.removeAttribute('aria-hidden'); b.closest('.pud').classList.add('full'); }
     if(c) c.remove();
-    track('hint_bubble_shown',{age_group:S.aud,question_id:L.qs[idx].id});
+    track('hint_bubble_shown',{age_group:preOn()?'teen':S.aud,question_id:L.qs[idx].id});
   },left);
 }
-function openHint(via){ L.hint=true; L.bubble=false; L.hintFresh=true; render(); L.hintFresh=false; track('hint_open',{age_group:S.aud,question_id:L.qs[L.idx].id,via}); }
+function openHint(via){ L.hint=true; L.bubble=false; L.hintFresh=true; render(); L.hintFresh=false; track('hint_open',{age_group:preOn()?'teen':S.aud,question_id:L.qs[L.idx].id,via}); }
 const koOnly=q=>LANG==='en'&&/[가-힣]/.test(JSON.stringify([_q(q,'ctx'),_q(q,'q'),_q(q,'opts'),_q(q,'tpl'),q.chips])); // 아직 영어로 옮기지 않은 문항
 function vLesson(){
-  const q=L.qs[L.idx], label={taste:'맛보기',check:'수준 테스트',ep:L.code||'',review:L.code||'오답 변형 복습',recover:'연속 기록 복구',weekly:'일요 복습'}[L.mode] /* _n()이 언어에 맞춰 보여 준다 */;
-  return head()+'<main class="wrap lbody"><p class="kick">'+esc(_n(label))+' · '+_t('q_no',L.idx+1)+(q.isVar?_t('is_var'):'')+'</p>'+
+  const q=L.qs[L.idx], label={taste:'맛보기',check:'수준 테스트',ep:L.code||'',review:L.code||'오답 변형 복습',recover:'연속 기록 복구',weekly:'일요 복습',pre:L.code}[L.mode] /* _n()이 언어에 맞춰 보여 준다 */;
+  return head()+'<main class="wrap lbody">'+(L.mode==='pre'&&!L.idx&&L.phase==='answer'&&!L.tries?preDays(L.day):'')+'<p class="kick">'+esc(_n(label))+' · '+_t('q_no',L.idx+1)+(q.isVar?_t('is_var'):'')+'</p>'+
     (koOnly(q)?'<p class="ennote" lang="en">English translation coming soon · Showing original Korean question</p>':'')+
     '<p class="ctx">'+esc(_q(q,'ctx'))+'</p>'+fig(q.fig)+'<h2 class="qt">'+esc(_q(q,'q'))+'</h2>'+answerUI(q)+
     pudArea(q)+
@@ -3262,9 +3298,10 @@ function fitFoot(scroll){
   scrollBy({top:y-lo-Math.max(0,(hi-lo-h)/2),behavior:'smooth'});
 }
 addEventListener('resize',()=>fitFoot());
-function noteMiss(q){ if(L.missed===L.idx) return; L.missed=L.idx; if(L.mode==='weekly'||L.mode==='recover') return;
+function noteMiss(q){ if(L.missed===L.idx) return; L.missed=L.idx; if(L.mode==='weekly'||L.mode==='recover'||L.mode==='pre') return;
   const p=P(), w=weekOf(today()), weeks=Object.assign({},p.weeks||{}), wk=Object.assign({},weeks[w]||{}); wk[q.id]=(wk[q.id]||0)+1; weeks[w]=wk; p.weeks=weeks; save(); pushMine(S.aud); }
 function settle(ok){
+  if(L.mode==='pre') return preSettle(ok);
   const p=P(), q=L.qs[L.idx], t=today(), lg=p.log[t]||(p.log[t]={solved:0,correct:0});
   lg.solved++; if(ok) lg.correct++;
   if(ok){ if((L.mode==='review'||L.mode==='recover'||L.mode==='weekly')&&p.wrong.includes(q.id)){ p.wrong=p.wrong.filter(x=>x!==q.id); p.tags[q.tag]=Math.max(0,(p.tags[q.tag]||0)-1); } }
@@ -3281,6 +3318,7 @@ function burst(){ // 맞히면 작은 물방울이 튀어 오른다 (초등)
     s.style.background=cs[i%cs.length]; s.style.setProperty('--dx',Math.cos(a)*d+'px'); s.style.setProperty('--dy',Math.sin(a)*d+'px'); s.style.setProperty('--r',(Math.random()*540-270)+'deg'); fx.appendChild(s); setTimeout(()=>s.remove(),950); }
 }
 function finish(){
+  if(L.mode==='pre') return preFinish();
   const p=P(), t=today(), mode=L.mode, ok=L.results.filter(Boolean).length, n=L.results.length;
   R={mode,ok,n,code:L.code,title:L.title,results:L.results.slice(),qs:L.qs,wrongTags:[...new Set(L.wrongTags)],before:p.streak,fresh:false,gotFreeze:false,usedFreeze:false,poured:L.poured||0};
   track('session_complete',{age_group:S.aud,category:mode,episode:L.code||'',score:ok,total:n,poured_ml:L.poured||0});
@@ -3303,6 +3341,52 @@ function finish(){
   R.after=p.streak; R.day=t; save();
   if(S.family&&(mode==='ep'||mode==='weekly')&&R.fresh){ const others=allMembers().filter(m=>m.id!==S.me); others.forEach(m=>sendEvent(m.id,'done')); R.told=others.map(m=>m.name); publishFamily(); }
   L=null; view='result'; render(); scrollTo(0,0);
+}
+
+/* ── 예비 고1 2주 미리보기 (?mode=prehs1&day=1~7)
+   회원·코스와 별개인 가벼운 풀이. S(obsuhak.v3)·출석·오답 노트·물통에는 아무것도 적지 않고, 마친 날만 PRE_KEY에 따로 둔다 */
+const PRE=EPX.prehs1||[], PRE_KEY='obsuhak.prehs1.v1'; // {done:{날짜번호:맞힌 개수}}
+let PRE_BACK='';
+function preOn(){ return view==='preres'||(view==='lesson'&&!!L&&L.mode==='pre'); }
+function preLoad(){ try{ const o=JSON.parse(localStorage.getItem(PRE_KEY)||'null'); return o&&o.done?o:{done:{}}; }catch(e){ return {done:{}}; } }
+function preLink(){ // 주소로 바로 들어온 경우의 일차. day가 없거나 범위를 벗어나면 Day 1
+  try{ const qs=new URLSearchParams(location.search); if(qs.get('mode')!=='prehs1'||!PRE.length) return 0;
+    const d=qs.get('day')||''; return /^\d+$/.test(d)&&+d>=1&&+d<=PRE.length?+d:1; }catch(e){ return 0; } }
+function preUrl(day){ // 링크로 들어왔을 때만: 날짜를 바꾸면 주소도 맞추고(0이면 지움), 새로고침이 엉뚱한 날로 가지 않게 한다
+  try{ const qs=new URLSearchParams(location.search); if(qs.get('mode')!=='prehs1') return;
+    if(day) qs.set('day',day); else { qs.delete('mode'); qs.delete('day'); }
+    const rest=qs.toString(); history.replaceState(history.state,'',location.pathname+(rest?'?'+rest:'')+location.hash); }catch(e){} }
+function preBanner(){ return PRE.length?'<button class="prebn" data-act="preGo" data-v="1"><span><b>'+_t('pre_name')+'</b><small>'+_t('pre_s')+'</small></span><span class="go">'+_t('pre_go')+I.chev+'</span></button>':''; }
+function preDays(cur){ const done=preLoad().done;
+  return '<nav class="predays" aria-label="'+_t('pre_days')+'">'+PRE.map((e,i)=>{ const n=i+1, ok=done[n]!==undefined;
+    return '<button data-act="preGo" data-v="'+n+'" class="'+(ok?'done':'')+'"'+(n===cur?' aria-current="true"':'')+' aria-label="'+(ok?_t('pre_day_done',n):'Day '+n)+'">'+n+'</button>'; }).join('')+'</nav>'; }
+function preStart(day){
+  const e=PRE[day-1]; if(!e) return;
+  if(!preOn()) PRE_BACK=view;
+  L={mode:'pre',day,code:_t('pre_kick',day,_n(e[0])),qs:e[1].map(id=>Object.assign({},Q[id])),idx:0,results:[],wrongTags:[]};
+  resetQ(); preUrl(day); view='lesson'; render(); scrollTo(0,0);
+  track('quiz_start',{age_group:'teen',category:'prehs1',episode:'Day '+day,course:'prehs1',question_count:L.qs.length});
+}
+function preSettle(ok){
+  const q=L.qs[L.idx]; L.results.push(ok); if(!ok) L.wrongTags.push(q.tag);
+  track('problem_solved',{age_group:'teen',correct:ok,tag:q.tag,question_id:q.id,mode:'prehs1',first_try:ok&&!L.tries});
+}
+function preFinish(){
+  const ok=L.results.filter(Boolean).length, n=L.results.length, o=preLoad(); o.done[L.day]=ok;
+  try{ localStorage.setItem(PRE_KEY,JSON.stringify(o)); }catch(e){}
+  R={mode:'pre',day:L.day,ok,n,wrongTags:[...new Set(L.wrongTags)]};
+  track('session_complete',{age_group:'teen',category:'prehs1',episode:'Day '+L.day,score:ok,total:n});
+  L=null; view='preres'; render(); scrollTo(0,0);
+}
+function preExit(){ L=null; preUrl(0); view=PRE_BACK||(S.family?'who':'famsetup'); render(); scrollTo(0,0); }
+function vPreResult(){
+  const r=R, nx=PRE[r.day];
+  return top(false)+'<main class="wrap page"><section class="res"><p class="eyebrow">'+_t('pre_name')+'</p><h1 class="h1">'+_t('pre_done',r.day)+'</h1>'+
+    '<div class="score num">'+r.ok+'<small> / '+r.n+'</small></div><p class="unlock">'+(nx?_t('pre_next_p',r.day+1,_n(nx[0])):_t('pre_wk1'))+'</p></section>'+
+    '<section class="sec"><div class="stack">'+(nx?'<button class="btn" data-act="preGo" data-v="'+(r.day+1)+'">'+_t('pre_next',r.day+1)+'</button>':'')+
+      '<button class="btn sub" data-act="preGo" data-v="'+r.day+'">'+_t('pre_again',r.day)+'</button><button class="btn sub" data-act="preExit">'+_t('pre_exit')+'</button></div></section>'+
+    (r.wrongTags.length?'<section class="sec"><p class="eyebrow">'+_t('pre_weak')+'</p><ul class="list">'+r.wrongTags.map(t=>'<li><b>'+esc(tagName(t))+'</b></li>').join('')+'</ul></section>':'')+
+    '<section class="sec"><p class="eyebrow">'+_t('pre_days')+'</p>'+preDays(r.day)+'</section></main>';
 }
 
 /* ── 결과 */
@@ -3852,7 +3936,8 @@ function render(){
   if(view==='famcode'&&S.family&&app.dataset.fc===S.family.code&&document.getElementById('picopy')) return;
   applyTheme();
   let h;
-  if(view==='famwait'&&S.joinReq) h=vFamWait();
+  if(preOn()) h=view==='preres'?vPreResult():vLesson();
+  else if(view==='famwait'&&S.joinReq) h=vFamWait();
   else if(!S.family||view==='famsetup') h=vFamSetup();
   else if(view==='famcode') h=vFamCode();
   else if(view==='who'&&isFamMember()&&S.me){ view='home'; h=null; return render(); }
@@ -4029,10 +4114,13 @@ document.addEventListener('click',e=>{
     case 'retry': L.tries=1; L.phase='answer'; L.sel=null; L.fill=L.fill.map(()=>null); L.touched=false; render(); break;
     case 'giveup': L.phase='reveal'; settle(false); render(); fitFoot(true); break;
     case 'next': L.idx++; if(L.idx>=L.qs.length) finish(); else { resetQ(); render(); scrollTo(0,0); } break;
+    case 'preGo': preStart(+d.v); break;
+    case 'preExit': preExit(); break;
     case 'exit':
+      if(preOn()&&!L.idx&&L.phase==='answer'){ preExit(); break; }
       if(L.idx===0&&L.phase==='answer'){ L=null; P().onboarded&&RAW().cur?goHome():(view='setup',render()); break; }
-      openSheet('<h3>'+T('exitT')+'</h3><p>'+T('exitP')+'</p><div class="stack"><button class="btn" data-act="close">'+T('stay')+'</button><button class="btn sub" data-act="leave">'+T('leave')+'</button></div>'); break;
-    case 'leave': closeSheet(); L=null; goHome(); break;
+      openSheet('<h3>'+T('exitT')+'</h3><p>'+(preOn()?_t('pre_exit_p'):T('exitP'))+'</p><div class="stack"><button class="btn" data-act="close">'+T('stay')+'</button><button class="btn sub" data-act="leave">'+T('leave')+'</button></div>'); break;
+    case 'leave': closeSheet(); if(preOn()){ preExit(); break; } L=null; goHome(); break;
     case 'home': goHome(); break;
     case 'markHome': { el.classList.remove('bob'); void el.offsetWidth; el.classList.add('bob'); plink(5,.5);
       const atMain=view==='who'||(view==='famsetup'&&!S.family);
@@ -4041,7 +4129,7 @@ document.addEventListener('click',e=>{
         sub=tn==='kids'?_t('xs_k'):tn==='classic'?_t('xs_c'):_t('xs_m')+(L?_t('xs_l'):'');
       openSheet('<div class="xsheet"><svg class="xdrop" viewBox="0 0 84 92" aria-hidden="true"><ellipse class="rg" cx="42" cy="82" rx="26" ry="5" fill="none" stroke="var(--water)" stroke-width="1.2"/><ellipse class="rg b" cx="42" cy="82" rx="26" ry="5" fill="none" stroke="var(--water)" stroke-width="1.2"/><g class="bd">'+drop(42,56,20,{w:1.2,shadow:true})+'</g></svg>'+
         '<h3>'+ttl+'</h3><p>'+sub+'</p><div class="stack"><button class="btn" data-act="close">'+(tn==='kids'?_t('xb_k'):tn==='classic'?_t('xb'):_t('xb'))+'</button><button class="btn sub" data-act="markLeave">'+(tn==='kids'?_t('xl_k'):_t('xl'))+'</button></div></div>'); break; }
-    case 'markLeave': { const xs=sheet.querySelector('.xsheet'); if(xs) xs.classList.add('go'); plink(7,.7);
+    case 'markLeave': { preUrl(0); const xs=sheet.querySelector('.xsheet'); if(xs) xs.classList.add('go'); plink(7,.7);
       setTimeout(()=>{ closeSheet(); L=null; ob={}; tab='home'; view=S.family?'who':'famsetup'; render(); scrollTo(0,0); }, matchMedia('(prefers-reduced-motion: reduce)').matches?0:480); break; }
     case 'goToday': goToday(); break;
     case 'copyShare': copy(shareText()); break;
@@ -4119,11 +4207,12 @@ onLangChange=()=>{ // 적던 글과 초점을 지키며 지금 화면만 다시 
   if(document.getElementById('intro').innerHTML) syncSoundBtn();
   scrollTo(0,y);
 };
-render();
+const PRE_DAY=INVITE_OPEN?0:preLink(); // 초대 링크가 함께 있으면 초대가 먼저
+if(PRE_DAY) preStart(PRE_DAY); else render();
 if(INVITE) inviteFill();
 if(inviteNote) setTimeout(()=>toast(inviteNote),600);
 // 물방울 소개는 아직 본 적 없을 때만 자동으로 띄운다 (초대 링크로 온 사람은 바로 합류 화면, 승낙 대기자는 바로 대기 화면)
-if(!INVITE_OPEN&&!S.joinReq&&!S.introSeen) showIntro();
+if(!INVITE_OPEN&&!PRE_DAY&&!S.joinReq&&!S.introSeen) showIntro();
 }
 }
 /* ════════════ 문항 데이터 불러오기 ════════════

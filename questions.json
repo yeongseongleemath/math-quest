@@ -3826,6 +3826,817 @@
    "exp": "10³ = 1,000가지 (000~999).",
    "coach": "720은 숫자가 겹치지 않을 때(10 × 9 × 8)입니다."
   },
+  "H1a": {
+   "type": "fill",
+   "tag": "곱셈공식",
+   "tag_en": "Expansion formulas",
+   "ctx": "중3 곱셈공식 (a + b)² = a² + 2ab + b²를 떠올려 보세요.",
+   "ctx_en": "Recall the middle school formula (a + b)² = a² + 2ab + b².",
+   "q": "빈칸에 알맞은 수는?",
+   "q_en": "What numbers go in the blanks?",
+   "tpl": "(x + 4)² = x² + □x + □",
+   "chips": [
+    "4",
+    "8",
+    "12",
+    "16"
+   ],
+   "ans": [
+    "8",
+    "16"
+   ],
+   "hint": "a = x, b = 4를 넣으면 가운데 항은 2 × x × 4입니다.",
+   "hint_en": "Put a = x and b = 4. The middle term is 2 × x × 4.",
+   "exp": "2 × 4 = 8, 4² = 16이므로 (x + 4)² = x² + 8x + 16입니다.",
+   "exp_en": "2 × 4 = 8 and 4² = 16, so (x + 4)² = x² + 8x + 16.",
+   "coach": "가운데 항은 두 수의 곱의 2배, 마지막 항은 4의 제곱입니다.",
+   "coach_en": "The middle term is twice the product, and the last term is 4 squared."
+  },
+  "H1b": {
+   "type": "mc",
+   "tag": "곱셈공식",
+   "tag_en": "Expansion formulas",
+   "ctx": "(a + b)²에서 항이 하나 더 늘어난 고1 공식입니다.",
+   "ctx_en": "This high school formula adds one more term to (a + b)².",
+   "q": "(a + b + c)²을 바르게 전개한 것은?",
+   "q_en": "Which is the correct expansion of (a + b + c)²?",
+   "opts": [
+    "a² + b² + c²",
+    "a² + b² + c² + ab + bc + ca",
+    "a² + b² + c² + 2ab + 2bc + 2ca",
+    "a² + b² + c² + 2abc"
+   ],
+   "ans": 2,
+   "hint": "a + b를 한 덩어리 A로 보고 (A + c)²을 전개해 보세요.",
+   "hint_en": "Treat a + b as one block A and expand (A + c)².",
+   "exp": "(a + b)² + 2(a + b)c + c² = a² + b² + c² + 2ab + 2bc + 2ca입니다.",
+   "exp_en": "(a + b)² + 2(a + b)c + c² = a² + b² + c² + 2ab + 2bc + 2ca.",
+   "coach": "서로 다른 두 문자의 곱이 각각 두 번씩 나옵니다.",
+   "coach_en": "Each product of two different letters appears twice."
+  },
+  "H1c": {
+   "type": "mc",
+   "tag": "곱셈공식",
+   "tag_en": "Expansion formulas",
+   "ctx": "(a + b)³ = a³ + 3a²b + 3ab² + b³입니다.",
+   "ctx_en": "Use (a + b)³ = a³ + 3a²b + 3ab² + b³.",
+   "q": "(x + 2)³을 전개하면?",
+   "q_en": "What is the expansion of (x + 2)³?",
+   "opts": [
+    "x³ + 8",
+    "x³ + 2x² + 4x + 8",
+    "x³ + 6x² + 6x + 8",
+    "x³ + 6x² + 12x + 8"
+   ],
+   "ans": 3,
+   "hint": "a = x, b = 2를 넣고 3a²b와 3ab²을 따로 계산해 보세요.",
+   "hint_en": "Put a = x and b = 2, then work out 3a²b and 3ab² separately.",
+   "exp": "3 × x² × 2 = 6x², 3 × x × 2² = 12x, 2³ = 8이므로 x³ + 6x² + 12x + 8입니다.",
+   "exp_en": "3 × x² × 2 = 6x², 3 × x × 2² = 12x and 2³ = 8, so the answer is x³ + 6x² + 12x + 8.",
+   "coach": "3ab²에서는 b를 제곱해야 합니다. 3 × 2²은 12입니다.",
+   "coach_en": "In 3ab², remember to square b: 3 × 2² is 12."
+  },
+  "H1d": {
+   "type": "mc",
+   "tag": "곱셈공식",
+   "tag_en": "Expansion formulas",
+   "ctx": "x + y = 4, xy = 1입니다.",
+   "ctx_en": "Given that x + y = 4 and xy = 1.",
+   "q": "x³ + y³의 값은?",
+   "q_en": "What is the value of x³ + y³?",
+   "opts": [
+    "52",
+    "60",
+    "61",
+    "64"
+   ],
+   "ans": 0,
+   "hint": "x³ + y³ = (x + y)³ − 3xy(x + y)",
+   "hint_en": "x³ + y³ = (x + y)³ − 3xy(x + y)",
+   "exp": "4³ − 3 × 1 × 4 = 64 − 12 = 52입니다.",
+   "exp_en": "4³ − 3 × 1 × 4 = 64 − 12 = 52.",
+   "coach": "빼야 할 것은 3xy에 x + y까지 곱한 값입니다.",
+   "coach_en": "What you subtract is 3xy multiplied by x + y as well."
+  },
+  "H1e": {
+   "type": "mc",
+   "tag": "곱셈공식",
+   "tag_en": "Expansion formulas",
+   "ctx": "모양이 비슷한 공식을 구별하는 문제입니다.",
+   "ctx_en": "This one is about telling similar formulas apart.",
+   "q": "(x − 3)(x² + 3x + 9)를 전개하면?",
+   "q_en": "What is the expansion of (x − 3)(x² + 3x + 9)?",
+   "opts": [
+    "x³ + 27",
+    "x³ − 27",
+    "x³ − 9x − 27",
+    "(x − 3)³"
+   ],
+   "ans": 1,
+   "hint": "(a − b)(a² + ab + b²) = a³ − b³",
+   "hint_en": "(a − b)(a² + ab + b²) = a³ − b³",
+   "exp": "a = x, b = 3이므로 x³ − 3³ = x³ − 27입니다. 가운데 항은 모두 지워집니다.",
+   "exp_en": "With a = x and b = 3, it is x³ − 3³ = x³ − 27. The middle terms all cancel.",
+   "coach": "(x − 3)³과는 다른 식입니다. 앞 괄호의 부호가 결과의 부호가 됩니다.",
+   "coach_en": "This is not (x − 3)³. The sign in the first bracket becomes the sign in the result."
+  },
+  "H2a": {
+   "type": "mc",
+   "tag": "다항식",
+   "tag_en": "Polynomials",
+   "ctx": "중3 때 배운 (x + a)(x + b) = x² + (a + b)x + ab입니다.",
+   "ctx_en": "From middle school: (x + a)(x + b) = x² + (a + b)x + ab.",
+   "q": "(x + 3)(x − 5)를 전개하면?",
+   "q_en": "What is the expansion of (x + 3)(x − 5)?",
+   "opts": [
+    "x² + 2x − 15",
+    "x² − 2x − 15",
+    "x² − 2x + 15",
+    "x² − 8x − 15"
+   ],
+   "ans": 1,
+   "hint": "x의 계수는 3 + (−5), 상수항은 3 × (−5)입니다.",
+   "hint_en": "The coefficient of x is 3 + (−5), and the constant is 3 × (−5).",
+   "exp": "3 + (−5) = −2, 3 × (−5) = −15이므로 x² − 2x − 15입니다.",
+   "exp_en": "3 + (−5) = −2 and 3 × (−5) = −15, so it is x² − 2x − 15.",
+   "coach": "x의 계수는 두 수의 합, 상수항은 두 수의 곱입니다. 부호를 함께 챙기세요.",
+   "coach_en": "The x coefficient is the sum and the constant is the product. Keep the signs with the numbers."
+  },
+  "H2b": {
+   "type": "mc",
+   "tag": "항등식",
+   "tag_en": "Identities",
+   "ctx": "항등식은 x에 어떤 수를 넣어도 항상 성립하는 등식입니다.",
+   "ctx_en": "An identity is an equation that holds for every value of x.",
+   "q": "다음 중 x에 대한 항등식은?",
+   "q_en": "Which of these is an identity in x?",
+   "opts": [
+    "2x + 1 = 5",
+    "x² = 4",
+    "3(x − 1) = 3x − 3",
+    "x + 2 = 2x"
+   ],
+   "ans": 2,
+   "hint": "양변을 각각 정리했을 때 똑같은 식이 되는 것을 찾으세요.",
+   "hint_en": "Simplify both sides and look for the one where they match exactly.",
+   "exp": "3(x − 1)을 전개하면 3x − 3이라 양변이 같은 식입니다. 나머지는 특정한 x에서만 성립합니다.",
+   "exp_en": "3(x − 1) expands to 3x − 3, so both sides are the same. The others hold only for certain values of x.",
+   "coach": "몇 개의 x에서만 맞는 식은 방정식입니다.",
+   "coach_en": "If it works only for a few values of x, it is just an ordinary equation."
+  },
+  "H2c": {
+   "type": "fill",
+   "tag": "항등식",
+   "tag_en": "Identities",
+   "ctx": "ax + b = 3x − 2가 x에 대한 항등식입니다.",
+   "ctx_en": "ax + b = 3x − 2 is an identity in x.",
+   "q": "빈칸에 알맞은 수는?",
+   "q_en": "What numbers go in the blanks?",
+   "tpl": "a = □, b = □",
+   "chips": [
+    "−3",
+    "−2",
+    "2",
+    "3"
+   ],
+   "ans": [
+    "3",
+    "−2"
+   ],
+   "hint": "양변에서 같은 차수의 계수끼리 비교하세요.",
+   "hint_en": "Compare the coefficients of the same powers on both sides.",
+   "exp": "x의 계수를 비교하면 a = 3, 상수항을 비교하면 b = −2입니다.",
+   "exp_en": "Comparing x coefficients gives a = 3, and comparing constants gives b = −2.",
+   "coach": "상수항은 부호까지 그대로 비교합니다.",
+   "coach_en": "Compare the constants with their signs included."
+  },
+  "H2d": {
+   "type": "mc",
+   "tag": "항등식",
+   "tag_en": "Identities",
+   "ctx": "a(x − 1) + b(x + 2) = 5x + 1이 x에 대한 항등식입니다.",
+   "ctx_en": "a(x − 1) + b(x + 2) = 5x + 1 is an identity in x.",
+   "q": "상수 a, b의 값은?",
+   "q_en": "What are the constants a and b?",
+   "opts": [
+    "a = 2, b = 3",
+    "a = 4, b = 1",
+    "a = −3, b = 2",
+    "a = 3, b = 2"
+   ],
+   "ans": 3,
+   "hint": "괄호가 0이 되는 x = 1과 x = −2를 넣어 보세요.",
+   "hint_en": "Try x = 1 and x = −2, which make each bracket 0.",
+   "exp": "x = 1을 넣으면 3b = 6에서 b = 2, x = −2를 넣으면 −3a = −9에서 a = 3입니다.",
+   "exp_en": "x = 1 gives 3b = 6, so b = 2. x = −2 gives −3a = −9, so a = 3.",
+   "coach": "x = 1을 넣으면 a가 사라지고 b만 남습니다. 어느 문자가 남는지 확인하세요.",
+   "coach_en": "Putting x = 1 removes a and leaves b. Check which letter is left."
+  },
+  "H2e": {
+   "type": "mc",
+   "tag": "항등식",
+   "tag_en": "Identities",
+   "ctx": "(a − 2)x + (b + 1) = 0이 모든 실수 x에 대하여 성립합니다.",
+   "ctx_en": "(a − 2)x + (b + 1) = 0 holds for every real number x.",
+   "q": "상수 a, b에 대한 설명으로 옳은 것은?",
+   "q_en": "Which statement about the constants a and b is correct?",
+   "opts": [
+    "a = 2, b = −1",
+    "a = 2, b = 1",
+    "a = −2, b = −1",
+    "a, b의 값을 정할 수 없다"
+   ],
+   "opts_en": [
+    "a = 2, b = −1",
+    "a = 2, b = 1",
+    "a = −2, b = −1",
+    "a and b cannot be determined"
+   ],
+   "ans": 0,
+   "hint": "‘모든 x에 대하여’는 항등식이라는 뜻입니다. 우변은 0x + 0으로 볼 수 있습니다.",
+   "hint_en": "“For every x” means it is an identity. Read the right side as 0x + 0.",
+   "exp": "a − 2 = 0, b + 1 = 0이어야 하므로 a = 2, b = −1입니다.",
+   "exp_en": "We need a − 2 = 0 and b + 1 = 0, so a = 2 and b = −1.",
+   "coach": "x의 값을 구하는 방정식이 아닙니다. x의 계수와 상수항이 모두 0이어야 합니다.",
+   "coach_en": "You are not solving for x. Both the x coefficient and the constant must be 0."
+  },
+  "H3a": {
+   "type": "mc",
+   "tag": "함숫값",
+   "tag_en": "Function values",
+   "ctx": "이차함수 f(x) = x² − 3x + 5가 있습니다.",
+   "ctx_en": "Consider the quadratic function f(x) = x² − 3x + 5.",
+   "q": "f(2)의 값은?",
+   "q_en": "What is the value of f(2)?",
+   "opts": [
+    "3",
+    "5",
+    "7",
+    "15"
+   ],
+   "ans": 0,
+   "hint": "x 자리에 모두 2를 넣으세요.",
+   "hint_en": "Replace every x with 2.",
+   "exp": "f(2) = 4 − 6 + 5 = 3",
+   "exp_en": "f(2) = 4 − 6 + 5 = 3",
+   "coach": "−3x에 2를 넣으면 −6입니다. 부호를 확인하세요.",
+   "coach_en": "Putting 2 into −3x gives −6. Check the sign."
+  },
+  "H3b": {
+   "type": "mc",
+   "tag": "나머지정리",
+   "tag_en": "Remainder theorem",
+   "ctx": "다항식 f(x)를 x − 2로 나눈 몫이 Q(x), 나머지가 R이면 f(x) = (x − 2)Q(x) + R입니다.",
+   "ctx_en": "If dividing f(x) by x − 2 gives quotient Q(x) and remainder R, then f(x) = (x − 2)Q(x) + R.",
+   "q": "나머지 R과 항상 같은 것은?",
+   "q_en": "Which is always equal to the remainder R?",
+   "opts": [
+    "f(−2)",
+    "f(0)",
+    "f(2)",
+    "−f(2)"
+   ],
+   "ans": 2,
+   "hint": "x − 2가 0이 되는 x의 값을 넣어 보세요.",
+   "hint_en": "Substitute the value of x that makes x − 2 equal to 0.",
+   "exp": "x = 2를 넣으면 (2 − 2)Q(2)가 0이 되어 f(2) = R입니다.",
+   "exp_en": "With x = 2, (2 − 2)Q(2) becomes 0, so f(2) = R.",
+   "coach": "x − 2에 보이는 −2가 아니라, x − 2 = 0이 되는 수를 넣습니다.",
+   "coach_en": "Do not use the −2 you see in x − 2. Use the number that makes x − 2 = 0."
+  },
+  "H3c": {
+   "type": "fill",
+   "tag": "나머지정리",
+   "tag_en": "Remainder theorem",
+   "ctx": "f(x) = x³ − 2x + 1을 x + 1로 나눕니다.",
+   "ctx_en": "Divide f(x) = x³ − 2x + 1 by x + 1.",
+   "q": "빈칸에 알맞은 수는?",
+   "q_en": "What numbers go in the blanks?",
+   "tpl": "나머지 = f(□) = □",
+   "tpl_en": "Remainder = f(□) = □",
+   "chips": [
+    "−1",
+    "0",
+    "1",
+    "2"
+   ],
+   "ans": [
+    "−1",
+    "2"
+   ],
+   "hint": "x + 1 = 0이 되는 x를 f(x)에 넣으세요.",
+   "hint_en": "Put the x that makes x + 1 = 0 into f(x).",
+   "exp": "x = −1을 넣으면 f(−1) = −1 + 2 + 1 = 2입니다.",
+   "exp_en": "With x = −1, f(−1) = −1 + 2 + 1 = 2.",
+   "coach": "x + 1 = 0이면 x = −1입니다. −2x에 −1을 넣으면 +2가 됩니다.",
+   "coach_en": "x + 1 = 0 means x = −1. Putting −1 into −2x gives +2."
+  },
+  "H3d": {
+   "type": "mc",
+   "tag": "나머지정리",
+   "tag_en": "Remainder theorem",
+   "ctx": "다항식 f(x)를 x − 1로 나눈 나머지는 3, x − 2로 나눈 나머지는 5입니다.",
+   "ctx_en": "A polynomial f(x) leaves remainder 3 when divided by x − 1, and remainder 5 when divided by x − 2.",
+   "q": "f(x)를 (x − 1)(x − 2)로 나눈 나머지는?",
+   "q_en": "What is the remainder when f(x) is divided by (x − 1)(x − 2)?",
+   "opts": [
+    "8",
+    "x + 2",
+    "2x − 1",
+    "2x + 1"
+   ],
+   "ans": 3,
+   "hint": "이차식으로 나눈 나머지는 ax + b로 둘 수 있습니다. f(1) = 3, f(2) = 5를 쓰세요.",
+   "hint_en": "Dividing by a quadratic leaves a remainder of the form ax + b. Use f(1) = 3 and f(2) = 5.",
+   "exp": "a + b = 3, 2a + b = 5에서 a = 2, b = 1이므로 나머지는 2x + 1입니다.",
+   "exp_en": "a + b = 3 and 2a + b = 5 give a = 2 and b = 1, so the remainder is 2x + 1.",
+   "coach": "두 나머지를 더하는 것이 아닙니다. x = 1에서 3, x = 2에서 5가 되는지 확인하세요.",
+   "coach_en": "Do not just add the two remainders. Check that you get 3 at x = 1 and 5 at x = 2."
+  },
+  "H3e": {
+   "type": "mc",
+   "tag": "나머지정리",
+   "tag_en": "Remainder theorem",
+   "ctx": "f(x) = 4x² + 2x − 1을 2x − 1로 나눕니다.",
+   "ctx_en": "Divide f(x) = 4x² + 2x − 1 by 2x − 1.",
+   "q": "나머지는?",
+   "q_en": "What is the remainder?",
+   "opts": [
+    "5",
+    "1",
+    "−1",
+    "19"
+   ],
+   "ans": 1,
+   "hint": "2x − 1 = 0이 되는 x는 얼마일까요?",
+   "hint_en": "Which x makes 2x − 1 = 0?",
+   "exp": "x = 1/2을 넣으면 f(1/2) = 1 + 1 − 1 = 1입니다.",
+   "exp_en": "With x = 1/2, f(1/2) = 1 + 1 − 1 = 1.",
+   "coach": "x = 1이나 x = −1/2이 아니라 x = 1/2을 넣어야 합니다.",
+   "coach_en": "Use x = 1/2, not x = 1 or x = −1/2."
+  },
+  "H4a": {
+   "type": "mc",
+   "tag": "인수분해",
+   "tag_en": "Factoring",
+   "ctx": "곱해서 6, 더해서 −5가 되는 두 수를 찾는 중3 인수분해입니다.",
+   "ctx_en": "Middle school factoring: find two numbers with product 6 and sum −5.",
+   "q": "x² − 5x + 6을 인수분해하면?",
+   "q_en": "How does x² − 5x + 6 factor?",
+   "opts": [
+    "(x + 2)(x + 3)",
+    "(x − 1)(x − 6)",
+    "(x − 2)(x − 3)",
+    "(x + 1)(x − 6)"
+   ],
+   "ans": 2,
+   "hint": "두 수는 모두 음수입니다.",
+   "hint_en": "Both numbers are negative.",
+   "exp": "(−2) × (−3) = 6, (−2) + (−3) = −5이므로 (x − 2)(x − 3)입니다.",
+   "exp_en": "(−2) × (−3) = 6 and (−2) + (−3) = −5, so it is (x − 2)(x − 3).",
+   "coach": "다시 전개해서 x의 계수가 −5인지 확인해 보세요.",
+   "coach_en": "Expand your answer and check that the x coefficient is −5."
+  },
+  "H4b": {
+   "type": "mc",
+   "tag": "인수정리",
+   "tag_en": "Factor theorem",
+   "ctx": "다항식 f(x)에 대하여 f(3) = 0입니다.",
+   "ctx_en": "A polynomial f(x) satisfies f(3) = 0.",
+   "q": "반드시 f(x)의 인수인 것은?",
+   "q_en": "Which must be a factor of f(x)?",
+   "opts": [
+    "x + 3",
+    "x − 3",
+    "x",
+    "3x − 1"
+   ],
+   "ans": 1,
+   "hint": "f(3)은 f(x)를 x − 3으로 나눈 나머지입니다.",
+   "hint_en": "f(3) is the remainder when f(x) is divided by x − 3.",
+   "exp": "나머지 f(3)이 0이므로 f(x)는 x − 3으로 나누어떨어집니다.",
+   "exp_en": "The remainder f(3) is 0, so f(x) is divisible by x − 3.",
+   "coach": "x = 3일 때 0이 되는 일차식을 고르세요.",
+   "coach_en": "Choose the linear expression that becomes 0 when x = 3."
+  },
+  "H4c": {
+   "type": "fill",
+   "tag": "인수정리",
+   "tag_en": "Factor theorem",
+   "ctx": "x³ + kx + 2가 x − 1을 인수로 가집니다.",
+   "ctx_en": "x³ + kx + 2 has x − 1 as a factor.",
+   "q": "빈칸에 알맞은 수는?",
+   "q_en": "What numbers go in the blanks?",
+   "tpl": "1 + k + 2 = □  →  k = □",
+   "chips": [
+    "−3",
+    "0",
+    "1",
+    "3"
+   ],
+   "ans": [
+    "0",
+    "−3"
+   ],
+   "hint": "x = 1을 넣은 값이 0이 되어야 합니다.",
+   "hint_en": "The value at x = 1 must be 0.",
+   "exp": "1 + k + 2 = 0이므로 k = −3입니다.",
+   "exp_en": "1 + k + 2 = 0, so k = −3.",
+   "coach": "인수로 가진다는 말은 나머지가 0이라는 뜻입니다.",
+   "coach_en": "Having it as a factor means the remainder is 0."
+  },
+  "H4d": {
+   "type": "mc",
+   "tag": "인수정리",
+   "tag_en": "Factor theorem",
+   "ctx": "x³ + ax² + bx + 2가 (x − 1)(x − 2)로 나누어떨어집니다.",
+   "ctx_en": "x³ + ax² + bx + 2 is divisible by (x − 1)(x − 2).",
+   "q": "상수 a, b의 값은?",
+   "q_en": "What are the constants a and b?",
+   "opts": [
+    "a = 2, b = −1",
+    "a = −1, b = −2",
+    "a = −2, b = 1",
+    "a = −2, b = −1"
+   ],
+   "ans": 3,
+   "hint": "x = 1과 x = 2를 넣은 값이 모두 0입니다.",
+   "hint_en": "The values at x = 1 and x = 2 are both 0.",
+   "exp": "a + b = −3, 2a + b = −5를 연립하면 a = −2, b = −1입니다.",
+   "exp_en": "Solving a + b = −3 and 2a + b = −5 gives a = −2 and b = −1.",
+   "coach": "x = 2를 넣은 식 8 + 4a + 2b + 2 = 0은 2로 나누면 간단해집니다.",
+   "coach_en": "At x = 2 you get 8 + 4a + 2b + 2 = 0, which is simpler after dividing by 2."
+  },
+  "H4e": {
+   "type": "mc",
+   "tag": "인수정리",
+   "tag_en": "Factor theorem",
+   "ctx": "x³ + 2x² + kx + 4가 x + 2로 나누어떨어집니다.",
+   "ctx_en": "x³ + 2x² + kx + 4 is divisible by x + 2.",
+   "q": "상수 k의 값은?",
+   "q_en": "What is the constant k?",
+   "opts": [
+    "2",
+    "−10",
+    "−2",
+    "10"
+   ],
+   "ans": 0,
+   "hint": "x + 2 = 0이 되는 x를 넣으세요.",
+   "hint_en": "Substitute the x that makes x + 2 = 0.",
+   "exp": "x = −2를 넣으면 −8 + 8 − 2k + 4 = 0이므로 k = 2입니다.",
+   "exp_en": "With x = −2, −8 + 8 − 2k + 4 = 0, so k = 2.",
+   "coach": "x = 2를 넣으면 −10이 나옵니다. x + 2의 짝은 x = −2입니다.",
+   "coach_en": "Using x = 2 gives −10. The value that goes with x + 2 is x = −2."
+  },
+  "H5a": {
+   "type": "mc",
+   "tag": "인수분해",
+   "tag_en": "Factoring",
+   "ctx": "x²의 계수가 1이 아닌 중3 인수분해입니다.",
+   "ctx_en": "Middle school factoring where the x² coefficient is not 1.",
+   "q": "2x² + 5x + 3을 인수분해하면?",
+   "q_en": "How does 2x² + 5x + 3 factor?",
+   "opts": [
+    "(2x + 1)(x + 3)",
+    "(2x + 3)(x + 1)",
+    "(2x − 3)(x − 1)",
+    "(2x + 5)(x + 3)"
+   ],
+   "ans": 1,
+   "hint": "(2x + □)(x + □) 모양에서 곱이 3인 두 수를 넣어 보세요.",
+   "hint_en": "Try two numbers with product 3 in (2x + □)(x + □).",
+   "exp": "(2x + 3)(x + 1) = 2x² + 2x + 3x + 3 = 2x² + 5x + 3입니다.",
+   "exp_en": "(2x + 3)(x + 1) = 2x² + 2x + 3x + 3 = 2x² + 5x + 3.",
+   "coach": "1과 3의 자리를 바꾸면 가운데 항이 7x가 됩니다.",
+   "coach_en": "If you swap 1 and 3, the middle term becomes 7x."
+  },
+  "H5b": {
+   "type": "fill",
+   "tag": "인수분해",
+   "tag_en": "Factoring",
+   "ctx": "a³ + b³ = (a + b)(a² − ab + b²)입니다.",
+   "ctx_en": "Use a³ + b³ = (a + b)(a² − ab + b²).",
+   "q": "빈칸에 알맞은 수는?",
+   "q_en": "What numbers go in the blanks?",
+   "tpl": "x³ + 27 = (x + 3)(x² − □x + □)",
+   "chips": [
+    "3",
+    "6",
+    "9",
+    "27"
+   ],
+   "ans": [
+    "3",
+    "9"
+   ],
+   "hint": "27 = 3³이므로 a = x, b = 3입니다.",
+   "hint_en": "27 = 3³, so a = x and b = 3.",
+   "exp": "ab = 3x, b² = 9이므로 x³ + 27 = (x + 3)(x² − 3x + 9)입니다.",
+   "exp_en": "ab = 3x and b² = 9, so x³ + 27 = (x + 3)(x² − 3x + 9).",
+   "coach": "가운데는 2ab가 아니라 ab입니다. 완전제곱식과 다릅니다.",
+   "coach_en": "The middle term is ab, not 2ab. It is not a perfect square."
+  },
+  "H5c": {
+   "type": "mc",
+   "tag": "인수분해",
+   "tag_en": "Factoring",
+   "ctx": "x² = t로 바꾸면 x⁴ − 5x² + 4는 t² − 5t + 4가 됩니다.",
+   "ctx_en": "With x² = t, x⁴ − 5x² + 4 becomes t² − 5t + 4.",
+   "q": "x⁴ − 5x² + 4를 인수분해하면?",
+   "q_en": "How does x⁴ − 5x² + 4 factor?",
+   "opts": [
+    "(x² − 1)(x² + 4)",
+    "(x − 1)²(x − 2)²",
+    "(x + 1)(x − 1)(x + 2)(x − 2)",
+    "(x + 1)(x − 1)(x + 4)(x − 4)"
+   ],
+   "ans": 2,
+   "hint": "t² − 5t + 4 = (t − 1)(t − 4)에서 t를 x²으로 되돌리세요.",
+   "hint_en": "In t² − 5t + 4 = (t − 1)(t − 4), change t back to x².",
+   "exp": "(x² − 1)(x² − 4) = (x + 1)(x − 1)(x + 2)(x − 2)입니다.",
+   "exp_en": "(x² − 1)(x² − 4) = (x + 1)(x − 1)(x + 2)(x − 2).",
+   "coach": "x² − 4는 (x + 2)(x − 2)로 나뉩니다. (x + 4)(x − 4)가 아닙니다.",
+   "coach_en": "x² − 4 splits into (x + 2)(x − 2), not (x + 4)(x − 4)."
+  },
+  "H5d": {
+   "type": "mc",
+   "tag": "인수분해",
+   "tag_en": "Factoring",
+   "ctx": "삼차식은 먼저 값이 0이 되는 x를 찾아 인수 하나를 떼어 냅니다.",
+   "ctx_en": "For a cubic, first find an x that makes it 0, then take out one factor.",
+   "q": "x³ − 6x² + 11x − 6을 인수분해하면?",
+   "q_en": "How does x³ − 6x² + 11x − 6 factor?",
+   "opts": [
+    "(x − 1)(x − 2)(x − 3)",
+    "(x + 1)(x + 2)(x + 3)",
+    "(x − 1)²(x − 6)",
+    "(x − 1)(x + 2)(x − 3)"
+   ],
+   "ans": 0,
+   "hint": "x = 1을 넣으면 0이 됩니다. x − 1로 나눈 몫은 이차식입니다.",
+   "hint_en": "It is 0 at x = 1. Dividing by x − 1 leaves a quadratic.",
+   "exp": "(x − 1)(x² − 5x + 6) = (x − 1)(x − 2)(x − 3)입니다.",
+   "exp_en": "(x − 1)(x² − 5x + 6) = (x − 1)(x − 2)(x − 3).",
+   "coach": "상수항 −6과 x²의 계수 −6을 모두 만족하는지 확인하세요.",
+   "coach_en": "Check both the constant −6 and the x² coefficient −6."
+  },
+  "H5e": {
+   "type": "mc",
+   "tag": "인수분해",
+   "tag_en": "Factoring",
+   "ctx": "인수분해는 더 나눌 수 없을 때까지 합니다. 계수는 유리수 범위에서 생각합니다.",
+   "ctx_en": "Keep factoring until nothing splits further, using rational coefficients.",
+   "q": "x⁴ − 16을 끝까지 인수분해한 것은?",
+   "q_en": "Which is the complete factorization of x⁴ − 16?",
+   "opts": [
+    "(x² + 4)(x² − 4)",
+    "(x + 2)²(x − 2)²",
+    "(x − 2)⁴",
+    "(x² + 4)(x + 2)(x − 2)"
+   ],
+   "ans": 3,
+   "hint": "(x²)² − 4²으로 보고 합차 공식을 두 번 쓰세요.",
+   "hint_en": "See it as (x²)² − 4² and use the difference of squares twice.",
+   "exp": "(x² + 4)(x² − 4) = (x² + 4)(x + 2)(x − 2)입니다. x² + 4는 더 나뉘지 않습니다.",
+   "exp_en": "(x² + 4)(x² − 4) = (x² + 4)(x + 2)(x − 2). x² + 4 does not split further.",
+   "coach": "x² − 4가 남아 있으면 아직 끝난 것이 아닙니다. 한 번 더 나누세요.",
+   "coach_en": "If x² − 4 is still there, you are not finished. Split it once more."
+  },
+  "H6a": {
+   "type": "mc",
+   "tag": "제곱근 계산",
+   "tag_en": "Square roots",
+   "ctx": "중3 때 배운 √(a²b) = a√b를 씁니다. (a > 0, b > 0)",
+   "ctx_en": "Use √(a²b) = a√b from middle school. (a > 0, b > 0)",
+   "q": "√12 − √3을 간단히 하면?",
+   "q_en": "Simplify √12 − √3.",
+   "opts": [
+    "3",
+    "√15",
+    "√3",
+    "3√3"
+   ],
+   "ans": 2,
+   "hint": "√12 = √(4 × 3) = 2√3",
+   "hint_en": "√12 = √(4 × 3) = 2√3",
+   "exp": "2√3 − √3 = √3입니다.",
+   "exp_en": "2√3 − √3 = √3.",
+   "coach": "근호 안의 수끼리 바로 빼면 안 됩니다. 먼저 √12를 2√3으로 바꾸세요.",
+   "coach_en": "Do not subtract the numbers under the roots. Change √12 to 2√3 first."
+  },
+  "H6b": {
+   "type": "fill",
+   "tag": "복소수",
+   "tag_en": "Complex numbers",
+   "ctx": "제곱해서 −1이 되는 수를 i라고 씁니다.",
+   "ctx_en": "The number whose square is −1 is written i.",
+   "q": "빈칸에 알맞은 수는?",
+   "q_en": "What numbers go in the blanks?",
+   "tpl": "i² = □, i⁴ = □",
+   "chips": [
+    "−1",
+    "1",
+    "i",
+    "−i"
+   ],
+   "ans": [
+    "−1",
+    "1"
+   ],
+   "hint": "i⁴ = (i²)²입니다.",
+   "hint_en": "i⁴ = (i²)².",
+   "exp": "i² = −1이고, i⁴ = (−1)² = 1입니다.",
+   "exp_en": "i² = −1, and i⁴ = (−1)² = 1.",
+   "coach": "i의 거듭제곱은 i, −1, −i, 1이 차례로 반복됩니다.",
+   "coach_en": "Powers of i repeat in the order i, −1, −i, 1."
+  },
+  "H6c": {
+   "type": "mc",
+   "tag": "복소수",
+   "tag_en": "Complex numbers",
+   "ctx": "복소수의 곱셈은 문자식처럼 전개한 뒤 i² = −1로 바꿉니다.",
+   "ctx_en": "Multiply complex numbers like algebra, then replace i² with −1.",
+   "q": "(2 + i)(3 − i)를 계산하면?",
+   "q_en": "What is (2 + i)(3 − i)?",
+   "opts": [
+    "5 + i",
+    "7 + i",
+    "6 − i",
+    "7 − i"
+   ],
+   "ans": 1,
+   "hint": "(2 + i)(3 − i) = 6 − 2i + 3i − i²",
+   "hint_en": "(2 + i)(3 − i) = 6 − 2i + 3i − i²",
+   "exp": "6 + i − i² = 6 + i + 1 = 7 + i입니다.",
+   "exp_en": "6 + i − i² = 6 + i + 1 = 7 + i.",
+   "coach": "−i²은 −1이 아니라 +1입니다.",
+   "coach_en": "−i² is +1, not −1."
+  },
+  "H6d": {
+   "type": "mc",
+   "tag": "복소수",
+   "tag_en": "Complex numbers",
+   "ctx": "분모에 i가 있으면 분모의 켤레복소수를 분자와 분모에 곱합니다.",
+   "ctx_en": "When i is in the denominator, multiply top and bottom by the conjugate of the denominator.",
+   "q": "(1 + i)/(1 − i)를 간단히 하면?",
+   "q_en": "Simplify (1 + i)/(1 − i).",
+   "opts": [
+    "1",
+    "−i",
+    "2i",
+    "i"
+   ],
+   "ans": 3,
+   "hint": "분자와 분모에 1 + i를 곱하세요.",
+   "hint_en": "Multiply the top and bottom by 1 + i.",
+   "exp": "(1 + i)² = 2i, (1 − i)(1 + i) = 2이므로 2i/2 = i입니다.",
+   "exp_en": "(1 + i)² = 2i and (1 − i)(1 + i) = 2, so 2i/2 = i.",
+   "coach": "(1 + i)²에서 1 + i² = 0이므로 2i만 남습니다. 분모 2로 나누는 것도 잊지 마세요.",
+   "coach_en": "In (1 + i)², 1 + i² = 0, so only 2i is left. Then remember to divide by 2."
+  },
+  "H6e": {
+   "type": "mc",
+   "tag": "복소수",
+   "tag_en": "Complex numbers",
+   "ctx": "음수의 제곱근은 √(−a) = √a i로 먼저 바꿉니다. (a > 0)",
+   "ctx_en": "First rewrite roots of negatives as √(−a) = √a i. (a > 0)",
+   "q": "√(−2) × √(−8)의 값은?",
+   "q_en": "What is √(−2) × √(−8)?",
+   "opts": [
+    "−4",
+    "4",
+    "4i",
+    "−4i"
+   ],
+   "ans": 0,
+   "hint": "√(−2) = √2 i, √(−8) = 2√2 i",
+   "hint_en": "√(−2) = √2 i, √(−8) = 2√2 i",
+   "exp": "√2 i × 2√2 i = 4i² = −4입니다.",
+   "exp_en": "√2 i × 2√2 i = 4i² = −4.",
+   "coach": "√(−2) × √(−8)을 √16으로 묶으면 안 됩니다. 둘 다 음수일 때는 부호가 달라집니다.",
+   "coach_en": "You cannot combine √(−2) × √(−8) into √16. When both are negative, the sign changes."
+  },
+  "H7a": {
+   "type": "fill",
+   "tag": "곱셈공식",
+   "tag_en": "Expansion formulas",
+   "ctx": "x + 1/x = 3입니다. 곱셈공식 (a + b)² = a² + 2ab + b²를 다시 씁니다.",
+   "ctx_en": "Given x + 1/x = 3. Use (a + b)² = a² + 2ab + b² again.",
+   "q": "빈칸에 알맞은 수는?",
+   "q_en": "What numbers go in the blanks?",
+   "tpl": "x² + 1/x² = 3² − □ = □",
+   "chips": [
+    "2",
+    "7",
+    "9",
+    "11"
+   ],
+   "ans": [
+    "2",
+    "7"
+   ],
+   "hint": "x와 1/x을 곱하면 1이므로 2ab는 2입니다.",
+   "hint_en": "x times 1/x is 1, so 2ab is 2.",
+   "exp": "(x + 1/x)² = x² + 2 + 1/x²이므로 9 − 2 = 7입니다.",
+   "exp_en": "(x + 1/x)² = x² + 2 + 1/x², so the value is 9 − 2 = 7.",
+   "coach": "제곱하면 가운데 항 2가 생깁니다. 3²에서 그 2를 빼야 합니다.",
+   "coach_en": "Squaring creates a middle term of 2. Subtract that 2 from 3²."
+  },
+  "H7b": {
+   "type": "mc",
+   "tag": "항등식",
+   "tag_en": "Identities",
+   "ctx": "x² + ax + 6 = (x + 2)(x + b)가 x에 대한 항등식입니다.",
+   "ctx_en": "x² + ax + 6 = (x + 2)(x + b) is an identity in x.",
+   "q": "a + b의 값은? (a, b는 상수)",
+   "q_en": "What is a + b? (a and b are constants)",
+   "opts": [
+    "3",
+    "5",
+    "8",
+    "11"
+   ],
+   "ans": 2,
+   "hint": "상수항을 먼저 비교하면 2b = 6입니다.",
+   "hint_en": "Compare the constants first: 2b = 6.",
+   "exp": "b = 3이고 a = 2 + b = 5이므로 a + b = 8입니다.",
+   "exp_en": "b = 3 and a = 2 + b = 5, so a + b = 8.",
+   "coach": "a나 b만 구하고 멈추지 않았는지 확인하세요. 묻는 것은 a + b입니다.",
+   "coach_en": "Check that you did not stop at a or b. The question asks for a + b."
+  },
+  "H7c": {
+   "type": "mc",
+   "tag": "나머지정리",
+   "tag_en": "Remainder theorem",
+   "ctx": "f(x) = x³ + 2x² − x + 3을 x + 2로 나눕니다.",
+   "ctx_en": "Divide f(x) = x³ + 2x² − x + 3 by x + 2.",
+   "q": "나머지는?",
+   "q_en": "What is the remainder?",
+   "opts": [
+    "17",
+    "5",
+    "1",
+    "−5"
+   ],
+   "ans": 1,
+   "hint": "x = −2를 넣으세요. −x는 −(−2)입니다.",
+   "hint_en": "Put in x = −2. Then −x is −(−2).",
+   "exp": "f(−2) = −8 + 8 + 2 + 3 = 5",
+   "exp_en": "f(−2) = −8 + 8 + 2 + 3 = 5",
+   "coach": "x = 2를 넣으면 17, −(−2)를 −2로 쓰면 1이 나옵니다.",
+   "coach_en": "Using x = 2 gives 17, and writing −(−2) as −2 gives 1."
+  },
+  "H7d": {
+   "type": "mc",
+   "tag": "인수분해",
+   "tag_en": "Factoring",
+   "ctx": "인수정리로 인수 하나를 찾은 뒤 남은 이차식을 인수분해합니다.",
+   "ctx_en": "Find one factor with the factor theorem, then factor the quadratic that is left.",
+   "q": "x³ − 3x² + 4를 인수분해하면?",
+   "q_en": "How does x³ − 3x² + 4 factor?",
+   "opts": [
+    "(x + 1)(x − 2)²",
+    "(x − 1)(x + 2)²",
+    "(x + 1)(x + 2)(x − 2)",
+    "(x − 1)(x − 2)²"
+   ],
+   "ans": 0,
+   "hint": "x = −1을 넣어 보세요.",
+   "hint_en": "Try x = −1.",
+   "exp": "(x + 1)(x² − 4x + 4) = (x + 1)(x − 2)²입니다.",
+   "exp_en": "(x + 1)(x² − 4x + 4) = (x + 1)(x − 2)².",
+   "coach": "x = −1에서 0이면 인수는 x − 1이 아니라 x + 1입니다.",
+   "coach_en": "If the value is 0 at x = −1, the factor is x + 1, not x − 1."
+  },
+  "H7e": {
+   "type": "mc",
+   "tag": "복소수",
+   "tag_en": "Complex numbers",
+   "ctx": "1주차에 자주 틀리는 네 가지를 모았습니다.",
+   "ctx_en": "Here are four common slips from week 1.",
+   "q": "다음 중 옳은 것은?",
+   "q_en": "Which of these is correct?",
+   "opts": [
+    "√(−3) × √(−3) = 3",
+    "(x − 2)³ = x³ − 8",
+    "f(x)를 x + 3으로 나눈 나머지는 f(3)",
+    "(1 + i)² = 2i"
+   ],
+   "opts_en": [
+    "√(−3) × √(−3) = 3",
+    "(x − 2)³ = x³ − 8",
+    "Dividing f(x) by x + 3 leaves f(3)",
+    "(1 + i)² = 2i"
+   ],
+   "ans": 3,
+   "hint": "음수의 제곱근은 i로 바꾸고, 세제곱은 가운데 항까지 확인하세요.",
+   "hint_en": "Turn roots of negatives into i, and check the middle terms of a cube.",
+   "exp": "(1 + i)² = 1 + 2i + i² = 2i라서 옳습니다. √(−3) × √(−3) = −3, (x − 2)³ = x³ − 6x² + 12x − 8, x + 3으로 나눈 나머지는 f(−3)입니다.",
+   "exp_en": "(1 + i)² = 1 + 2i + i² = 2i, so it is correct. √(−3) × √(−3) = −3, (x − 2)³ = x³ − 6x² + 12x − 8, and dividing by x + 3 leaves f(−3).",
+   "coach": "나머지 셋은 부호를 놓치거나 가운데 항을 빠뜨린 식입니다.",
+   "coach_en": "The other three miss a sign or leave out the middle terms."
+  },
   "A3a": {
    "type": "mc",
    "tag": "대출 이자",
@@ -6124,6 +6935,78 @@
      "T10b",
      "T10c",
      "T10d"
+    ]
+   ]
+  ],
+  "prehs1": [
+   [
+    "곱셈공식",
+    [
+     "H1a",
+     "H1b",
+     "H1c",
+     "H1d",
+     "H1e"
+    ]
+   ],
+   [
+    "항등식",
+    [
+     "H2a",
+     "H2b",
+     "H2c",
+     "H2d",
+     "H2e"
+    ]
+   ],
+   [
+    "나머지정리",
+    [
+     "H3a",
+     "H3b",
+     "H3c",
+     "H3d",
+     "H3e"
+    ]
+   ],
+   [
+    "인수정리",
+    [
+     "H4a",
+     "H4b",
+     "H4c",
+     "H4d",
+     "H4e"
+    ]
+   ],
+   [
+    "고차식 인수분해",
+    [
+     "H5a",
+     "H5b",
+     "H5c",
+     "H5d",
+     "H5e"
+    ]
+   ],
+   [
+    "복소수",
+    [
+     "H6a",
+     "H6b",
+     "H6c",
+     "H6d",
+     "H6e"
+    ]
+   ],
+   [
+    "1주차 함정 총복습",
+    [
+     "H7a",
+     "H7b",
+     "H7c",
+     "H7d",
+     "H7e"
     ]
    ]
   ],
