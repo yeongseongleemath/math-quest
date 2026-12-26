@@ -1,0 +1,83 @@
+# 오분수학 (Obun Math)
+
+> 하루 5분 수학 습관을 만드는 무료 웹앱. 초등학생부터 어르신까지 연령에 맞는 수학·사고력 문제를 매일 한 편씩 풉니다.
+> A free web app for building a five-minute daily math habit, with short math and thinking puzzles for every age, from elementary students to seniors.
+
+- 이름 / Name: 오분수학 (Obun Math, 5-Min Math)
+- 주소 / URL: https://yeongseongleemath.github.io/math-quest/
+- 가격 / Price: 무료 / Free
+- 언어 / Languages: 한국어, English
+- 이용 환경 / Platform: 웹 브라우저, PWA 설치 가능 / Web browser, installable as a PWA
+
+## 핵심 기능
+
+- **4개 연령별 코스**: 초등, 중고등, 20~30대 성인(직장인), 어르신
+- **하루 기본 1편 + 보너스 1편**: 한 편은 5문제, 약 3분
+- **물방울 모으기**: 하루 한 편을 마치면 물방울이 하나 모이고, 연속 출석이 기록되는 습관 장치
+- **오늘의 공통 미니 스도쿠**: 모두가 같은 퍼즐을 푸는 4×4·6×6 스도쿠와 빠른 시간 랭킹
+- **숫자야구**: 쉬어가기로 즐기는 숫자 추리 게임
+- **π 가족 코드**: 원주율 π의 소수점 아래 숫자에서 찾아 만드는 우리 가족만의 코드. 가족이 함께 기록을 보며 이어 갑니다
+- **KO | EN 전환**: 한국어와 영어 화면을 한 번에 전환
+- **무료·PWA 설치**: 결제 없이 쓰고, 홈 화면에 앱처럼 설치
+
+## Key features
+
+- **Four courses by age**: Elementary, Middle & High, Adults (20s–30s, working adults), Seniors
+- **One daily episode + one bonus episode**: 5 questions each, about 3 minutes
+- **Droplets**: finish a daily episode to collect a droplet and keep your streak going
+- **Daily shared mini sudoku**: 4×4 and 6×6 puzzles that are the same for everyone, with a fastest-time ranking
+- **Number Baseball**: a number-guessing logic game for a short break
+- **π family code**: a code for your family made from digits found in the decimals of π, used to follow each other's progress
+- **KO | EN switch**: change between Korean and English in one tap
+- **Free and installable**: no payments, and it installs to the home screen as a PWA
+
+## 링크 / Links
+
+- [오분수학 시작하기 / Start](https://yeongseongleemath.github.io/math-quest/): 메인 웹앱 / The web app
+- [성인 가이드 / Guide for adults](https://yeongseongleemath.github.io/math-quest/guide-adult.html): 하루 5분 수학 습관, 사고력 퀴즈와 일상 확률 착시 (한국어) / Daily math habit, thinking puzzles and everyday probability illusions (in Korean)
+- [어르신 생활 수학 가이드 / Guide for seniors](https://yeongseongleemath.github.io/math-quest/guide-senior.html): 키오스크·장보기·고지서로 하는 생활 계산 (한국어) / Everyday calculations for seniors (in Korean)
+- [묵언수학 유튜브 / YouTube](https://www.youtube.com/@mutenessmath): 유튜브 채널 @mutenessmath / YouTube channel @mutenessmath
+
+## 자주 묻는 질문
+
+### 오분수학은 무료인가요?
+
+네. 모든 코스와 미니게임을 유료 결제 없이 무료로 쓸 수 있습니다.
+
+### 회원가입을 해야 하나요?
+
+아니요. 가입 없이 바로 시작할 수 있고, 기록은 쓰는 기기에 저장됩니다. 기록을 계정에 저장하고 싶을 때만 Google 로그인을 선택하면 됩니다.
+
+### 연령대별로 무엇이 다른가요?
+
+초등, 중고등, 20~30대 성인(직장인), 어르신 코스마다 문제와 화면이 다릅니다. 초등은 게임처럼 푸는 두뇌 워밍업, 중고등은 학년·단원별 개념 다지기, 성인은 할인·금리·보고서 같은 실생활 숫자 읽기, 어르신은 큰 글씨로 보는 생활 수학입니다.
+
+### 앱으로 설치하거나 오프라인에서 쓸 수 있나요?
+
+네. 앱스토어 없이 브라우저에서 바로 설치하는 웹앱(PWA)입니다. 아이폰은 사파리의 공유 버튼에서 ‘홈 화면에 추가’를 고르면 됩니다. 한 번 접속해 두면 인터넷이 끊겨도 저장된 문제를 풀 수 있지만, 로그인·랭킹·가족 기능에는 인터넷이 필요합니다.
+
+### 영어로도 쓸 수 있나요?
+
+네. 화면 위쪽의 KO | EN을 누르면 한국어와 영어가 바로 바뀌고, 고른 언어는 기기에 기억됩니다. 아직 번역되지 않은 문제는 한국어 원문으로 보입니다.
+
+## FAQ
+
+### Is Obun Math free?
+
+Yes. Every course and mini-game is free, with no payments.
+
+### Do I need to sign up?
+
+No. You can start right away without an account, and your progress is kept on your device. Google sign-in is optional, for saving your progress to an account.
+
+### How do the courses differ by age?
+
+Each course has its own questions and look. Elementary is a game-like brain warm-up, Middle & High builds concepts by grade and unit, Adults (20s–30s, working adults) covers everyday numbers such as discounts, interest rates and reports, and Seniors offers everyday math in large type.
+
+### Can I install it or use it offline?
+
+Yes. It is a web app (PWA) you install from the browser, with no app store. On iPhone, tap Share in Safari and choose Add to Home Screen. After your first visit, saved questions still work without a connection, but sign-in, rankings and family features need the internet.
+
+### Is it available in English?
+
+Yes. Tap KO | EN at the top of the screen to switch between Korean and English, and your choice is remembered on your device. Questions that are not translated yet appear in the original Korean.

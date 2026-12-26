@@ -42,6 +42,81 @@ const firebaseConfig = {
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#1B64DA">
 <meta name="apple-mobile-web-app-title" content="오분수학">
+<!-- 구조화 데이터(Schema.org). FAQ를 고치면 llms.txt의 자주 묻는 질문도 함께 고친다 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "오분수학",
+  "alternateName": [
+    "Obun Math",
+    "5-Min Math"
+  ],
+  "url": "https://yeongseongleemath.github.io/math-quest/",
+  "description": "하루 5분 수학 습관을 만드는 무료 웹앱. 초등·중고등·20~30대 성인·어르신 코스에서 매일 5문제를 풀고, 오늘의 공통 미니 스도쿠와 숫자야구도 즐길 수 있습니다.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web / PWA",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "오분수학은 무료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 모든 코스와 미니게임을 유료 결제 없이 무료로 쓸 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "회원가입을 해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 가입 없이 바로 시작할 수 있고, 기록은 쓰는 기기에 저장됩니다. 기록을 계정에 저장하고 싶을 때만 Google 로그인을 선택하면 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연령대별로 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "초등, 중고등, 20~30대 성인(직장인), 어르신 코스마다 문제와 화면이 다릅니다. 초등은 게임처럼 푸는 두뇌 워밍업, 중고등은 학년·단원별 개념 다지기, 성인은 할인·금리·보고서 같은 실생활 숫자 읽기, 어르신은 큰 글씨로 보는 생활 수학입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "앱으로 설치하거나 오프라인에서 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 앱스토어 없이 브라우저에서 바로 설치하는 웹앱(PWA)입니다. 아이폰은 사파리의 공유 버튼에서 ‘홈 화면에 추가’를 고르면 됩니다. 한 번 접속해 두면 인터넷이 끊겨도 저장된 문제를 풀 수 있지만, 로그인·랭킹·가족 기능에는 인터넷이 필요합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "영어로도 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 화면 위쪽의 KO | EN을 누르면 한국어와 영어가 바로 바뀌고, 고른 언어는 기기에 기억됩니다. 아직 번역되지 않은 문제는 한국어 원문으로 보입니다."
+      }
+    }
+  ]
+}
+</script>
 <script>
 /* 앱으로 설치하기(PWA): 설치 이벤트는 문항을 불러오기 전에 올 수 있어 여기서 먼저 잡아 둔다 */
 window.PWA=(function(){
