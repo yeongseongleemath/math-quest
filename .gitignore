@@ -1,3 +1,7 @@
 scripts/telegram_bot.py
 scripts/daily_log.txt
 scripts/.env
+
+# 학생 개인정보 (절대 커밋 금지)
+/input/
+/output/
