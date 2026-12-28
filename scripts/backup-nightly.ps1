@@ -17,6 +17,8 @@ $folders = @(
     'math-pdf-factory'
     'academy-sample-render'
 )
+# PC 에 없을 수 있는 폴더: 원본이 없으면 실패가 아니라 SKIP 으로 기록한다.
+$optionalFolders = 'math-pdf-factory', 'academy-sample-render'
 # 재설치/재생성 가능한 폴더. chrome-profile 은 로그인 쿠키가 있어 외장하드에 두지 않는다.
 $excludeDirs = 'node_modules', '.venv', 'venv', '__pycache__', '.pytest_cache', '.cache', 'chrome-profile'
 $excludeFiles = '.env', '.env.*', '*.pyc'
@@ -46,6 +48,10 @@ Write-Summary "START -> $backupRoot$(if ($DryRun) { ' (dry run)' })"
 foreach ($name in $folders) {
     $src = Join-Path $sourceRoot $name
     if (-not (Test-Path -LiteralPath $src)) {
+        if ($optionalFolders -contains $name) {
+            Write-Summary "SKIP $name : 원본 폴더 없음 (기존 백업본은 그대로 유지)"
+            continue
+        }
         Write-Summary "FAIL $name : 원본 폴더 없음"
         $failed++
         continue
