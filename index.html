@@ -31,12 +31,32 @@ const firebaseConfig = {
   gtag('config', id);
   window.GA_ID = id;
   if (id !== GA_PLACEHOLDER) { // 진짜 ID일 때만 gtag.js를 불러온다 (자리표시면 조용히 건너뜀)
-    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
-    s.onerror = function(){}; document.head.appendChild(s);
+    // 첫 화면과 대역폭을 다투지 않게 앱이 뜬 뒤(늦어도 load 5초 뒤) 받는다. 그 전의 이벤트는 dataLayer에 쌓였다가 함께 전송된다
+    var asked = false;
+    window.loadGA = function(){ if (asked) return; asked = true;
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+      s.onerror = function(){}; document.head.appendChild(s); };
+    addEventListener('load', function(){ setTimeout(window.loadGA, 5000); });
   }
 })();
 </script>
-<title>오분수학 — 하루 5분 수학 습관</title>
+<title>오분수학 — 하루 5분 수학, 가입 없이 무료로 풀기</title>
+<meta name="description" content="하루 5분, 5문제로 만드는 수학 습관. 초등·중고등·직장인·어르신 코스와 예비 고1 공통수학1 2주 미리보기를 가입 없이 무료로 풀어 보세요.">
+<link rel="canonical" href="https://yeongseongleemath.github.io/math-quest/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오분수학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="오분수학 — 하루 5분 수학, 가입 없이 무료로 풀기">
+<meta property="og:description" content="하루 5분, 5문제로 만드는 수학 습관. 초등·중고등·직장인·어르신 코스와 예비 고1 공통수학1 2주 미리보기를 가입 없이 무료로 풀어 보세요.">
+<meta property="og:url" content="https://yeongseongleemath.github.io/math-quest/">
+<meta property="og:image" content="https://yeongseongleemath.github.io/math-quest/icons/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="오분수학 아이콘">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="오분수학 — 하루 5분 수학, 가입 없이 무료로 풀기">
+<meta name="twitter:description" content="하루 5분, 5문제로 만드는 수학 습관. 초등·중고등·직장인·어르신 코스와 예비 고1 공통수학1 2주 미리보기를 가입 없이 무료로 풀어 보세요.">
+<meta name="twitter:image" content="https://yeongseongleemath.github.io/math-quest/icons/icon-512.png">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -53,7 +73,8 @@ const firebaseConfig = {
     "5-Min Math"
   ],
   "url": "https://yeongseongleemath.github.io/math-quest/",
-  "description": "하루 5분 수학 습관을 만드는 무료 웹앱. 초등·중고등·20~30대 성인·어르신 코스에서 매일 5문제를 풀고, 오늘의 공통 미니 스도쿠와 숫자야구도 즐길 수 있습니다.",
+  "description": "하루 5분 수학 습관을 만드는 무료 웹앱. 초등·중고등·20~30대 성인·어르신 코스에서 매일 5문제를 풀고, 예비 고1은 공통수학1 2주 미리보기(14일, 75문제)를 가입 없이 풀 수 있습니다. 오늘의 공통 미니 스도쿠와 숫자야구도 즐길 수 있습니다.",
+  "image": "https://yeongseongleemath.github.io/math-quest/icons/icon-512.png",
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Web / PWA",
   "inLanguage": [
@@ -136,11 +157,154 @@ window.PWA=(function(){
       sync(); return true; } };
 })();
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 글꼴 목록(CSS)은 화면을 막지 않게 받는다. 굵기를 범위로 적으면 같은 글꼴 파일을 쓰면서 목록 크기가 1/3로 준다 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..900&family=Noto+Serif+KR:wght@500..900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..900&family=Noto+Serif+KR:wght@500..900&display=swap"></noscript>
+<script>
+/* 정적 소개 글은 처음 온 사람에게만 보인다. 기록이 있거나 영어를 골랐거나 예비 고1·초대 링크로 오면 짧은 안내만 띄우고 바로 앱으로 넘어간다 */
+try{ if(localStorage.getItem('obsuhak.v3')||localStorage.getItem('obunmath_lang')==='en'||/[?&](mode=prehs1|invite=)/.test(location.search)) document.documentElement.classList.add('booting'); }catch(e){}
+</script>
+<style>
+/* VOICE: 대상마다 다른 말투 — 초등은 친구, 중고등·성인은 담백한 안내, 어르신은 정중한 서책
+   IDEA: 물방울 — 흩어진 방울은 후 불면 날아가지만 뭉치면 무거워진다. 화면은 종이 한 장, 박스 대신 여백과 1px 선
+   PICTURE: 문제마다 비교 막대·잔·적립 계단 SVG, 어르신은 황금나선 먹선과 Q.E.D. 낙관
+   COLOUR and TYPE: kids 그린·블루·옐로 / minimal 흰 바탕+블루 하나 / classic 한지·먹·청자·놋쇠·인주, Noto Sans KR + Noto Serif KR
+   LAYOUT: 단일 세로 컬럼(최대 600px), CTA는 하단 엄지 영역, 가로 스크롤 없음 */
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;-webkit-tap-highlight-color:transparent;word-break:keep-all;overflow-wrap:anywhere;
+  background:var(--bg);color:var(--ink);font:var(--fs)/1.6 var(--body);transition:background .25s,color .25s}
+body{--water:#3D8BEA;--drop-fill:rgba(27,100,218,.08);--drop-line:#1B64DA;--drop-hi:transparent;--drop-done:#1B64DA;--body:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--head:var(--body);
+  --bg:#FFFFFF;--surface:#F3F4F6;--ink:#111827;--muted:#6B7280;--line:#E5E7EB;--accent:#1B64DA;--accent-2:#1550B3;--accent-ink:#FFFFFF;
+  --sel-bg:#F0F5FE;--good:#0D7A5F;--good-bg:#ECF7F3;--bad:#D9383A;--bad-bg:#FDF0F0;--r:12px;--fs:16px;--fs-q:21px;--opt-h:56px;--pad:24px}
+body[data-t=kids]{--water:#1CB0F6;--drop-fill:#1CB0F6;--drop-line:#1899D6;--drop-hi:rgba(255,255,255,.75);--drop-done:#1CB0F6;--bg:#FAFDF7;--surface:#FFFFFF;--ink:#3C3C3C;--muted:#777777;--line:#E5E5E5;--accent:#58CC02;--accent-2:#58A700;--blue:#1CB0F6;--blue-2:#1899D6;--yellow:#FFC800;--yellow-2:#E0A800;
+  --sel-bg:#DDF4FF;--good:#58A700;--good-bg:#D7FFB8;--bad:#D46A00;--bad-bg:#FFF0D9;--r:16px;--fs:17px;--fs-q:22px;--opt-h:60px}
+body[data-t=classic]{--water:#5A6E74;--drop-fill:#1F1D1A;--drop-line:#1F1D1A;--drop-hi:rgba(246,241,231,.45);--drop-done:#1F1D1A;--head:"Noto Serif KR","AppleMyungjo","Batang",serif;--bg:#F6F1E7;--surface:#EFE7D8;--ink:#1F1D1A;--muted:#453F36;--line:#D8CCB6;--accent:#245953;--accent-2:#173B37;--accent-ink:#F6F1E7;
+  --gold:#6E4D14;--seal:#B33A3A;--sel-bg:#E5ECE6;--good:#245953;--good-bg:#E4ECE5;--bad:#B33A3A;--bad-bg:#F4E5DF;--r:4px;--fs:19px;--fs-q:24px;--opt-h:66px;--pad:24px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-t="minimal">
+<style>
+.wrap{max-width:600px;margin:0 auto;padding:0 var(--pad)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;max-width:600px;margin:0 auto;padding:6px var(--pad) 0}
+.mark{font-family:var(--head);font-weight:900;font-size:18px;letter-spacing:-.02em}
+body[data-t=kids] .mark{color:var(--accent)}
+body[data-t=classic] .mark{font-weight:700;letter-spacing:.08em}
+.textbtn{min-height:44px;padding:0 4px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+body[data-t=classic] .textbtn{font-size:16px}
+h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:-.02em;text-wrap:balance}
+.h1{font-size:clamp(26px,7vw,34px);line-height:1.25;font-weight:900}
+body[data-t=classic] .h1{font-weight:700;font-size:clamp(30px,8vw,38px)}
+.lead{color:var(--muted);margin:10px 0 0}
+.eyebrow{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px}
+body[data-t=classic] .eyebrow{font-size:16px;color:var(--gold);font-family:var(--head)}
+body[data-t=kids] .eyebrow{color:var(--blue-2)}
+.sec{padding:28px 0;border-top:1px solid var(--line)}
+.sec:first-child{border-top:0}
+.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+/* 버튼: 테마별 물리감 */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:0 20px;font-weight:700;font-size:17px;border-radius:var(--r);background:var(--accent);color:var(--accent-ink);transition:transform .06s,background .15s}
+.btn[disabled]{background:var(--surface);color:var(--muted);cursor:default}
+.btn.sub{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.sub[disabled]{color:var(--muted);opacity:.6}
+body[data-t=minimal] .btn:active{background:var(--accent-2)}
+body[data-t=kids] .btn{border-bottom:4px solid var(--accent-2);font-weight:900;font-size:18px;letter-spacing:.01em}
+body[data-t=kids] .btn:active{transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}
+body[data-t=kids] .btn[disabled]{background:#E5E5E5;border-bottom-color:#CFCFCF;color:#AFAFAF}
+body[data-t=kids] .btn.sub{background:#fff;color:var(--blue-2);box-shadow:none;border:2px solid var(--line);border-bottom-width:4px}
+body[data-t=kids] .btn.blue{background:var(--blue);border-bottom-color:var(--blue-2);color:#fff}
+body[data-t=kids] .btn.warm{background:var(--yellow);border-bottom-color:var(--yellow-2);color:#4B3A00}
+body[data-t=classic] .btn{min-height:62px;font-size:19px;font-family:var(--head);letter-spacing:.04em}
+body[data-t=classic] .btn:active{background:var(--accent-2)}
+body[data-t=classic] .btn.sub{box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.good{background:var(--good);color:#fff}.btn.bad{background:var(--bad);color:#fff}
+body[data-t=kids] .btn.good{border-bottom-color:#478A00}body[data-t=kids] .btn.bad{border-bottom-color:#A85300}
+.stack{display:grid;gap:10px}
+/* 언어 전환 (KO | EN) */
+.top .mark{flex:none}
+.langsw{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 4px;font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap}
+.langsw i{font-style:normal;opacity:.45}
+.langsw .on{color:var(--ink);font-weight:700}
+.top .textbtn{line-height:1.35;text-align:right}
+#langhint{display:flex;align-items:center;justify-content:center;gap:4px;padding:2px 12px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+#langhint[hidden]{display:none}
+#langhint button{min-height:40px;padding:0 8px;font-weight:700;color:var(--ink);white-space:nowrap}
+#langhint .lx{font-weight:400;font-size:18px;color:var(--muted)}
+body.introing #langhint:not([hidden]){position:fixed;z-index:61;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:0;border:0}
+body.introing #langhint span{display:none}
+.ennote{font-size:clamp(9px,2.8vw,12px);letter-spacing:-.02em;line-height:1.5;color:var(--muted);margin:0 0 10px;opacity:.9}
+html[lang=en] body{word-break:normal;overflow-wrap:break-word}
+html[lang=en] .lbody{word-break:keep-all;overflow-wrap:anywhere}
+html[lang=en] .ladder .tag,html[lang=en] .cswitch .go{flex:none}
+html[lang=en] .btn{text-align:center;padding-left:12px;padding-right:12px}
+.toast{position:fixed;left:0;right:0;margin:0 auto;bottom:100px;width:max-content;max-width:calc(100% - 40px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:var(--r);font-size:15px;font-weight:500;opacity:0;transform:translateY(12px);transition:.25s;z-index:40;pointer-events:none;text-align:center}
+.toast.on{opacity:1;transform:none}
+.scrim{position:fixed;inset:0;background:rgba(17,24,39,.4);display:flex;align-items:flex-end;justify-content:center;z-index:30}
+.sheet{background:var(--bg);width:min(600px,100%);padding:24px var(--pad) calc(24px + env(safe-area-inset-bottom));border-radius:var(--r) var(--r) 0 0;max-height:88dvh;overflow:auto;animation:rise .22s ease-out}
+.sheet p{margin:8px 0 20px;color:var(--muted)}
+.sheet textarea{width:100%;min-height:180px;font:14px/1.5 var(--body);padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);margin-bottom:12px}
+@keyframes rise{from{transform:translateY(32px);opacity:.3}}
+a.btn{text-decoration:none}
+/* 앱이 뜨기 전 정적 소개 */
+.bootmsg{display:none;padding:48px 24px;margin:0;color:var(--muted)}
+.booting .bootmsg{display:block}
+.booting .statichome{display:none}
+.statichome{padding-top:40px;padding-bottom:40px}
+.statichome .sec{margin-top:28px;padding-bottom:0}
+.statichome h2{font-size:20px;line-height:1.4}
+.statichome p:not(.eyebrow),.statichome ul{margin:10px 0 16px}
+.statichome ul{padding-left:20px}
+.statichome li{margin:6px 0}
+.statichome a:not(.btn){color:var(--accent);text-underline-offset:3px}
+</style>
+
+<div id="langhint" lang="en" role="region" aria-label="Language" hidden><span>Choose your language</span><button type="button" onclick="setLang('ko')" lang="ko">한국어</button><button type="button" onclick="setLang('en')">English</button><button type="button" class="lx" aria-label="Close" onclick="LANG_ASK=false;this.parentNode.hidden=true">×</button></div>
+<div id="app"><p class="bootmsg" data-i18n="loading">불러오는 중…</p>
+<!-- 자바스크립트가 실행되기 전(검색 로봇·AI·느린 연결)에 읽히는 소개 글. 앱이 뜨면 #app 안이 통째로 바뀐다 -->
+<main class="wrap statichome">
+<p class="eyebrow">오분수학</p>
+<h1 class="h1">하루 5분 수학, 가입 없이 무료로 풀기</h1>
+<p class="lead">오분수학은 하루 5분, 5문제로 수학 습관을 만드는 무료 웹앱입니다. 회원가입이나 설치 없이 브라우저에서 바로 풀 수 있고, 기록은 쓰는 기기에 저장됩니다.</p>
+<section class="sec">
+<h2>예비 고1 2주 무료 미리보기</h2>
+<p>고등학교 첫 수학인 공통수학1을 14일 동안 75문제로 미리 만나 봅니다. 곱셈공식과 나머지정리부터 이차부등식, 행렬까지 하루 5문제씩 풀고, 마지막 날에는 10문제로 최종 진단을 합니다. Day 1부터 Day 14까지 모두 열려 있습니다.</p>
+<a class="btn" href="./?mode=prehs1&amp;day=1">Day 1 바로 풀기</a>
+<p><a href="pre-hs1.html">예비 고1 수학 미리보기 14일 구성 보기</a></p>
+</section>
+<section class="sec">
+<h2>하루 5분 수학 코스</h2>
+<ul>
+<li><b>초등</b> 게임처럼 푸는 두뇌 워밍업</li>
+<li><b>중고등</b> 학년과 단원에 맞춘 개념 다지기</li>
+<li><b>직장인</b> 할인, 금리, 보고서 같은 실생활 숫자 읽기</li>
+<li><b>어르신</b> 큰 글씨로 보는 생활 수학</li>
+</ul>
+<p>한 편을 마치면 물방울이 하나 모이고 연속 출석이 기록됩니다. 쉬어 갈 때는 미니 스도쿠와 숫자야구를 즐길 수 있습니다.</p>
+</section>
+<section class="sec">
+<h2>더 읽어 보기</h2>
+<ul>
+<li><a href="guide-adult.html">성인을 위한 하루 5분 수학 가이드</a></li>
+<li><a href="guide-senior.html">어르신 생활 수학 가이드</a></li>
+<li><a href="https://www.youtube.com/@mutenessmath" target="_blank" rel="noopener noreferrer">묵언수학 유튜브</a></li>
+</ul>
+<noscript><p>문제를 풀려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+</section>
+</main></div>
+<script>/* 문항은 아래 긴 스크립트를 읽는 동안 미리 받아 둔다 (맨 아래 불러오기에서 이어 쓴다) */
+window.QREQ=fetch('./questions.json',{cache:'no-cache'}); window.QREQ.catch(function(){});</script>
 <!-- 화면 문구 사전(I18N)과 언어 상태. 문항 원본은 questions.json에 그대로 둔다 -->
 <script>
 const I18N={
   ko:{
-    title:'오분수학 — 하루 5분 수학 습관',
+    title:'오분수학 — 하루 5분 수학, 가입 없이 무료로 풀기', // title 태그와 같은 문구로 맞춘다
     tone:{
  kids:{right:['정답! 최고야','와, 맞았어!','완벽해!','굉장해!'],wrong1:'아깝다! 한 번 더 생각해 볼까?',retry:'다시 해볼래',reveal:'정답 볼래',revealHead:'괜찮아, 이렇게 풀면 돼',next:'계속',check:'확인',hint:'힌트',
    exitT:'여기서 그만할까?',exitP:'끝까지 풀어야 오늘 물방울이 모여!',stay:'계속 풀래',leave:'그만할래',done:'오늘 워밍업 완료!'},
@@ -756,6 +920,12 @@ const I18N={
     pre_again:'Day {0} 다시 풀기',
     pre_weak:'다시 볼 개념',
     pre_exit:'처음 화면으로',
+    pre_more:'이어서 해 보기',
+    pre_share:'친구에게 Day 1 보내기',
+    pre_yt:'묵언수학 유튜브 보기',
+    pre_lib:'자료실 보기',
+    pre_sh_x:'예비 고1 공통수학1 미리보기, 하루 5문제씩 무료로 풀 수 있어. 가입 없이 Day 1부터 바로 열려.',
+    pre_sh_ok:'Day 1 링크를 복사했어요. 친구에게 붙여 넣어 보내 주세요.',
     pre_exit_p:'지금 나가면 오늘 푼 문제는 저장되지 않습니다.',
     r_home:'홈으로',
     lv_low:'입문',
@@ -1427,6 +1597,12 @@ const I18N={
     pre_again:'Redo Day {0}',
     pre_weak:'Worth another look',
     pre_exit:'Back to the start screen',
+    pre_more:'Keep going',
+    pre_share:'Send Day 1 to a friend',
+    pre_yt:'Watch on YouTube',
+    pre_lib:'Open the library',
+    pre_sh_x:'Try a free preview of Common Math 1: five questions a day, no sign-up. Day 1 opens right away.',
+    pre_sh_ok:'Day 1 link copied. Paste it to a friend.',
     pre_exit_p:"If you leave now, today's answers won't be saved.",
     r_home:'Home',
     lv_low:'Starter',
@@ -1487,101 +1663,7 @@ function setLang(l){ LANG=l==='en'?'en':'ko'; LANG_ASK=false; try{ localStorage.
   const h=document.getElementById('langhint'); if(h) h.hidden=true; applyLang(); if(onLangChange) onLangChange(); }
 applyLang();
 </script>
-<meta name="claude:search" content="작은 물방울이 모여 무게가 되듯 매일 5분씩 수학 개념을 쌓는 학습 앱 프로토타입. 초등학생은 통통 튀는 물방울 게임형, 중고등·직장인은 1px 선과 물결 파문의 미니멀, 어르신은 한지 위 먹물 방울과 큰 글씨 테마로 문제를 풀고, 맞힐수록 방울이 뭉쳐 커진다. 연속 출석, 다음 편 무료 해금, 일요 복습, 수준 테스트가 있는 습관형 수학 앱.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@500;700;900&display=swap">
-<style>
-/* VOICE: 대상마다 다른 말투 — 초등은 친구, 중고등·성인은 담백한 안내, 어르신은 정중한 서책
-   IDEA: 물방울 — 흩어진 방울은 후 불면 날아가지만 뭉치면 무거워진다. 화면은 종이 한 장, 박스 대신 여백과 1px 선
-   PICTURE: 문제마다 비교 막대·잔·적립 계단 SVG, 어르신은 황금나선 먹선과 Q.E.D. 낙관
-   COLOUR and TYPE: kids 그린·블루·옐로 / minimal 흰 바탕+블루 하나 / classic 한지·먹·청자·놋쇠·인주, Noto Sans KR + Noto Serif KR
-   LAYOUT: 단일 세로 컬럼(최대 600px), CTA는 하단 엄지 영역, 가로 스크롤 없음 */
-*{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;overflow-x:clip;-webkit-tap-highlight-color:transparent;word-break:keep-all;overflow-wrap:anywhere;
-  background:var(--bg);color:var(--ink);font:var(--fs)/1.6 var(--body);transition:background .25s,color .25s}
-body{--water:#3D8BEA;--drop-fill:rgba(27,100,218,.08);--drop-line:#1B64DA;--drop-hi:transparent;--drop-done:#1B64DA;--body:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--head:var(--body);
-  --bg:#FFFFFF;--surface:#F3F4F6;--ink:#111827;--muted:#6B7280;--line:#E5E7EB;--accent:#1B64DA;--accent-2:#1550B3;--accent-ink:#FFFFFF;
-  --sel-bg:#F0F5FE;--good:#0D7A5F;--good-bg:#ECF7F3;--bad:#D9383A;--bad-bg:#FDF0F0;--r:12px;--fs:16px;--fs-q:21px;--opt-h:56px;--pad:24px}
-body[data-t=kids]{--water:#1CB0F6;--drop-fill:#1CB0F6;--drop-line:#1899D6;--drop-hi:rgba(255,255,255,.75);--drop-done:#1CB0F6;--bg:#FAFDF7;--surface:#FFFFFF;--ink:#3C3C3C;--muted:#777777;--line:#E5E5E5;--accent:#58CC02;--accent-2:#58A700;--blue:#1CB0F6;--blue-2:#1899D6;--yellow:#FFC800;--yellow-2:#E0A800;
-  --sel-bg:#DDF4FF;--good:#58A700;--good-bg:#D7FFB8;--bad:#D46A00;--bad-bg:#FFF0D9;--r:16px;--fs:17px;--fs-q:22px;--opt-h:60px}
-body[data-t=classic]{--water:#5A6E74;--drop-fill:#1F1D1A;--drop-line:#1F1D1A;--drop-hi:rgba(246,241,231,.45);--drop-done:#1F1D1A;--head:"Noto Serif KR","AppleMyungjo","Batang",serif;--bg:#F6F1E7;--surface:#EFE7D8;--ink:#1F1D1A;--muted:#453F36;--line:#D8CCB6;--accent:#245953;--accent-2:#173B37;--accent-ink:#F6F1E7;
-  --gold:#6E4D14;--seal:#B33A3A;--sel-bg:#E5ECE6;--good:#245953;--good-bg:#E4ECE5;--bad:#B33A3A;--bad-bg:#F4E5DF;--r:4px;--fs:19px;--fs-q:24px;--opt-h:66px;--pad:24px}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
-button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.num{font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body data-t="minimal">
-<style>
-.wrap{max-width:600px;margin:0 auto;padding:0 var(--pad)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;max-width:600px;margin:0 auto;padding:6px var(--pad) 0}
-.mark{font-family:var(--head);font-weight:900;font-size:18px;letter-spacing:-.02em}
-body[data-t=kids] .mark{color:var(--accent)}
-body[data-t=classic] .mark{font-weight:700;letter-spacing:.08em}
-.textbtn{min-height:44px;padding:0 4px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
-body[data-t=classic] .textbtn{font-size:16px}
-h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:-.02em;text-wrap:balance}
-.h1{font-size:clamp(26px,7vw,34px);line-height:1.25;font-weight:900}
-body[data-t=classic] .h1{font-weight:700;font-size:clamp(30px,8vw,38px)}
-.lead{color:var(--muted);margin:10px 0 0}
-.eyebrow{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px}
-body[data-t=classic] .eyebrow{font-size:16px;color:var(--gold);font-family:var(--head)}
-body[data-t=kids] .eyebrow{color:var(--blue-2)}
-.sec{padding:28px 0;border-top:1px solid var(--line)}
-.sec:first-child{border-top:0}
-.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-/* 버튼: 테마별 물리감 */
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:0 20px;font-weight:700;font-size:17px;border-radius:var(--r);background:var(--accent);color:var(--accent-ink);transition:transform .06s,background .15s}
-.btn[disabled]{background:var(--surface);color:var(--muted);cursor:default}
-.btn.sub{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.btn.sub[disabled]{color:var(--muted);opacity:.6}
-body[data-t=minimal] .btn:active{background:var(--accent-2)}
-body[data-t=kids] .btn{border-bottom:4px solid var(--accent-2);font-weight:900;font-size:18px;letter-spacing:.01em}
-body[data-t=kids] .btn:active{transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}
-body[data-t=kids] .btn[disabled]{background:#E5E5E5;border-bottom-color:#CFCFCF;color:#AFAFAF}
-body[data-t=kids] .btn.sub{background:#fff;color:var(--blue-2);box-shadow:none;border:2px solid var(--line);border-bottom-width:4px}
-body[data-t=kids] .btn.blue{background:var(--blue);border-bottom-color:var(--blue-2);color:#fff}
-body[data-t=kids] .btn.warm{background:var(--yellow);border-bottom-color:var(--yellow-2);color:#4B3A00}
-body[data-t=classic] .btn{min-height:62px;font-size:19px;font-family:var(--head);letter-spacing:.04em}
-body[data-t=classic] .btn:active{background:var(--accent-2)}
-body[data-t=classic] .btn.sub{box-shadow:inset 0 0 0 1px var(--ink)}
-.btn.good{background:var(--good);color:#fff}.btn.bad{background:var(--bad);color:#fff}
-body[data-t=kids] .btn.good{border-bottom-color:#478A00}body[data-t=kids] .btn.bad{border-bottom-color:#A85300}
-.stack{display:grid;gap:10px}
-/* 언어 전환 (KO | EN) */
-.top .mark{flex:none}
-.langsw{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 4px;font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap}
-.langsw i{font-style:normal;opacity:.45}
-.langsw .on{color:var(--ink);font-weight:700}
-.top .textbtn{line-height:1.35;text-align:right}
-#langhint{display:flex;align-items:center;justify-content:center;gap:4px;padding:2px 12px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
-#langhint[hidden]{display:none}
-#langhint button{min-height:40px;padding:0 8px;font-weight:700;color:var(--ink);white-space:nowrap}
-#langhint .lx{font-weight:400;font-size:18px;color:var(--muted)}
-body.introing #langhint:not([hidden]){position:fixed;z-index:61;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:0;border:0}
-body.introing #langhint span{display:none}
-.ennote{font-size:clamp(9px,2.8vw,12px);letter-spacing:-.02em;line-height:1.5;color:var(--muted);margin:0 0 10px;opacity:.9}
-html[lang=en] body{word-break:normal;overflow-wrap:break-word}
-html[lang=en] .lbody{word-break:keep-all;overflow-wrap:anywhere}
-html[lang=en] .ladder .tag,html[lang=en] .cswitch .go{flex:none}
-html[lang=en] .btn{text-align:center;padding-left:12px;padding-right:12px}
-.toast{position:fixed;left:0;right:0;margin:0 auto;bottom:100px;width:max-content;max-width:calc(100% - 40px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:var(--r);font-size:15px;font-weight:500;opacity:0;transform:translateY(12px);transition:.25s;z-index:40;pointer-events:none;text-align:center}
-.toast.on{opacity:1;transform:none}
-.scrim{position:fixed;inset:0;background:rgba(17,24,39,.4);display:flex;align-items:flex-end;justify-content:center;z-index:30}
-.sheet{background:var(--bg);width:min(600px,100%);padding:24px var(--pad) calc(24px + env(safe-area-inset-bottom));border-radius:var(--r) var(--r) 0 0;max-height:88dvh;overflow:auto;animation:rise .22s ease-out}
-.sheet p{margin:8px 0 20px;color:var(--muted)}
-.sheet textarea{width:100%;min-height:180px;font:14px/1.5 var(--body);padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);margin-bottom:12px}
-@keyframes rise{from{transform:translateY(32px);opacity:.3}}
-</style>
-
-<div id="langhint" lang="en" role="region" aria-label="Language" hidden><span>Choose your language</span><button type="button" onclick="setLang('ko')" lang="ko">한국어</button><button type="button" onclick="setLang('en')">English</button><button type="button" class="lx" aria-label="Close" onclick="LANG_ASK=false;this.parentNode.hidden=true">×</button></div>
 <script>if(LANG_ASK) document.getElementById('langhint').hidden=false;</script>
-<div id="app"><p style="padding:48px 24px;color:#6B7280" data-i18n="loading">불러오는 중…</p></div>
-<script>applyLang();</script>
 <div id="sheet"></div>
 <div id="intro"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -3407,12 +3489,24 @@ function preFinish(){
   L=null; view='preres'; render(); scrollTo(0,0);
 }
 function preExit(){ L=null; preUrl(0); view=PRE_BACK||(S.family?'who':'famsetup'); render(); scrollTo(0,0); }
+const PRE_YT='https://www.youtube.com/@mutenessmath', PRE_LIB=''; // 자료실 주소. 페이지가 생기면 여기에 적는다 (비어 있으면 버튼을 그리지 않는다)
+async function preShare(){ // Day 1 직행 링크를 공유 창으로 보내고, 공유 창이 없거나 실패하면 복사한다
+  const url=APP_URL+'?mode=prehs1&day=1', text=_t('pre_sh_x');
+  if(navigator.share){
+    try{ await navigator.share({title:_t('pre_name'),text,url}); track('prehs1_share',{method:'share'}); return; }
+    catch(e){ if(e&&e.name==='AbortError') return; } } // 직접 닫은 것이면 그대로 둔다
+  copy(text+'\n'+url,_t('pre_sh_ok')); track('prehs1_share',{method:'copy'});
+}
+function preMore(){
+  const out=(href,label)=>'<a class="btn sub" href="'+href+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
+  return '<section class="sec"><p class="eyebrow">'+_t('pre_more')+'</p><div class="stack"><button class="btn sub" data-act="preShare">'+_t('pre_share')+'</button>'+
+    out(PRE_YT,_t('pre_yt'))+(PRE_LIB?out(PRE_LIB,_t('pre_lib')):'')+'</div></section>'; }
 function vPreResult(){
   const r=R, nx=PRE[r.day];
   return top(false)+'<main class="wrap page"><section class="res"><p class="eyebrow">'+_t('pre_name')+'</p><h1 class="h1">'+_t('pre_done',r.day)+'</h1>'+
     '<div class="score num">'+r.ok+'<small> / '+r.n+'</small></div><p class="unlock">'+(nx?_t('pre_next_p',r.day+1,_n(nx[0])):_t('pre_end'))+'</p></section>'+(r.top3?preTopCard(r.top3):'')+
     '<section class="sec"><div class="stack">'+(nx?'<button class="btn" data-act="preGo" data-v="'+(r.day+1)+'">'+_t('pre_next',r.day+1)+'</button>':'')+
-      '<button class="btn sub" data-act="preGo" data-v="'+r.day+'">'+_t('pre_again',r.day)+'</button><button class="btn sub" data-act="preExit">'+_t('pre_exit')+'</button></div></section>'+
+      '<button class="btn sub" data-act="preGo" data-v="'+r.day+'">'+_t('pre_again',r.day)+'</button><button class="btn sub" data-act="preExit">'+_t('pre_exit')+'</button></div></section>'+preMore()+
     (!r.top3&&r.wrongTags.length?'<section class="sec"><p class="eyebrow">'+_t('pre_weak')+'</p><ul class="list">'+r.wrongTags.map(t=>'<li><b>'+esc(tagName(t))+'</b></li>').join('')+'</ul></section>':'')+
     '<section class="sec"><p class="eyebrow">'+_t('pre_days')+'</p>'+preDays(r.day)+'</section></main>';
 }
@@ -4144,6 +4238,7 @@ document.addEventListener('click',e=>{
     case 'next': L.idx++; if(L.idx>=L.qs.length) finish(); else { resetQ(); render(); scrollTo(0,0); } break;
     case 'preGo': preStart(+d.v); break;
     case 'preExit': preExit(); break;
+    case 'preShare': preShare(); break;
     case 'exit':
       if(preOn()&&!L.idx&&L.phase==='answer'){ preExit(); break; }
       if(L.idx===0&&L.phase==='answer'){ L=null; P().onboarded&&RAW().cur?goHome():(view='setup',render()); break; }
@@ -4252,11 +4347,12 @@ if(!INVITE_OPEN&&!PRE_DAY&&!S.joinReq&&!S.introSeen) showIntro();
     box.innerHTML='<div style="padding:48px 24px;text-align:center"><p style="color:#6B7280;margin:0 0 16px">'+_t('q_fail')+'</p><button type="button" id="qRetry" class="btn" style="max-width:240px;margin:0 auto">'+_t('q_retry')+'</button></div>';
     document.getElementById('qRetry').onclick=load;
   }
-  function load(){
-    box.innerHTML='<p style="padding:48px 24px;color:#6B7280">'+_t('q_load')+'</p>';
-    fetch('./questions.json',{cache:'no-cache'})
+  function load(again){ // 처음에는 정적 소개 글을 그대로 두고, 다시 불러올 때와 바로 앱으로 갈 때만 안내를 띄운다
+    if(again||document.documentElement.classList.contains('booting')) box.innerHTML='<p style="padding:48px 24px;color:#6B7280">'+_t('q_load')+'</p>';
+    const req=window.QREQ||fetch('./questions.json',{cache:'no-cache'}); window.QREQ=null; // 다시 불러올 때는 새로 요청한다
+    req
       .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-      .then(d=>{ if(!d||typeof d.Q!=='object'||typeof d.EPX!=='object') throw new Error('questions.json 형식 오류'); started=true; obunStart(d); })
+      .then(d=>{ if(!d||typeof d.Q!=='object'||typeof d.EPX!=='object') throw new Error('questions.json 형식 오류'); started=true; obunStart(d); if(window.loadGA) loadGA(); })
       .catch(e=>{ if(started) throw e; try{ console.warn('[오분수학] 문항 불러오기 실패',e); }catch(_){} fail(); });
   }
   load();
