@@ -34,6 +34,7 @@
 ## 링크 / Links
 
 - [오분수학 시작하기 / Start](https://yeongseongleemath.github.io/math-quest/): 메인 웹앱 / The web app
+- [예비 고1 수학 미리보기 / Pre-high school preview](https://yeongseongleemath.github.io/math-quest/pre-hs1.html): 공통수학1 2주 미리보기, 14일 75문제, 가입 없이 무료 / Two-week preview of Common Math 1, 75 questions over 14 days, free with no sign-up
 - [성인 가이드 / Guide for adults](https://yeongseongleemath.github.io/math-quest/guide-adult.html): 하루 5분 수학 습관, 사고력 퀴즈와 일상 확률 착시 (한국어) / Daily math habit, thinking puzzles and everyday probability illusions (in Korean)
 - [어르신 생활 수학 가이드 / Guide for seniors](https://yeongseongleemath.github.io/math-quest/guide-senior.html): 키오스크·장보기·고지서로 하는 생활 계산 (한국어) / Everyday calculations for seniors (in Korean)
 - [묵언수학 유튜브 / YouTube](https://www.youtube.com/@mutenessmath): 유튜브 채널 @mutenessmath / YouTube channel @mutenessmath
