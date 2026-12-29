@@ -253,7 +253,9 @@ html[lang=en] .btn{text-align:center;padding-left:12px;padding-right:12px}
 @keyframes rise{from{transform:translateY(32px);opacity:.3}}
 a.btn{text-decoration:none}
 /* 앱이 뜨기 전 정적 소개 */
-.bootmsg{display:none;padding:48px 24px;margin:0;color:var(--muted)}
+.tipbox{max-width:600px;margin:0 auto;padding:48px 24px;color:var(--muted)}
+.tipbox p{margin:6px 0 0;font-size:18px;font-weight:700;line-height:1.5;color:var(--ink)}
+.bootmsg{display:none}
 .booting .bootmsg{display:block}
 .booting .statichome{display:none}
 .statichome{padding-top:40px;padding-bottom:40px}
@@ -266,7 +268,7 @@ a.btn{text-decoration:none}
 </style>
 
 <div id="langhint" lang="en" role="region" aria-label="Language" hidden><span>Choose your language</span><button type="button" onclick="setLang('ko')" lang="ko">한국어</button><button type="button" onclick="setLang('en')">English</button><button type="button" class="lx" aria-label="Close" onclick="LANG_ASK=false;this.parentNode.hidden=true">×</button></div>
-<div id="app"><p class="bootmsg" data-i18n="loading">불러오는 중…</p>
+<div id="app"><div class="bootmsg tipbox"><small data-i18n="q_load">문항을 불러오는 중…</small><p id="boottip">천천히 풀어도 괜찮아요. 오늘은 5분이면 충분해요.</p></div>
 <!-- 자바스크립트가 실행되기 전(검색 로봇·AI·느린 연결)에 읽히는 소개 글. 앱이 뜨면 #app 안이 통째로 바뀐다 -->
 <main class="wrap statichome">
 <p class="eyebrow">오분수학</p>
@@ -569,7 +571,6 @@ const I18N={
     fam_one:'가족을 한 명 더 추가하면 서로의 하루를 확인할 수 있어요.',
     sun_done:'이번 주 일요 복습을 마쳤습니다. 월요일부터 새로 모읍니다.',
     soon_msg:'다음 편은 준비 중입니다. 오답을 다시 풀며 기다려 주세요.',
-    answer_is:'정답은 <span class="ans">{0}</span>. ',
     r_s_mid:'기본 계산은 충분하십니다. 막히시면 도움말을 눌러 보세요.',
     lvd_a_low:'퍼센트·비율부터 차근차근. 힌트를 처음부터 펼쳐 둡니다.',
     fam_none:'오늘 모두 5분을 마치면 ‘다 함께’ 기록이 시작됩니다.',
@@ -597,7 +598,6 @@ const I18N={
     dl_k0:'오늘 한 편을 풀면 물방울이 하나 더 모여!',
     wks_e:'이번 주 일요 복습에 모인 문제 · {0} 주',
     jr_keep:'혼자 하던 기록은 그대로 가지고 들어가요.',
-    solo_keep:'지금까지 혼자 푼 기록은 그대로 이어져요.',
     ac_saved:'이번 기록도 Google 계정에 저장했어요',
     pud_c:'힌트를 보시겠습니까? (눌러서 열어 보기)',
     card_fail:'이 브라우저에서는 카드를 만들 수 없어요.',
@@ -689,7 +689,6 @@ const I18N={
     e_grp:'그룹 이름을 입력해 주세요',
     name_ph:'예: 엄마, 아빠, 지우',
     grp_h:'그룹 이름을 정해 주세요',
-    together:'함께하면 더 오래 갑니다',
     dir_calc_d:'빠르고 정확하게 계산하기',
     t_need_h:'어떤 공부가 필요한가요?',
     lvl_h_a:'시작 수준을 정해 주세요',
@@ -745,6 +744,35 @@ const I18N={
     sh_teen:'[오늘 정리한 개념]',
     r_teen:'오늘 정리 문구 복사',
     q_load:'문항을 불러오는 중…',
+    tips:['9를 곱할 때는 10배에서 한 번을 빼면 쉬워요.','50의 8%는 8의 50%와 같아요. 둘 다 4예요.','각 자리 숫자의 합이 3의 배수면 그 수도 3의 배수예요.','5로 나눌 때는 2를 곱하고 10으로 나누면 쉬워요.','25%는 4로 나눈 값과 같아요.','천천히 풀어도 괜찮아요. 오늘은 5분이면 충분해요.'],
+    redo_badge:'아까 틀린 문제 다시',
+    due_badge:'다시 만난 문제',
+    redo_cnt:'다시 {0} / {1}',
+    redo_soon:'이 편 끝에서 한 번 더 만나요',
+    due_note:'다시 만날 문제 {0}개가 먼저 나와요. 복습이 들어가도 오늘의 한 편은 5문제를 넘지 않아요.',
+    meet_1:'내일 다시 만나요 ({0}) · 복습이 들어가도 한 편은 5문제까지',
+    meet_3:'3일 뒤 다시 만나요 ({0})',
+    meet_0:'복습을 마친 문제예요',
+    hq_mc:'문제가 이미 알려 준 것과 구해야 할 것은 각각 무엇일까요?',
+    hq_mc_k:'문제가 알려 준 건 뭐고, 구해야 하는 건 뭘까?',
+    hq_fill:'빈칸 앞뒤의 수나 식은 서로 어떤 관계일까요?',
+    hq_fill_k:'빈칸 앞뒤에 있는 수는 서로 어떤 사이일까?',
+    hq_slider:'정확히 계산하기 전에, 대략 얼마쯤이라고 말할 수 있을까요?',
+    hq_slider_k:'딱 맞게 계산하기 전에, 얼마쯤일 것 같아?',
+    hint_more:'힌트 더 보기',
+    why:'왜 이 답이 아닐까요?',
+    why_k:'왜 이 답이 아닐까?',
+    why_gen:'고른 답을 문제의 조건에 다시 넣어 보면 맞지 않는 곳이 있어요.',
+    why_gen_k:'고른 답을 문제에 다시 넣어 보면 안 맞는 곳이 있어.',
+    st_clue:'실마리',
+    st_solve:'풀이',
+    st_ans:'정답',
+    alt_sol:'다른 풀이 보기',
+    streak_goal:'목표 {0}일',
+    goal_aria:'목표 {0}일 가운데 연속 {1}일',
+    resumed:'풀던 문제부터 이어서 풀어요',
+    soft_fam:'가족 코드로 함께 채우기',
+    soft_no:'나중에 하기',
     drops_aria:'모인 물방울 {0}개',
     which_q:'어떤 문제를 풀까요',
     enter_code:'초대 코드 입력하기',
@@ -1246,7 +1274,6 @@ const I18N={
     fam_one:'Add one more person to see each other\'s day.',
     sun_done:'This week\'s Sunday review is done. A new set starts Monday.',
     soon_msg:'The next episode is on its way. Review your mistakes in the meantime.',
-    answer_is:'The answer is <span class="ans">{0}</span>. ',
     r_s_mid:'Your basics are sound. If you are stuck, a hint is there for you.',
     lvd_a_low:'Start with percents and ratios. Hints stay open.',
     fam_none:'When everyone finishes 5 minutes today, your group streak begins.',
@@ -1274,7 +1301,6 @@ const I18N={
     dl_k0:'Finish today\'s stage and catch another droplet!',
     wks_e:'Collected for this Sunday\'s review · week of {0}',
     jr_keep:'Your solo progress comes with you.',
-    solo_keep:'Your solo progress carries over.',
     ac_saved:'This session is saved to your Google account',
     pud_c:'Would you care for a hint? (Tap to open)',
     card_fail:'This browser can\'t create the card.',
@@ -1366,7 +1392,6 @@ const I18N={
     e_grp:'Please enter a group name',
     name_ph:'e.g. Mom, Dad, Alex',
     grp_h:'Name your group',
-    together:'Habits last longer together',
     dir_calc_d:'Quick and accurate sums',
     t_need_h:'What do you need?',
     lvl_h_a:'Set your starting level',
@@ -1422,6 +1447,35 @@ const I18N={
     sh_teen:'[Concepts I reviewed today]',
     r_teen:'Copy today\'s notes',
     q_load:'Loading questions…',
+    tips:['To multiply by 9, multiply by 10 and take one away.','8% of 50 is the same as 50% of 8. Both are 4.','If the digits add up to a multiple of 3, so is the number.','To divide by 5, double it and divide by 10.','25% of a number is the number divided by 4.','Take your time. Five minutes is plenty for today.'],
+    redo_badge:'Missed earlier, try again',
+    due_badge:'Back for review',
+    redo_cnt:'Again {0} / {1}',
+    redo_soon:'You will see this once more at the end',
+    due_note:'{0} review question{0|s} first. Even with review, today\'s episode stays within 5 questions.',
+    meet_1:'See you again tomorrow ({0}) · Episodes stay within 5 questions',
+    meet_3:'See you again in 3 days ({0})',
+    meet_0:'Review complete for this one',
+    hq_mc:'What does the question already tell you, and what do you need to find?',
+    hq_mc_k:'What does the question tell you, and what do you need to find?',
+    hq_fill:'How are the numbers around the blank related?',
+    hq_fill_k:'How are the numbers around the blank related?',
+    hq_slider:'Before working it out exactly, roughly how big should it be?',
+    hq_slider_k:'Before working it out exactly, roughly how big should it be?',
+    hint_more:'Show more of the hint',
+    why:'Why not this answer?',
+    why_k:'Why not this answer?',
+    why_gen:'Put your answer back into the question and something will not fit.',
+    why_gen_k:'Put your answer back into the question and something will not fit.',
+    st_clue:'Clue',
+    st_solve:'Working',
+    st_ans:'Answer',
+    alt_sol:'See another way',
+    streak_goal:'Goal: {0} days',
+    goal_aria:'{1}-day streak toward a {0}-day goal',
+    resumed:'Picking up where you left off',
+    soft_fam:'Fill it together with a family code',
+    soft_no:'Maybe later',
     drops_aria:'{0} droplet{0|s} collected',
     which_q:'Which questions?',
     enter_code:'Enter invite code',
@@ -1657,7 +1711,10 @@ function _n(s){ if(LANG==='ko'||!s) return s; const n=I18N.en.names[s]; if(n) re
   const m=/^(?:제(\d+)편|(\d+)편|스테이지 (\d+))$/.exec(s); return m?(m[3]?'Stage '+m[3]:'Part '+(m[1]||m[2])):s; }
 /* 문항의 선택 필드 q_en·opts_en·hint_en·exp_en 등: 영어 모드이고 값이 있을 때만 쓰고, 없으면 원문 */
 function _q(q,k){ const v=LANG==='en'?q[k+'_en']:null; if(!v||(Array.isArray(q[k])&&!(Array.isArray(v)&&v.length===q[k].length))) return q[k]; return v; }
-function applyLang(){ document.documentElement.lang=LANG; document.title=I18N[LANG].title;
+const TIP_I=Math.floor(Math.random()*I18N.ko.tips.length); // 한 번 열 때 한 줄: 화면이 바뀌어도 문구가 깜빡이지 않게
+const _tip=()=>I18N[LANG].tips[TIP_I];
+const tipBox=()=>'<div class="tipbox" role="status"><small>'+_t('q_load')+'</small><p>'+_tip()+'</p></div>';
+function applyLang(){ const bt=document.getElementById('boottip'); if(bt) bt.textContent=_tip(); document.documentElement.lang=LANG; document.title=I18N[LANG].title;
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.innerHTML=_t(el.dataset.i18n); }); }
 function setLang(l){ LANG=l==='en'?'en':'ko'; LANG_ASK=false; try{ localStorage.setItem(LANG_KEY,LANG); }catch(e){}
   const h=document.getElementById('langhint'); if(h) h.hidden=true; applyLang(); if(onLangChange) onLangChange(); }
@@ -1728,6 +1785,14 @@ body[data-t=kids] .rows button:active{transform:translateY(2px);border-bottom-wi
 body[data-t=classic] .streak .n{color:var(--gold);font-weight:700}
 body[data-t=kids] .streak .n{color:#FF9600;display:flex;align-items:center;gap:6px}
 .streak .free{font-size:13px;color:var(--muted);text-align:right}
+.goal{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13px;color:var(--muted)}
+.goal span{white-space:nowrap}
+.goal i{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.goal i b{display:block;height:100%;border-radius:3px;background:var(--drop-line)}
+body[data-t=classic] .goal{font-size:16px}
+.habit .goal{margin-top:0}
+.softline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;padding:8px 0}
+.softline .go{color:var(--accent);font-weight:700}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:18px;text-align:center}
 .week span{font-size:12px;color:var(--muted)}
 .week i{display:block;margin:8px auto 0;width:24px;height:24px;border-radius:0 50% 50% 50%;transform:rotate(45deg);box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -2062,6 +2127,12 @@ body[data-t=classic] .pudask{font-size:16px}
 .hintcard .hk .ico{width:16px;height:16px}
 .hintcard p{margin:0;font-size:15px;line-height:1.6}
 body[data-t=classic] .hintcard p{font-size:18px}
+.hintcard .hq{font-weight:700}.hintcard .hm{margin-top:6px}
+.bdg{display:inline-block;margin-left:4px;padding:1px 8px;border:1px solid currentColor;border-radius:999px;font-size:12px;color:var(--accent)}
+body[data-t=kids] .bdg{color:var(--accent-2)}
+body[data-t=classic] .bdg{font-size:15px;border-radius:var(--r)}
+.duenote{margin:0 0 14px}
+body[data-t=classic] .duenote{font-size:16px}
 .hintcard.fresh{animation:hintopen .45s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 100%}
 @keyframes hintopen{0%{opacity:0;transform:translateY(14px) scaleY(.6)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pdrop,.prip{animation:none}.pfill{animation-duration:var(--hw,20s);animation-timing-function:steps(4)}.pdrop{opacity:.6;transform:translateY(8px)}.pudask,.pudask.on{animation:none;transition:none}.hintcard.fresh{animation:none}}
@@ -2085,6 +2156,19 @@ body[data-t=classic] .fb .tip{font-size:16px;color:var(--gold)}
 .fb .btns{display:flex;gap:10px;margin-top:12px}
 /* 해설이 길어도 패널이 화면 절반을 넘지 않게: 글만 안에서 스크롤, 버튼은 항상 보인다 */
 .fb .wrap{display:flex;flex-direction:column;gap:0;max-height:50dvh}
+.fb.rev .wrap{max-height:62dvh}
+.fb .why small,.steps small{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+.steps{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+.steps li{padding:8px 12px;border-radius:var(--r);background:var(--bg)}
+.fb .steps p{margin:0;font-size:15px;line-height:1.5}
+.fb .steps .fin p{font-weight:900}
+.fb .alt summary{display:flex;align-items:center;gap:2px;min-height:44px;font-size:14px;font-weight:700;cursor:pointer;list-style:none}
+.fb .alt summary::-webkit-details-marker{display:none}
+.fb .alt .ico{width:16px;height:16px}.fb .alt[open] .ico{transform:rotate(90deg)}
+.meet{display:flex;align-items:center;gap:6px;font-weight:700}
+.fb .meet{font-size:14px}.meet .ico{width:16px;height:16px}
+body[data-t=classic] .fb .why small,body[data-t=classic] .steps small{font-size:15px}
+body[data-t=classic] .fb .steps p{font-size:18px}body[data-t=classic] .fb .meet,body[data-t=classic] .fb .alt summary{font-size:16px}
 .fb .fbt{overflow-y:auto;min-height:0}.fb .btns{flex:none}
 /* 그림 */
 .fig{margin:16px 0 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -2263,8 +2347,8 @@ const parse=s=>{const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2
 const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d);};
 const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 /* 학습자(대상) 하나 = 연속 출석·달력은 공유, 과정(학년·유형)마다 진도·오답·약점을 따로 보관 */
-const CF=['setup','tasteDone','checkDone','level','completions','wrong','tags','lastPlayed','created','weeks','sundays'];
-const newCourse=(setup={})=>({setup,tasteDone:false,checkDone:false,level:null,completions:{},wrong:[],tags:{},lastPlayed:null,created:null,weeks:{},sundays:{}});
+const CF=['setup','tasteDone','checkDone','level','completions','wrong','tags','lastPlayed','created','weeks','sundays','queue'];
+const newCourse=(setup={})=>({setup,tasteDone:false,checkDone:false,level:null,completions:{},wrong:[],tags:{},lastPlayed:null,created:null,weeks:{},sundays:{},queue:[]});
 const newProfile=()=>({onboarded:false,streak:0,lastDone:null,freezes:1,frozen:[],recovered:[],log:{},courses:{},cur:null});
 const fresh=()=>({aud:null,dayOffset:0,profiles:{kids:newProfile(),teen:newProfile(),adult:newProfile(),senior:newProfile()}});
 let S;
@@ -2382,9 +2466,19 @@ function epState(p,eps,i){
 const DAY_MAX=2;
 function epsToday(){ const t=today(); return Object.values(RAW().courses||{}).reduce((n,c)=>n+Object.values(c.completions||{}).filter(d=>d===t).length,0); }
 function nextEp(p){ const eps=episodes(p), st=eps.map((e,i)=>epState(p,eps,i)), i=st.findIndex(s=>s==='open'||s==='bonus'||s==='tomorrow'); return i<0?null:{e:eps[i],st:st[i],i}; }
+/* 복습 큐(과정별 queue): [{id, due:다시 만날 날, gap:간격(일)}]. 한 편 끝의 재출제에서 틀리면 1일, 맞히면 3일 뒤.
+   그날 첫 편의 맨 앞에 최대 DUE_MAX개를 넣고 그만큼 새 문제를 덜어, 한 편은 언제나 DAY_Q문제를 넘지 않는다 */
+const DAY_Q=5, DUE_MAX=2;
+const dueIds=p=>(p.queue||[]).filter(x=>Q[x.id]&&x.due<=today()).sort((a,b)=>a.due.localeCompare(b.due)).map(x=>x.id);
+function queueSet(p,id,gap){ // gap이 0이면 큐에서 뺀다
+  p.queue=(p.queue||[]).filter(x=>x.id!==id).concat(gap?[{id,due:addDays(today(),gap),gap}]:[]); L.meet=gap; }
+function epPlan(p,e,st){ const due=st==='open'?dueIds(p).filter(id=>!e.qs.includes(id)).slice(0,DUE_MAX):[];
+  return {due,ids:due.concat(e.qs.slice(0,DAY_Q-due.length))}; }
+function startEp(p,e,st){ const pl=epPlan(p,e,st); start('ep',pl.ids,{epId:e.id,code:e.code,title:e.title,due:pl.due}); }
+const rvIds=p=>[...new Set(dueIds(p).concat(p.wrong.slice(-3)))].slice(0,3); // 복습 버튼: 날짜가 된 문제 먼저, 그다음 최근 오답
 const nextLine=nx=>!nx?_t('u_wait'):_t(nx.st==='tomorrow'?'u_next':'u_bonus',_n(nx.e.code),_n(nx.e.title));
 // 하루 두 편을 다 채운 뒤의 세 갈래: 복습 · 쉬어가기 · 내일
-const fullBtns=p=>'<div class="stack"><button class="btn" data-act="rvMore">'+(p.wrong.length?_t('full_wrong',Math.min(3,p.wrong.length)):_t('full_var'))+'</button><button class="btn sub" data-act="brk">'+_t('full_brk')+'</button><button class="btn sub" data-act="tomorrow">'+_t('full_tom')+'</button></div>';
+const fullBtns=p=>'<div class="stack"><button class="btn" data-act="rvMore">'+(rvIds(p).length?_t('full_wrong',rvIds(p).length):_t('full_var'))+'</button><button class="btn sub" data-act="brk">'+_t('full_brk')+'</button><button class="btn sub" data-act="tomorrow">'+_t('full_tom')+'</button></div>';
 
 /* ════════════ 아이콘 · 그림 ════════════ */
 const ic=(d,extra='')=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"'+extra+'>'+d+'</svg>';
@@ -2684,7 +2778,7 @@ function vFamWait(){
   const J=S.joinReq;
   return top(false)+'<main class="wrap"><section class="intro"><p class="eyebrow">'+_t('wait_eyebrow',esc(J.code))+'</p><h1 class="h1">'+_t('wait_h')+'</h1>'+
     '<p class="lead">'+_t('wait_p',esc(J.famName),esc(J.name),(ROLE[J.role]||'')+' · '+(AUD[J.aud]?AUD[J.aud].name:''))+'</p>'+
-    '<div class="waitline" aria-hidden="true"><span></span></div>'+
+    '<div class="waitline" aria-hidden="true"><span></span></div><p class="fine">'+_tip()+'</p>'+
     '<div class="dock stack" style="margin-top:22px">'+(S.family&&S.family.solo?'<button class="btn" data-act="waitStudy">'+_t('wait_study')+'</button>':!S.family?'<button class="btn" data-act="waitSolo">'+_t('wait_solo')+'</button>':'')+'<button class="btn sub" data-act="jCancel">'+_t('wait_cancel')+'</button></div></section></main>';
 }
 /* ── 누가 공부하나요? */
@@ -2819,10 +2913,6 @@ function vFamily(){
 function inviteBar(){
   const f=S.family; if(!f||f.solo||!f.code) return '';
   return '<div class="invbar"><button class="invl" data-act="tab" data-v="family" aria-label="'+_t('grp_open',esc(f.name))+'"><small>'+_t('code_suffix',esc(f.name))+'</small><b class="invc">'+esc(f.code)+'</b></button><button class="invbtn" data-act="inviteCopy">'+_t('code_copy')+'</button></div>';
-}
-function soloInvite(){ // 혼자 하는 사람도 언제든 그룹으로 이어 가기 (기록 유지)
-  if(!S.family||!S.family.solo||S.joinReq) return '';
-  return '<section class="sec soloinv"><p class="eyebrow">'+_t('together')+'</p><div class="invbtns sm"><button class="btn sub" data-act="toFamily">'+_t('make_group2')+'</button><button class="btn sub" data-act="toJoin">'+_t('enter_code')+'</button></div><p class="fine" style="margin-top:8px">'+_t('solo_keep')+'</p></section>';
 }
 function famBanner(){
   if(S.joinReq) return '<button class="fban" data-act="famWait"><span class="dotn">1</span><span>'+_t('ban_wait',esc(S.joinReq.famName))+'</span>'+I.chev+'</button>';
@@ -3159,6 +3249,13 @@ function weekStrip(p){
     h+='<div><span>'+names[i]+'</span><i class="'+c+(k===t?' now':'')+'" title="'+k+'"></i></div>'; }
   return h+'</div>';
 }
+const goalOf=n=>n<30?30:n<100?100:Math.ceil((n+1)/365)*365;
+function goalLine(n){ const g=goalOf(n); return '<div class="goal" role="img" aria-label="'+_t('goal_aria',g,n)+'"><span>'+_t('streak_goal',g)+'</span><i><b style="width:'+Math.round(n/g*100)+'%"></b></i><span class="num">'+n+' / '+g+'</span></div>'; }
+/* 가입·그룹 권유는 결과 화면 아래 이 한 줄뿐. '나중에 하기'를 누르면 7일 동안 나오지 않는다 */
+function softLine(){
+  if((S.softNo||'')>today()||S.joinReq) return '';
+  const go=S.family&&S.family.solo?'<button class="textbtn go" data-act="toFamily">'+_t('soft_fam')+'</button>':AU&&!GUSER?'<button class="textbtn go" data-act="gLogin" data-from="result">'+_t('g_save')+'</button>':'';
+  return go?'<section class="sec softline">'+go+'<button class="textbtn" data-act="softNo">'+_t('soft_no')+'</button></section>':''; }
 const stageLine=p=>_t('stage_line',attDays(p));
 function sundayBlock(p){
   if(!isSunday()||(p.sundays||{})[weekOf(today())]) return '';
@@ -3182,13 +3279,13 @@ function homeToday(p,nb){
   if(!begun&&isGrown()&&!p.checkDone)
     return '<p class="eyebrow">'+_t('b3')+'</p><h2>'+_t('lt5')+'</h2><p class="meta">'+_t('lt5_m')+'</p><div class="stack"><button class="btn" data-act="levelTest">'+_t('lt_start')+'</button><button class="btn sub" data-act="levelSheet">'+_t('lvl_pick')+'</button></div>';
   const st=eps.map((e,i)=>epState(p,eps,i)), cur=st.indexOf('open');
-  if(cur>-1){ const e=eps[cur];
-    return '<p class="eyebrow">'+(tone==='kids'?_t('stage1'):_t('ep1'))+'</p><h2>'+_n(e.code)+' '+_n(e.title)+'</h2><p class="meta">'+_t(tone==='classic'?'ep_meta_c':'ep_meta',e.qs.length)+'</p>'+
+  if(cur>-1){ const e=eps[cur], pl=epPlan(p,e,'open');
+    return '<p class="eyebrow">'+(tone==='kids'?_t('stage1'):_t('ep1'))+'</p><h2>'+_n(e.code)+' '+_n(e.title)+'</h2><p class="meta">'+_t(tone==='classic'?'ep_meta_c':'ep_meta',pl.ids.length)+'</p>'+(pl.due.length?'<p class="fine duenote">'+_t('due_note',pl.due.length)+'</p>':'')+
       '<button class="btn'+(nb?' big':'')+'" data-act="ep" data-i="'+cur+'">'+(nb?_t('start_ep'):tone==='kids'?_t('start_k'):_t('start'))+'</button>'; }
   const doneIdx=st.lastIndexOf('done'), nx=nextEp(p), bonus=nx&&nx.st==='bonus', full=epsToday()>=DAY_MAX;
   const msg=bonus?nextLine(nx):nx?_t('nx_msg',_n(nx.e.code),_n(nx.e.title)):_t('soon_msg');
   return '<p class="eyebrow">'+_t('att_done')+'</p><div class="done-note">'+I.check+'<div><h2 style="font-size:22px;margin:0 0 4px">'+_t(full?'full_h':'ep_done_h')+'</h2><p class="meta" style="margin:0">'+msg+'</p></div></div>'+
-    (full?fullBtns(p):'<div class="stack">'+(bonus?'<button class="btn" data-act="bonus">'+_t('bonus_btn')+'</button>':'')+(p.wrong.length?'<button class="btn sub" data-act="review">'+_t('rv_btn_n',Math.min(3,p.wrong.length))+'</button>':'')+(doneIdx>-1?'<button class="btn sub" data-act="ep" data-i="'+doneIdx+'">'+_n(eps[doneIdx].code)+''+_t('again')+'</button>':'')+'</div>');
+    (full?fullBtns(p):'<div class="stack">'+(bonus?'<button class="btn" data-act="bonus">'+_t('bonus_btn')+'</button>':'')+(rvIds(p).length?'<button class="btn sub" data-act="review">'+_t('rv_btn_n',rvIds(p).length)+'</button>':'')+(doneIdx>-1?'<button class="btn sub" data-act="ep" data-i="'+doneIdx+'">'+_n(eps[doneIdx].code)+''+_t('again')+'</button>':'')+'</div>');
 }
 // 앱으로 설치하기: 홈 맨 아래와 기록 탭에만 둔다 (설치할 수 없거나 이미 앱이면 숨김)
 const pwaLine=()=>'<p class="pwains" data-pwa'+(PWA.available()?'':' hidden')+'><button class="textbtn" data-act="pwaInstall">'+_t('pwa')+'</button></p>';
@@ -3200,7 +3297,7 @@ function vHome(){
   const rec=recoverable(p);
   const stLabel={done:_t('done'),open:_t('st_open'),bonus:_t('st_bonus'),tomorrow:_t('st_tom'),locked:_t('st_lock'),soon:_t('st_soon')};
   const nb=!attDays(p)&&!p.streak; // 아직 한 편도 마치지 않은 첫날: 오늘 문제만 크게, 나머지는 접는다
-  const later=(nb&&!GUSER?'':acctLine('home'))+inviteBar(); // 기록 저장·초대는 오늘 문제 아래로
+  const later=(GUSER?acctLine('home'):'')+inviteBar(); // 로그인·그룹 권유는 홈에 두지 않는다 (결과 화면 한 줄, 기록 탭)
   const sw=(isGrown()&&p.level?'<button class="cswitch" data-act="levelSheet"><span><small>'+_t('my_level')+'</small><b>'+LV[p.level]+'</b></span><span class="go">'+_t('lvl_change')+I.chev+'</span></button>':'')+
    (isStudent()?'<button class="cswitch" data-act="courses"><span><small>'+_t('this_course')+'</small><b>'+esc(courseLabel(S.aud,p.setup))+'</b></span><span class="go">'+(Object.keys(RAW().courses).length>1?_t('other_course',Object.keys(RAW().courses).length):_t('other_grade'))+I.chev+'</span></button>':'');
   return top()+'<main class="wrap page">'+
@@ -3210,9 +3307,9 @@ function vHome(){
    (rec?'<section class="sec recover"><h3>'+(tone==='classic'?_t('rec_c'):_t('rec'))+'</h3><p>'+_t('rec_p',p.streak)+(p.freezes?_t('rec_f'):'')+'</p><button class="btn '+(tone==='kids'?'warm':'sub')+'" data-act="recover">'+_t('rec_btn')+'</button></section>':'')+
    famBanner()+(nb?'<details class="homemore" id="homemore"'+(HOME_MORE?' open':'')+'><summary>'+_t('more')+I.chev+'</summary>'+sw:weekPreview(p))+
    '<section class="sec poolsec">'+poolBadge()+'</section>'+'<section class="sec" style="padding-top:12px"><div class="streak"><div class="wd">'+waterScene(attDays(p))+'<div><p class="eyebrow">'+_t('streak')+'</p><div class="n num">'+p.streak+'<small>'+_t('day_unit',p.streak)+'</small></div><small class="wn">'+stageLine(p)+'</small></div></div>'+
-     '<div class="free">'+_t('free',p.freezes)+'</div></div>'+weekStrip(p)+
+     '<div class="free">'+_t('free',p.freezes)+'</div></div>'+goalLine(p.streak)+weekStrip(p)+
      '<p class="dropline">'+(p.lastDone===today()?(tone==='kids'?_t('dl_k1'):_t('dl_1')):(tone==='kids'?_t('dl_k0'):_t('dl_0')))+'</p></section>'+
-   (later?'<section class="sec homeacct">'+later+'</section>':'')+(nb?'':soloInvite())+
+   (later?'<section class="sec homeacct">'+later+'</section>':'')+
    '<section class="sec"><p class="eyebrow">'+(tone==='kids'?_t('map_k'):_t('episodes'))+'</p><ul class="ladder">'+eps.map((e,i)=>{ const s=st[i];
      return '<li><span class="st '+s+'">'+(s==='done'?I.check:s==='open'||s==='bonus'?I.dot:I.lock)+'</span><span><b>'+_n(e.code)+' '+_n(e.title)+'</b><small>'+(e.qs.length?_t('q_count',e.qs.length):_t('ep_soon'))+(p.completions[e.id]?_t('ep_date',p.completions[e.id].slice(5).replace('-','/')):'')+'</small></span><span class="tag'+(s==='open'||s==='bonus'?' go':'')+'">'+stLabel[s]+'</span></li>'; }).join('')+'</ul></section>'+
    '<section class="sec"><p class="fine">'+_t('free_note')+'</p></section>'+pwaLine()+(nb?'</details>':'')+
@@ -3240,7 +3337,7 @@ function weekSection(p){
 function vReview(){
   const p=P(), tags=Object.entries(p.tags).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
   return top()+'<main class="wrap page"><section class="sec"><h1 class="h1">'+_t('tab_review')+'</h1><p class="lead">'+_t('rv_p')+'</p>'+
-   '<div style="margin-top:20px"><button class="btn" data-act="review" '+(p.wrong.length?'':'disabled')+'>'+_t('rv_btn')+(p.wrong.length?_t('rv_cnt',Math.min(3,p.wrong.length)):'')+'</button></div></section>'+
+   '<div style="margin-top:20px"><button class="btn" data-act="review" '+(rvIds(p).length?'':'disabled')+'>'+_t('rv_btn')+(rvIds(p).length?_t('rv_cnt',rvIds(p).length):'')+'</button></div></section>'+
    weekSection(p)+
    '<section class="sec"><p class="eyebrow">'+_t('weak')+'</p>'+(tags.length?'<ul class="list">'+tags.map(t=>'<li class="wt"><b>'+esc(tagName(t[0]))+'</b><span>'+_t('weak_n',t[1])+'</span></li>').join('')+'</ul>':'<p class="fine">'+_t('weak_none')+'</p>')+'</section>'+
    '<section class="sec"><p class="eyebrow">'+_t('notebook')+'</p>'+(p.wrong.length?'<ul class="list">'+p.wrong.slice().reverse().map(id=>'<li><small>'+esc(_q(Q[id],'tag'))+'</small>'+esc(_q(Q[id],'q'))+'</li>').join('')+'</ul>':'<p class="fine">'+_t('nb_none')+'</p>')+'</section></main>'+tabs();
@@ -3259,6 +3356,7 @@ function vRecord(){
    '<p class="eyebrow" style="margin-top:20px">'+_t('cal_title',I18N[LANG].months[m])+'</p><div class="cal">'+cal+'</div>'+
    '<div class="legend"><span><i style="background:var(--accent)"></i>'+_t('lg_att')+'</span><span><i style="box-shadow:inset 0 0 0 2px #7FB3E6"></i>'+_t('lg_fz')+'</span><span><i style="box-shadow:inset 0 0 0 2px var(--accent)"></i>'+_t('lg_rc')+'</span></div></section>'+
    '<section class="sec"><div class="kv"><span>'+_t('streak')+'</span><b>'+_t('days',p.streak)+'</b></div><div class="kv"><span>'+_t('freeze')+'</span><b>'+_t('freeze_v',p.freezes)+'<br><small style="color:var(--muted);font-weight:400">'+_t('freeze_add')+'</small></b></div><div class="kv"><span>'+_t('solved')+'</span><b>'+tot.s+'</b></div><div class="kv"><span>'+_t('drops')+'</span><b>'+_t('drops_n',attDays(p))+'<br><small style="color:var(--muted);font-weight:400">'+_t('drops_note')+'</small></b></div><div class="kv"><span>'+_t('sound')+'</span><b><button class="textbtn" data-act="soundToggle">'+(soundOn()?_t('on'):_t('off'))+'</button></b></div><div class="kv"><span>'+_t('accuracy')+'</span><b>'+(tot.s?Math.round(tot.c/tot.s*100):0)+'%</b></div><div class="kv"><span>'+_t('audience')+'</span><b>'+AUD[S.aud].name+'</b></div>'+(isGrown()?'<div class="kv"><span>'+_t('nick')+'</span><b>'+esc(RAW().nick||_t('none'))+' <button class="textbtn" data-act="editNick">'+_t('change')+'</button></b></div><div class="kv"><span>'+_t('level')+'</span><b>'+(p.level?LV[p.level]:_t('undecided'))+' <button class="textbtn" data-act="levelSheet">'+_t('change')+'</button></b></div>':'')+'<div class="kv"><span>'+(isStudent()?_t('this_course'):_t('settings'))+'</span><b>'+esc(info)+'</b></div>'+(isStudent()?'<div class="kv"><span>'+_t('courses_saved')+'</span><b>'+_t('courses_n',Object.keys(RAW().courses).length)+' <button class="textbtn" data-act="courses">'+_t('change')+'</button></b></div>':'')+'</section>'+
+   (AU&&!GUSER?'<section class="sec homeacct">'+acctLine('home')+'</section>':'')+
    (S.family&&S.family.solo?'<section class="sec"><p class="eyebrow">'+_t('fw_e')+'</p><p class="fine" style="margin-bottom:12px">'+_t('fw_p')+'</p><div class="invbtns"><button class="btn sub" data-act="toFamily">'+_t('make_group2')+'</button><button class="btn sub" data-act="toJoin">'+_t('enter_code')+'</button></div></section>':'')+
    (S.dayOffset&&!DEBUG?'<section class="sec"><p class="fine" style="margin-bottom:12px">이 기기의 날짜가 '+t+'로 옮겨져 있어요.</p><button class="btn sub" data-act="skip" data-n="0">실제 오늘로 되돌리기</button></section>':'')+ // 예전에 날짜를 넘겨 둔 기기가 갇히지 않게
    (DEBUG?'<section class="sec"><p class="eyebrow">테스트 도구</p><p class="fine" style="margin-bottom:12px">날짜를 넘겨 다음 편 해금과 연속 기록 복구를 확인해 볼 수 있습니다. 지금 기준일: '+t+'</p><div class="tools">'+
@@ -3270,6 +3368,7 @@ function vRecord(){
 /* ════════════ 레슨 엔진 ════════════ */
 function variantOf(q){
   if(q.variant){ const v=Object.assign({},q,q.variant,{id:q.id,isVar:true});
+    ['hintQuestion','altSolution'].forEach(k=>{ if(!(k in q.variant)){ delete v[k]; delete v[k+'_en']; } }); // 숫자가 다른 변형에 원래 문제의 풀이가 붙지 않게
     Object.keys(q.variant).forEach(k=>{ if(!((k+'_en') in q.variant)) delete v[k+'_en']; }); return v; } // 숫자가 바뀐 변형에 원래 문제의 영어 글이 섞이지 않게
   const c=Object.assign({},q,{isVar:true});
   if(q.type==='mc'){ let idx=q.opts.map((_,i)=>i);
@@ -3277,16 +3376,44 @@ function variantOf(q){
     c.opts=idx.map(i=>q.opts[i]); if(Array.isArray(q.opts_en)&&q.opts_en.length===q.opts.length) c.opts_en=idx.map(i=>q.opts_en[i]); c.ans=idx.indexOf(q.ans); }
   return c;
 }
+/* 한 편 끝 재출제: 끝내 틀린 문제만 한 번씩 더. 점수·출석·물통에는 넣지 않는다 (예비 고1 최종 진단은 진단이라 제외) */
+const redoOn=()=>L.mode==='ep'||(L.mode==='pre'&&L.day<PRE.length);
+function addRedo(){
+  if(L.base||!redoOn()) return false;
+  const miss=L.qs.filter((q,i)=>L.results[i]===false); if(!miss.length) return false;
+  L.base=L.qs.length; L.qs=L.qs.concat(miss.map(q=>Object.assign(variantOf(Object.assign({},q,{variant:null})),{isVar:q.isVar,due:false,redo:true}))); // 같은 문제, 보기 순서만 섞는다
+  return true;
+}
+function settleRedo(ok){ const q=L.qs[L.idx], pre=L.mode==='pre';
+  if(!pre){ queueSet(P(),q.id,ok?3:1); save(); }
+  track('redo_solved',{age_group:pre?'teen':S.aud,correct:ok,tag:q.tag,question_id:q.id,mode:pre?'prehs1':L.mode});
+  if(ok&&theme()==='kids') burst();
+}
+function meetLine(q){ const m=L.meet, day=n=>addDays(today(),n).slice(5).replace('-','/');
+  const t=m===1||m===3?_t('meet_'+m,day(m)):m===0?_t('meet_0'):!q.redo&&L.phase==='reveal'&&redoOn()?_t('redo_soon'):'';
+  return t?'<p class="meet">'+I.redo+'<span>'+t+'</span></p>':''; }
+/* 풀던 문제 보관: 새로고침해도 이 탭에서 같은 문항·번호로 돌아온다 (12시간). 다른 사람·다른 과정이면 쓰지 않는다 */
+const KEEP='obsuhak.lesson.v1';
+function keepLesson(){ try{
+  if(view!=='lesson'||!L){ sessionStorage.removeItem(KEEP); return; }
+  const pre=L.mode==='pre'; sessionStorage.setItem(KEEP,JSON.stringify({at:Date.now(),me:pre?'':PK(),cur:pre?'':RAW().cur,back:PRE_BACK,L})); }catch(e){} }
+function restoreLesson(preDay){
+  let o=null; try{ o=JSON.parse(sessionStorage.getItem(KEEP)||'null'); }catch(e){}
+  const l=o&&o.L; if(!l||!(Date.now()-o.at<432e5)||!Array.isArray(l.results)||!Array.isArray(l.qs)||!l.qs[l.idx]||!l.qs.every(q=>q&&Q[q.id])) return false;
+  if(l.mode==='pre'){ if(preDay&&preDay!==l.day) return false; PRE_BACK=['home','famsetup'].includes(o.back)?o.back:''; }
+  else if(preDay||!S.family||!S.me||o.me!==PK()||o.cur!==RAW().cur) return false;
+  L=l; view='lesson'; return true;
+}
 function track(name,params){ try{ if(typeof window.gtag==='function') window.gtag('event',name,Object.assign({app_mode:S.family&&S.family.solo?'solo':'family'},params||{})); }catch(e){} }
 function start(mode,ids,meta={}){
-  const qs=ids.map(id=>mode==='review'||mode==='recover'||mode==='weekly'?variantOf(Q[id]):Object.assign({},Q[id]));
+  const due=meta.due||[], qs=ids.map(id=>due.includes(id)?Object.assign(variantOf(Q[id]),{due:true}):mode==='review'||mode==='recover'||mode==='weekly'?variantOf(Q[id]):Object.assign({},Q[id]));
   P().lastPlayed=today(); save();
   L=Object.assign({mode,qs,idx:0,results:[],wrongTags:[]},meta); resetQ(); view='lesson'; render(); scrollTo(0,0);
   track('quiz_start',{age_group:S.aud,category:mode,episode:meta.code||'',course:courseKey(S.aud,P().setup||{}),question_count:qs.length});
 }
 function resetQ(){ const q=L.qs[L.idx], pre=L.mode==='pre', p=pre?null:P();
   const auto=!pre&&((isGrown()&&p.level==='low')||(S.aud==='teen'&&p.setup.diff==='low'));
-  Object.assign(L,{phase:'answer',tries:0,hint:auto,qStart:Date.now(),bubble:false,hintFresh:false,sel:null,fill:q.type==='fill'?q.ans.map(()=>null):[],touched:false,val:q.type==='slider'?Math.round((q.range.min+q.range.max)/2/q.range.step)*q.range.step:0}); }
+  Object.assign(L,{phase:'answer',tries:0,hint:auto,qStart:Date.now(),hintMore:auto,meet:null,bubble:false,hintFresh:false,sel:null,fill:q.type==='fill'?q.ans.map(()=>null):[],touched:false,val:q.type==='slider'?Math.round((q.range.min+q.range.max)/2/q.range.step)*q.range.step:0}); }
 function ready(q){ return q.type==='mc'?L.sel!==null:q.type==='fill'?L.fill.every(v=>v!==null):L.touched; }
 function isRight(q){
   if(q.type==='mc') return L.sel===q.ans;
@@ -3313,9 +3440,9 @@ function answerUI(q){
     (show?'<div class="truth">'+_t('truth',fmt(q.ans)+u,q.tol)+'</div>':'')+'</div>';
 }
 function head(){
-  const n=L.qs.length, done=L.results.length;
-  if(theme()==='classic'&&n===5) return '<div class="lhead"><div class="in"><button class="x" data-act="exit" aria-label="'+_t('quit_aria')+'">'+I.x+'</button><div class="spiral-h">'+spiral(L.results)+'<span class="fine">'+_t('spiral_note')+'</span></div><span class="cnt num">'+(L.idx+1)+' / '+n+'</span></div></div>';
-  return '<div class="lhead"><div class="in"><button class="x" data-act="exit" aria-label="'+_t('quit_aria')+'">'+I.x+'</button>'+dropRow(n)+'<span class="cnt num">'+(L.idx+1)+' / '+n+'</span></div></div>';
+  const n=L.base||L.qs.length, cnt=L.base&&L.idx>=L.base?_t('redo_cnt',L.idx-L.base+1,L.qs.length-L.base):(L.idx+1)+' / '+n;
+  if(theme()==='classic'&&n===5) return '<div class="lhead"><div class="in"><button class="x" data-act="exit" aria-label="'+_t('quit_aria')+'">'+I.x+'</button><div class="spiral-h">'+spiral(L.results)+'<span class="fine">'+_t('spiral_note')+'</span></div><span class="cnt num">'+cnt+'</span></div></div>';
+  return '<div class="lhead"><div class="in"><button class="x" data-act="exit" aria-label="'+_t('quit_aria')+'">'+I.x+'</button>'+dropRow(n)+'<span class="cnt num">'+cnt+'</span></div></div>';
 }
 // 문제마다 방울 하나: 맞히면 채워지고, 맞힌 방울만큼 오른쪽 큰 방울이 무거워진다
 function dropRow(n){
@@ -3333,9 +3460,9 @@ function dropRow(n){
 function foot(q){
   const ph=L.phase;
   if(ph==='answer') return '<footer class="lfoot"><div class="wrap"><button class="btn" data-act="checkA" '+(ready(q)?'':'disabled')+'>'+T('check')+'</button></div></footer>';
-  if(ph==='right'){ const r=T('right'); return '<footer class="lfoot fb good" role="alert"><div class="wrap"><h3><span class="rip" aria-hidden="true"><i></i><i></i></span>'+r[L.idx%r.length]+'</h3><div class="fbt"><p>'+esc(_q(q,'exp'))+'</p>'+(q.tip?'<p class="tip">'+esc(_q(q,'tip'))+'</p>':'')+pourLine()+'</div><div class="btns"><button class="btn good" data-act="next">'+T('next')+'</button></div></div></footer>'; }
-  if(ph==='wrong') return '<footer class="lfoot fb bad" role="alert"><div class="wrap"><h3>'+T('wrong1')+'</h3><div class="fbt"><p>'+esc(_q(q,'coach'))+'</p></div><div class="btns"><button class="btn sub" data-act="giveup">'+T('reveal')+'</button><button class="btn bad" data-act="retry">'+T('retry')+'</button></div></div></footer>';
-  return '<footer class="lfoot fb bad" role="alert"><div class="wrap"><h3>'+T('revealHead')+'</h3><div class="fbt"><p>'+_t('answer_is',esc(ansText(q)))+esc(_q(q,'exp'))+'</p>'+(q.tip?'<p class="tip">'+esc(_q(q,'tip'))+'</p>':'')+pourLine()+'</div><div class="btns"><button class="btn" data-act="next">'+T('next')+'</button></div></div></footer>';
+  if(ph==='right'){ const r=T('right'); return '<footer class="lfoot fb good" role="alert"><div class="wrap"><h3><span class="rip" aria-hidden="true"><i></i><i></i></span>'+r[L.idx%r.length]+'</h3><div class="fbt"><p>'+esc(_q(q,'exp'))+'</p>'+altCard(q)+(q.tip?'<p class="tip">'+esc(_q(q,'tip'))+'</p>':'')+meetLine(q)+(q.redo?'':pourLine())+'</div><div class="btns"><button class="btn good" data-act="next">'+T('next')+'</button></div></div></footer>'; }
+  if(ph==='wrong') return '<footer class="lfoot fb bad" role="alert"><div class="wrap"><h3>'+T('wrong1')+'</h3><div class="fbt">'+whyLine(q)+'</div><div class="btns"><button class="btn sub" data-act="giveup">'+T('reveal')+'</button><button class="btn bad" data-act="retry">'+T('retry')+'</button></div></div></footer>';
+  return '<footer class="lfoot fb bad rev" role="alert"><div class="wrap"><h3>'+T('revealHead')+'</h3><div class="fbt">'+whyLine(q)+stepCards(q)+altCard(q)+(q.tip?'<p class="tip">'+esc(_q(q,'tip'))+'</p>':'')+meetLine(q)+(q.redo?'':pourLine())+'</div><div class="btns"><button class="btn" data-act="next">'+T('next')+'</button></div></div></footer>';
 }
 function pourLine(){ if(preOn()) return ''; const {ml}=poolNums(), c=POOL.crossed; return '<p class="pour"><svg viewBox="0 0 12 14" aria-hidden="true">'+drop(6,8.4,3.9,{w:.8})+'</svg>'+(c?_t('pour_c',c.lv,fmt(c.goal),fmt(c.next)):_t('pour',POUR_ML,fmt(ml)))+'</p>'; }
 /* 문제 화면 아래 작은 물 웅덩이: 힌트의 유일한 입구.
@@ -3343,13 +3470,32 @@ function pourLine(){ if(preOn()) return ''; const {ml}=poolNums(), c=POOL.crosse
    누르면 힌트 카드가 웅덩이 위로 펼쳐진다. 힌트는 문제마다 1번(한 번 열면 그 문제 동안 계속 열려 있음).
    오답 뒤 화면에서는 차오르기가 멈췄다가 다시 풀기에서 이어진다. */
 const HINT_WAIT=20000; let HINT_T=0;
+/* 힌트는 두 단계: 생각을 여는 질문(hintQuestion) → 기존 hint. 필드가 없으면 hint가 질문 한 문장일 때 그대로, 아니면 유형별 기본 질문 */
+const kidK=k=>_t(theme()==='kids'?k+'_k':k);
+const sents=t=>(String(t||'').match(/[^]+?[.!?…]+["'”’)]*(?=\s|$)|[^]+$/g)||[]).map(x=>x.trim()).filter(Boolean);
+function hintParts(q){ const h=_q(q,'hint'), hq=_q(q,'hintQuestion');
+  if(hq) return {ask:hq,more:h};
+  return sents(h).length===1&&/\?$/.test(h.trim())?{ask:h,more:''}:{ask:kidK('hq_'+q.type),more:h}; }
+function hintCard(q){ const {ask,more}=hintParts(q);
+  return '<div class="hintcard'+(L.hintFresh?' fresh':'')+'" role="note"><span class="hk">'+I.bulb+_t('hint')+'</span><p class="hq">'+esc(ask)+'</p>'+
+    (!more?'':L.hintMore?'<p class="hm">'+esc(more)+'</p>':'<button class="textbtn" data-act="hintMore">'+_t('hint_more')+'</button>')+'</div>'; }
+/* 오답 첫 줄: coach에서 정답을 말하지 않는 첫 문장. 나머지 문장은 다시 풀기 전 화면에서만 덧붙인다 */
+function saysAns(s,q){ const n=x=>String(x).replace(/\s/g,''), t=n(s), v=n(ansText(q)); if(!v) return false;
+  for(let i=t.indexOf(v);i>-1;i=t.indexOf(v,i+1)) if(!(/^\d/.test(v)&&/[\d.,]/.test(t[i-1]||''))&&!(/\d$/.test(v)&&/^[.,]?\d/.test(t.slice(i+v.length)))) return true;
+  return false; }
+function whyLine(q){ const all=sents(_q(q,'coach')), ok=all.filter(s=>!saysAns(s,q)), last=L.phase==='reveal';
+  const w=ok[0]||(last&&all[0])||kidK('why_gen'), rest=last?'':ok.slice(1).join(' ');
+  return '<p class="why"><small>'+kidK('why')+'</small><b>'+esc(w)+'</b></p>'+(rest?'<p>'+esc(rest)+'</p>':''); }
+const stepCards=q=>'<ol class="steps">'+[['st_clue',_q(q,'hint')],['st_solve',_q(q,'exp')],['st_ans',ansText(q)]].filter(x=>x[1]).map(x=>
+  '<li'+(x[0]==='st_ans'?' class="fin"':'')+'><small>'+_t(x[0])+'</small><p>'+esc(x[1])+'</p></li>').join('')+'</ol>';
+const altCard=q=>{ const a=_q(q,'altSolution'); return a?'<details class="alt"><summary>'+_t('alt_sol')+I.chev+'</summary><p>'+esc(a)+'</p></details>':''; };
 function pudArea(q){
   const ans=L.phase==='answer', open=ans&&L.hint, ask=ans&&!L.hint&&L.bubble;
   const msg={kids:_t('pud_k'),minimal:_t('pud_m'),classic:_t('pud_c')}[theme()];
   const full=open||ask||L.hint, el=Math.min(HINT_WAIT,Math.max(0,Date.now()-(L.qStart||Date.now())));
   const cap={kids:_t('cap_k'),minimal:_t('cap_m'),classic:_t('cap_c')}[theme()];
   return '<div class="pudwrap">'+
-    (open?'<div class="hintcard'+(L.hintFresh?' fresh':'')+'" role="note"><span class="hk">'+I.bulb+_t('hint')+'</span><p>'+esc(_q(q,'hint'))+'</p></div>':'')+
+    (open?hintCard(q):'')+
     '<div class="pud'+(ans?'':' calm')+(full?' full':'')+'" style="--hw:'+HINT_WAIT+'ms;--hd:-'+el+'ms">'+
       '<button class="pudask'+(ask?' on':'')+'" id="pudask" data-act="pudHint"'+(ask?'':' tabindex="-1" aria-hidden="true"')+'><svg viewBox="0 0 12 14" aria-hidden="true">'+drop(6,8.4,3.9,{w:.9})+'</svg><span>'+msg+'</span></button>'+
       '<svg class="pudsvg" viewBox="0 0 200 60" aria-hidden="true">'+
@@ -3376,7 +3522,8 @@ function openHint(via){ L.hint=true; L.bubble=false; L.hintFresh=true; render();
 const koOnly=q=>LANG==='en'&&/[가-힣]/.test(JSON.stringify([_q(q,'ctx'),_q(q,'q'),_q(q,'opts'),_q(q,'tpl'),q.chips])); // 아직 영어로 옮기지 않은 문항
 function vLesson(){
   const q=L.qs[L.idx], label={taste:'맛보기',check:'수준 테스트',ep:L.code||'',review:L.code||'오답 변형 복습',recover:'연속 기록 복구',weekly:'일요 복습',pre:L.code}[L.mode] /* _n()이 언어에 맞춰 보여 준다 */;
-  return head()+'<main class="wrap lbody">'+(L.mode==='pre'&&!L.idx&&L.phase==='answer'&&!L.tries?preDays(L.day):'')+'<p class="kick">'+esc(_n(label))+' · '+_t('q_no',L.idx+1)+(q.isVar?_t('is_var'):'')+'</p>'+
+  return head()+'<main class="wrap lbody">'+(L.mode==='pre'&&!L.idx&&L.phase==='answer'&&!L.tries?preDays(L.day):'')+'<p class="kick">'+esc(_n(label))+(q.redo?'':' · '+_t('q_no',L.idx+1))+(q.isVar?_t('is_var'):'')+(q.redo||q.due?' <span class="bdg">'+_t(q.redo?'redo_badge':'due_badge')+'</span>':'')+'</p>'+
+    (!L.idx&&q.due?'<p class="fine duenote">'+_t('due_note',L.due.length)+'</p>':'')+
     (koOnly(q)?'<p class="ennote" lang="en">English translation coming soon · Showing original Korean question</p>':'')+
     '<p class="ctx">'+esc(_q(q,'ctx'))+'</p>'+fig(q.fig)+'<h2 class="qt">'+esc(_q(q,'q'))+'</h2>'+answerUI(q)+
     pudArea(q)+
@@ -3396,13 +3543,15 @@ function fitFoot(scroll){
   scrollBy({top:y-lo-Math.max(0,(hi-lo-h)/2),behavior:'smooth'});
 }
 addEventListener('resize',()=>fitFoot());
-function noteMiss(q){ if(L.missed===L.idx) return; L.missed=L.idx; if(L.mode==='weekly'||L.mode==='recover'||L.mode==='pre') return;
+function noteMiss(q){ if(q.redo||L.missed===L.idx) return; L.missed=L.idx; if(L.mode==='weekly'||L.mode==='recover'||L.mode==='pre') return;
   const p=P(), w=weekOf(today()), weeks=Object.assign({},p.weeks||{}), wk=Object.assign({},weeks[w]||{}); wk[q.id]=(wk[q.id]||0)+1; weeks[w]=wk; p.weeks=weeks; save(); pushMine(S.aud); }
 function settle(ok){
+  if(L.qs[L.idx].redo) return settleRedo(ok);
   if(L.mode==='pre') return preSettle(ok);
   const p=P(), q=L.qs[L.idx], t=today(), lg=p.log[t]||(p.log[t]={solved:0,correct:0});
   lg.solved++; if(ok) lg.correct++;
-  if(ok){ if((L.mode==='review'||L.mode==='recover'||L.mode==='weekly')&&p.wrong.includes(q.id)){ p.wrong=p.wrong.filter(x=>x!==q.id); p.tags[q.tag]=Math.max(0,(p.tags[q.tag]||0)-1); } }
+  if(ok){ const qi=(p.queue||[]).find(x=>x.id===q.id&&x.due<=t); if(qi) queueSet(p,q.id,qi.gap<3?3:0); // 날짜가 된 복습을 맞히면 3일 뒤 한 번 더, 그다음은 끝
+    if((q.due||L.mode==='review'||L.mode==='recover'||L.mode==='weekly')&&p.wrong.includes(q.id)){ p.wrong=p.wrong.filter(x=>x!==q.id); p.tags[q.tag]=Math.max(0,(p.tags[q.tag]||0)-1); } }
   else { p.wrong=p.wrong.filter(x=>x!==q.id); p.wrong.push(q.id); p.tags[q.tag]=(p.tags[q.tag]||0)+1; L.wrongTags.push(q.tag); }
   L.results.push(ok); save();
   poolPour(); L.poured=(L.poured||0)+POUR_ML;
@@ -3418,7 +3567,7 @@ function burst(){ // 맞히면 작은 물방울이 튀어 오른다 (초등)
 function finish(){
   if(L.mode==='pre') return preFinish();
   const p=P(), t=today(), mode=L.mode, ok=L.results.filter(Boolean).length, n=L.results.length;
-  R={mode,ok,n,code:L.code,title:L.title,results:L.results.slice(),qs:L.qs,wrongTags:[...new Set(L.wrongTags)],before:p.streak,fresh:false,gotFreeze:false,usedFreeze:false,poured:L.poured||0};
+  R={mode,ok,n,code:L.code,title:L.title,results:L.results.slice(),qs:L.qs.slice(0,n),wrongTags:[...new Set(L.wrongTags)],before:p.streak,fresh:false,gotFreeze:false,usedFreeze:false,poured:L.poured||0};
   track('session_complete',{age_group:S.aud,category:mode,episode:L.code||'',score:ok,total:n,poured_ml:L.poured||0});
   if(mode==='ep'||mode==='weekly'){
     if(p.lastDone!==t){
@@ -3431,7 +3580,7 @@ function finish(){
     }
     (p.log[t]||(p.log[t]={solved:0,correct:0})).ep=true;
     if(mode==='ep'&&!p.completions[L.epId]){ p.completions[L.epId]=t; R.extra=!R.fresh&&epsToday()===DAY_MAX; }
-    else { const sd=Object.assign({},p.sundays||{}); sd[weekOf(t)]=t; p.sundays=sd; }
+    else if(mode==='weekly'){ const sd=Object.assign({},p.sundays||{}); sd[weekOf(t)]=t; p.sundays=sd; }
   }
   if(mode==='recover'){ const y=addDays(t,-1); p.recovered.push(y); p.lastDone=y; }
   if(mode==='taste') p.tasteDone=true;
@@ -3710,10 +3859,11 @@ function vResult(){
   const shareLabel={senior:_t('r_senior'),adult:_t('r_adult'),kids:_t('r_kids'),teen:_t('r_teen')}[S.aud];
   return top()+'<main class="wrap page"><section class="res">'+hero+'<p class="eyebrow">'+esc([r.code,r.title].filter(Boolean).map(_n).join(' '))+'</p><h1 class="h1">'+title+'</h1>'+
     (r.mode==='recover'?'':'<div class="score num">'+r.ok+'<small> / '+r.n+'</small></div>')+'<p class="unlock">'+unlock+'</p></section>'+
+    (r.mode==='ep'||r.mode==='weekly'?'<section class="sec habit"><p class="eyebrow">'+_t('streak_n',p.streak)+'</p>'+goalLine(p.streak)+weekStrip(p)+'</section>':'')+
     (r.poured?'<section class="sec poolsec">'+poolBadge()+'<p class="fine" style="margin-top:8px">'+_t('r_poured',fmt(r.poured))+'</p></section>':'')+
     (full?'<section class="sec dayfull"><h2 style="font-size:22px">'+_t('full_h')+'</h2><p class="lead" style="margin:6px 0 16px">'+_t('full_p')+'</p>'+fullBtns(p)+'</section>':'')+
     '<section class="sec"><div class="stack"><button class="btn'+(full?' sub':'')+'" data-act="'+ctaAct+'">'+cta+'</button>'+(nx&&nx.st==='bonus'?'<button class="btn sub" data-act="bonus">'+_t('bonus_btn')+'</button>':'')+(r.mode==='ep'&&!full?'<button class="btn sub" data-act="brk">'+_t('full_brk')+'</button>':'')+(r.mode==='ep'?'<button class="btn sub" data-act="cardOpen">'+_t('r_card')+'</button>':'')+'<button class="btn sub" data-act="copyShare">'+I.copy+shareLabel+'</button><button class="btn sub" data-act="copyFb">'+I.copy+_t('r_fb')+'</button></div></section>'+
-    (r.mode==='ep'||r.mode==='weekly'?(AU?'<section class="sec">'+acctLine('result')+'</section>':'')+soloInvite():'')+ // 기록 저장·그룹 권유는 한 편을 마친 뒤에만
+    (r.mode==='ep'||r.mode==='weekly'?(GUSER?'<section class="sec">'+acctLine('result')+'</section>':'')+softLine():'')+ // 기록 저장·그룹 권유는 한 편을 마친 뒤에만
     (r.told&&r.told.length?'<section class="sec"><p class="fine" style="color:var(--ink)">'+_t('told',esc(r.told.join('·')))+'</p></section>':'')+
     (r.wrongTags.length?'<section class="sec"><p class="eyebrow">'+_t('r_weak')+'</p><ul class="list">'+r.wrongTags.map(t=>'<li class="wt"><b>'+esc(tagName(t))+'</b><span>'+_t('r_added')+'</span></li>').join('')+'</ul></section>':'')+
     (tips.length?'<section class="sec"><p class="eyebrow">'+(S.aud==='adult'?_t('r_small'):_t('r_tip'))+'</p><ul class="list">'+tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></section>':'')+
@@ -4075,7 +4225,7 @@ function render(){
   const ni=view==='break'&&document.getElementById('sdnick'), nk=ni&&{k:ni.dataset.k,v:ni.value,f:document.activeElement===ni,a:ni.selectionStart,b:ni.selectionEnd}; // 적던 닉네임은 배경에서 다시 그려도 지키기
   app.innerHTML=h; if(nk){ const i=document.getElementById('sdnick'); if(i&&i.dataset.k===nk.k){ i.value=nk.v; if(nk.f&&!i.disabled){ i.focus({preventScroll:true}); i.setSelectionRange(nk.a,nk.b); } } }
   if(kfSel){ const b=app.querySelector(kfSel); if(b) b.focus({preventScroll:true}); }
-  app.dataset.fc=view==='famcode'&&S.family?S.family.code:''; armHint(); fitFoot();
+  app.dataset.fc=view==='famcode'&&S.family?S.family.code:''; armHint(); fitFoot(); keepLesson();
   if(view==='famcode') requestAnimationFrame(()=>piPlay());
   if(view==='home'&&tab==='family'&&S.family){ const r=S.family.read=S.family.read||{}; let ch=0; myInbox().forEach(e=>{ if(!r[e.id]){ r[e.id]=1; ch=1; } }); if(ch){ save(); const b=document.querySelector('.tb'); if(b) b.remove(); } }
 }
@@ -4091,7 +4241,7 @@ const inviteCopy=()=>copy(inviteText(),_t('inv_copied'));
 function goHome(){ view='home'; tab='home'; render(); scrollTo(0,0); }
 function goToday(){
   const p=P(), eps=episodes(p), i=eps.findIndex((e,k)=>epState(p,eps,k)==='open');
-  if(i>-1){ const e=eps[i]; start('ep',e.qs,{epId:e.id,code:e.code,title:e.title}); } else goHome();
+  if(i>-1) startEp(p,eps[i],'open'); else goHome();
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]'); if(!el||el.disabled) return;
@@ -4207,9 +4357,9 @@ document.addEventListener('click',e=>{
     case 'tab': tab=d.v; view='home'; render(); scrollTo(0,0); break;
     case 'taste': start('taste',tasteIds(p),{code:'맛보기'}); break;
     case 'check': start('check',tasteIds(p),{code:'수준 테스트'}); break;
-    case 'ep': { const eps=episodes(p), e=eps[+d.i]; if(!['open','bonus','done'].includes(epState(p,eps,+d.i))){ toast(_t('ep_closed')); goHome(); break; } start('ep',e.qs,{epId:e.id,code:e.code,title:e.title}); break; }
-    case 'bonus': { const nx=nextEp(p); if(!nx||nx.st==='tomorrow'){ toast(_t('ep_closed')); goHome(); break; } start('ep',nx.e.qs,{epId:nx.e.id,code:nx.e.code,title:nx.e.title}); break; }
-    case 'rvMore': { if(p.wrong.length){ start('review',p.wrong.slice(-3),{code:'오답 변형 복습'}); break; }
+    case 'ep': { const eps=episodes(p), e=eps[+d.i]; if(!['open','bonus','done'].includes(epState(p,eps,+d.i))){ toast(_t('ep_closed')); goHome(); break; } startEp(p,e,epState(p,eps,+d.i)); break; }
+    case 'bonus': { const nx=nextEp(p); if(!nx||nx.st==='tomorrow'){ toast(_t('ep_closed')); goHome(); break; } startEp(p,nx.e,nx.st); break; }
+    case 'rvMore': { if(rvIds(p).length){ start('review',rvIds(p),{code:'오답 변형 복습'}); break; }
       const last=episodes(p).filter(x=>p.completions[x.id]).pop(); if(last) start('review',last.qs.slice(0,3),{code:'변형 복습'}); else { tab='review'; view='home'; render(); scrollTo(0,0); } break; }
     case 'tomorrow': { const nx=nextEp(p); openSheet('<h3>'+_t('tom_h')+'</h3><p>'+(nx?_t('nx_msg',_n(nx.e.code),_n(nx.e.title))+' '+_t('tom_p'):_t('soon_msg'))+'</p><button class="btn" data-act="tomOk">'+_t('ok')+'</button>'); break; }
     case 'tomOk': closeSheet(); goHome(); break;
@@ -4226,16 +4376,18 @@ document.addEventListener('click',e=>{
     case 'sdMemo': { const g=sdGame(); g.memo=!g.memo; render(); break; }
     case 'sdHint': sdHint(); break;
     case 'sdNew': G.sm='free'; G.sd['free'+G.size]=null; render(); scrollTo(0,0); break;
-    case 'review': if(p.wrong.length) start('review',p.wrong.slice(-3),{code:'오답 변형 복습'}); break;
+    case 'review': if(rvIds(p).length) start('review',rvIds(p),{code:'오답 변형 복습'}); break;
     case 'recover': { let id=p.wrong[p.wrong.length-1]; if(!id){ const eps=episodes(p), done=eps.filter(x=>p.completions[x.id]).pop(); id=done?done.qs[done.qs.length-1]:episodes(p)[0].qs[0]; } start('recover',[id],{code:'연속 기록 복구'}); break; }
     case 'opt': L.sel=+d.i; render(); break;
     case 'tok': { const k=L.fill.indexOf(null); if(k>-1){ L.fill[k]=+d.i; render(); } break; }
     case 'blank': L.fill[+d.i]=null; render(); break;
     case 'pudHint': openHint('puddle'); break;
+    case 'hintMore': L.hintMore=true; render(); break;
+    case 'softNo': S.softNo=addDays(today(),7); save(); render(); break;
     case 'checkA': if(isRight(q)){ L.phase='right'; settle(true); plink(4.2,.8); setTimeout(()=>plink(6.5,.6),110); } else { noteMiss(q); if(L.tries===0){ L.phase='wrong'; } else { L.phase='reveal'; settle(false); } } render(); fitFoot(true); break;
     case 'retry': L.tries=1; L.phase='answer'; L.sel=null; L.fill=L.fill.map(()=>null); L.touched=false; render(); break;
     case 'giveup': L.phase='reveal'; settle(false); render(); fitFoot(true); break;
-    case 'next': L.idx++; if(L.idx>=L.qs.length) finish(); else { resetQ(); render(); scrollTo(0,0); } break;
+    case 'next': L.idx++; if(L.idx>=L.qs.length&&!addRedo()) finish(); else { resetQ(); render(); scrollTo(0,0); } break;
     case 'preGo': preStart(+d.v); break;
     case 'preExit': preExit(); break;
     case 'preShare': preShare(); break;
@@ -4281,7 +4433,7 @@ document.addEventListener('input',e=>{
   if(e.target.id==='rg'&&L){ const r=L.qs[L.idx].range; L.val=+e.target.value;
     e.target.style.setProperty('--p',((L.val-r.min)/(r.max-r.min)*100)+'%');
     document.getElementById('sv').innerHTML=fmt(L.val)+'<small>'+_q(r,'unit')+'</small>';
-    if(!L.touched){ L.touched=true; const b=document.querySelector('[data-act=checkA]'); if(b) b.disabled=false; } }
+    if(!L.touched){ L.touched=true; const b=document.querySelector('[data-act=checkA]'); if(b) b.disabled=false; } keepLesson(); }
 });
 function saveNick(){
   const el=document.getElementById('nick'); if(!el) return;
@@ -4331,11 +4483,12 @@ onLangChange=()=>{ // 적던 글과 초점을 지키며 지금 화면만 다시 
   scrollTo(0,y);
 };
 const PRE_DAY=INVITE_OPEN?0:preLink(); // 초대 링크가 함께 있으면 초대가 먼저
-if(PRE_DAY) preStart(PRE_DAY); else render();
+const RESUMED=!INVITE_OPEN&&restoreLesson(PRE_DAY);
+if(RESUMED){ render(); fitFoot(true); toast(_t('resumed')); } else if(PRE_DAY) preStart(PRE_DAY); else render();
 if(INVITE) inviteFill();
 if(inviteNote) setTimeout(()=>toast(inviteNote),600);
 // 물방울 소개는 아직 본 적 없을 때만 자동으로 띄운다 (초대 링크로 온 사람은 바로 합류 화면, 승낙 대기자는 바로 대기 화면)
-if(!INVITE_OPEN&&!PRE_DAY&&!S.joinReq&&!S.introSeen) showIntro();
+if(!INVITE_OPEN&&!PRE_DAY&&!RESUMED&&!S.joinReq&&!S.introSeen) showIntro();
 }
 }
 /* ════════════ 문항 데이터 불러오기 ════════════
@@ -4348,7 +4501,7 @@ if(!INVITE_OPEN&&!PRE_DAY&&!S.joinReq&&!S.introSeen) showIntro();
     document.getElementById('qRetry').onclick=load;
   }
   function load(again){ // 처음에는 정적 소개 글을 그대로 두고, 다시 불러올 때와 바로 앱으로 갈 때만 안내를 띄운다
-    if(again||document.documentElement.classList.contains('booting')) box.innerHTML='<p style="padding:48px 24px;color:#6B7280">'+_t('q_load')+'</p>';
+    if(again||document.documentElement.classList.contains('booting')) box.innerHTML=tipBox();
     const req=window.QREQ||fetch('./questions.json',{cache:'no-cache'}); window.QREQ=null; // 다시 불러올 때는 새로 요청한다
     req
       .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
